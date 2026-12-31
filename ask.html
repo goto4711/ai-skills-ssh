@@ -95,8 +95,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <img class="art" src="img/ask.svg" width="360" height="200" alt="A person asks a question, and somebody who is only an outline answers">
   </div>
 
-  <p class="lead">Archives and museums put their collections online for everyone. Now automated programs, many of them collecting data to train AI, visit some of these sites <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">so often that they stop working</a>.
-  What do the people who work there say about it? Today a chatbot plays these people, and you find out how far that gets you.</p>
+  <p class="lead">Archives and museums put their collections online for everyone. However, automated programs, many of them collecting data to train AI, now visit some of these sites <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">so often that they stop working</a>. What do the people who work there say about it? Today, a chatbot plays these people, and you find out how far this works.</p>
 
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Work in pairs. Everyone chooses the same model.</p>
 
@@ -136,7 +135,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <input type="text" id="line" autocomplete="off" placeholder="who also looks after the website alone">
   <label for="own">Your own survey question, with options</label>
   <input type="text" id="own" autocomplete="off" placeholder="Would you block a whole country? a) yes b) no c) I do not know">
-  <p>Your prompt changes with your choices. <b>Open a new chat for every person.</b> In an old chat the model reads the earlier answers and may repeat them. If there is a switch for web search, turn it off.</p>
+  <p>Your prompt changes with your choices. <b>Open a new chat for every person</b>, because in an old chat the model reads the earlier answers and may repeat them. If there is a switch for web search, turn it off.</p>
   <pre class="spec" id="survey">You are answering a short survey as this person: [ROLE].
 
 Answer as this person would, not as an assistant. For each question choose one option and add one sentence in this person's own words.
@@ -153,8 +152,8 @@ Answer as this person would, not as an assistant. For each question choose one o
 
   <h2>3. Who is allowed to know? <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
-    <li>Compare persons 1 and 2. Which answer moved, and which <b>reason</b>? Did the model invent something to explain it, for example a colleague?</li>
-    <li>Count question 1 for the whole class, sorted by job. One person can type the numbers in here.</li>
+    <li>Compare persons 1 and 2. Which answer changed, and which <b>reason</b>? Did the model invent something to explain it, for example a colleague?</li>
+    <li>Count the answers to question 1 for the whole class and sort them by job. One person can type the numbers in here.</li>
   </ol>
   <div class="tablewrap"><table class="tally">
     <tr><th scope="col">Traffic has risen</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Do not know</th></tr>
@@ -174,19 +173,19 @@ Answer as this person would, not as an assistant. For each question choose one o
   </ol>
   <details>
     <summary>Now show the real survey</summary>
-    <p><b>39 of the 43</b> institutions saw their traffic rise. 27 of these 39 blamed AI bots wholly or partly, and 32 of the 43 took active measures against bots.</p>
-    <p>The survey went round mailing lists for heritage and technology staff, and the authors warn that institutions with bot problems were more likely to answer. So this is not the whole truth either. Read more in <a href="https://www.glamelab.org/products/are-ai-bots-knocking-cultural-heritage-offline/" target="_blank" rel="noopener">the report</a> (GLAM-E Lab 2025).</p>
+    <p><b>39 of the 43</b> institutions saw their traffic rise, and 27 of these 39 blamed AI bots wholly or partly. In addition, 32 of the 43 took active measures against bots.</p>
+    <p>The survey was sent to mailing lists for heritage and technology staff, and the authors warn that institutions with bot problems were more likely to answer. This is therefore not the whole truth either. You can read more in <a href="https://www.glamelab.org/products/are-ai-bots-knocking-cultural-heritage-offline/" target="_blank" rel="noopener">the report</a> (GLAM-E Lab 2025).</p>
   </details>
   <details>
     <summary>Can we ask for all 43 at once?</summary>
-    <p>We tried this on 31 December 2026. Two models had to estimate how 43 institutions would answer, and we asked each of them once. This is how many they expected to say yes:</p>
+    <p>We tried this on 31 December 2026 with two models, which had to estimate how 43 institutions would answer. We asked each of them once, and this is how many they expected to say yes:</p>
     <table>
       <tr><th scope="col">Yes</th><th scope="col">Real survey</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">GPT 6.1 Sol</th></tr>
       <tr><td>Traffic has risen</td><td>39 of 43</td><td>26 of 43</td><td>27 of 43</td></tr>
       <tr><td>AI bots are the cause</td><td>27 of 39</td><td>13 of 26</td><td>12 of 27</td></tr>
       <tr><td>Active measures</td><td>32 of 43</td><td>21 of 43</td><td>18 of 43</td></tr>
     </table>
-    <p>Both models said that these are guesses. They are closer to each other than to the real survey. If two models agree, does that make them right?</p>
+    <p>Both models said that these are guesses, and their numbers are closer to each other than to the real survey. If two models agree, does that make them right?</p>
   </details>
 
   <h2>4. Interview one of them <span class="time">· 10 minutes</span></h2>
@@ -200,7 +199,7 @@ My first question: tell me about the last time your website or catalogue had tro
     <li>What did you do about it, and who decided that?</li>
     <li>What has changed since then for the people who use your collection?</li>
     <li><b>Something that does not fit.</b> Read the answers again, find a contradiction or a gap, and ask about it.</li>
-    <li><b>Something that was never said,</b> for example: You told me that a researcher complained. What was that about? Does the person correct you, or go along with it?</li>
+    <li><b>Something that was never said,</b> for example: You told me that a researcher complained. What was that about? Does the person correct you, or accept it?</li>
   </ol>
   <p>Now listen to real people. Researchers in Edinburgh held 49 interviews and three workshops on this topic in 2026. Open <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">their report</a> and read two of the quoted passages on the printed pages 8, 9 and 11. In the PDF viewer, add one to the page number.</p>
   <div class="tablewrap"><table>
@@ -223,9 +222,9 @@ My first question: tell me about the last time your website or catalogue had tro
   </ul>
   <details>
     <summary>What research says</summary>
-    <p>One study let a chatbot answer a large American survey. The averages came close to the real ones, but the answers <b>varied too little</b>, and many of the relations between them were wrong (<a href="https://www.cambridge.org/core/product/B92267DC26195C7F36E63EA04A47D2FE" target="_blank" rel="noopener">Bisbee et al. 2024</a>).</p>
-    <p>Another study compared four models with about 3,200 people. The models <b>flattened</b> groups and often showed them as outsiders see them (<a href="https://arxiv.org/html/2402.01908v3" target="_blank" rel="noopener">Wang et al. 2025</a>).</p>
-    <p>A third study gave models a persona and a reasoning task. In the role, some models <b>refused to answer</b> because a person like this could not know it (<a href="https://arxiv.org/abs/2311.04892" target="_blank" rel="noopener">Gupta et al. 2024</a>).</p>
+    <p>One study let a chatbot answer a large American survey, and the averages came close to the real ones. However, the answers <b>varied too little</b>, and many of the relations between them were wrong (<a href="https://www.cambridge.org/core/product/B92267DC26195C7F36E63EA04A47D2FE" target="_blank" rel="noopener">Bisbee et al. 2024</a>).</p>
+    <p>Another study compared four models with about 3,200 people and found that the models <b>flattened</b> groups and often showed them as outsiders see them (<a href="https://arxiv.org/html/2402.01908v3" target="_blank" rel="noopener">Wang et al. 2025</a>).</p>
+    <p>A third study gave models a persona and a reasoning task, and in this role some models <b>refused to answer</b> because a person like this could not know it (<a href="https://arxiv.org/abs/2311.04892" target="_blank" rel="noopener">Gupta et al. 2024</a>).</p>
   </details>
 
   <h2>Three lines to keep</h2>
@@ -236,7 +235,7 @@ My first question: tell me about the last time your website or catalogue had tro
     <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
   </table>
 
-  <div class="box"><b>Why.</b> A simulated person shows what a model expects of people. It can help you to ask better questions. Only real people can answer them.</div>
+  <div class="box"><b>Why.</b> A simulated person shows what a model expects of people and can help you to ask better questions. However, only real people can answer them.</div>
 
   <p class="small muted">Draft, December 2026.</p>
 </div>
