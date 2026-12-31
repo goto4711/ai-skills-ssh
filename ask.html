@@ -78,13 +78,22 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .q { font-weight: 600; margin: 12px 0 2px; }
   .tally td { vertical-align: middle; }
   @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="small"><a href="./">&larr; All units</a></p>
+  <div class="top">
+  <div>
   <h1>Can we simulate people?</h1>
   <p class="sub">AI skills for the humanities and social sciences &middot; Ask &middot; about 45 minutes</p>
+  </div>
+  <img class="art" src="img/ask.svg" width="360" height="200" alt="A person asks a question, and somebody who is only an outline answers">
+  </div>
 
   <p class="lead">Archives and museums put their collections online for everyone. Now automated programs, many of them collecting data to train AI, visit some of these sites <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">so often that they stop working</a>.
   What do the people who work there say about it? Today a chatbot plays these people, and you find out how far that gets you.</p>

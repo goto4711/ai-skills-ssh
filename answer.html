@@ -99,13 +99,22 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
   .codes tr.differ td { background: #FBEEF1; }
   .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="small"><a href="./">&larr; All units</a></p>
+  <div class="top">
+  <div>
   <h1>May I upload this?</h1>
   <p class="sub">AI skills for the humanities and social sciences &middot; Answer for it &middot; about 45 minutes</p>
+  </div>
+  <img class="art" src="img/answer.svg" width="360" height="200" alt="A locked folder and a robot, with a question mark between them">
+  </div>
 
   <p class="lead">You have found the perfect interviews at DANS, the Dutch data archive. Access to them is restricted, but you have permission to use them for your thesis. May you also give them to a chatbot?</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Start alone and then work in groups of three or four.</p>

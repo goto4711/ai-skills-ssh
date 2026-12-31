@@ -99,13 +99,22 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
   .codes tr.differ td { background: #FBEEF1; }
   .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="small"><a href="./">&larr; All units</a></p>
+  <div class="top">
+  <div>
   <h1>What does the text say?</h1>
   <p class="sub">AI skills for the humanities and social sciences &middot; Read &middot; about 45 minutes</p>
+  </div>
+  <img class="art" src="img/read.svg" width="360" height="200" alt="Two pages that look the same, except for one word">
+  </div>
 
   <p class="lead">A chatbot can sum up a text in seconds. What does it add, and what does it leave out? You can only see this if you have read the text yourself. So today we take a text that is short enough to read closely.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. You read alone and then work in pairs.</p>

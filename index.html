@@ -52,9 +52,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 <style>
   :root { color-scheme: light; }
   body { border-top: 6px solid #BC0031; }
-  .unit { border-bottom: 1px solid #EBEBEC; padding: 12px 0; }
-  .unit h3 { margin: 0 0 2px; }
-  .unit p { margin: 2px 0; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .units { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 16px 0; }
+  .unit { display: flex; flex-direction: column; border: 1px solid #BEC6D1; border-radius: 10px; overflow: hidden; }
+  .unit .art { border-radius: 0; border-bottom: 1px solid #BEC6D1; }
+  .unit h3 { margin: 12px 16px 2px; font-size: 21px; color: #BC0031; }
+  .unit p { margin: 2px 16px 6px; }
+  .unit p:last-child { margin: auto 16px 12px; padding-top: 4px; }
+  @media (max-width: 640px) { .units { grid-template-columns: minmax(0, 1fr); } }
   li { margin: 5px 0; }
 </style>
 </head>
@@ -63,45 +68,55 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h1>AI skills for the humanities and social sciences</h1>
   <p class="sub">Six short units for research and study &middot; Tobias Blanke, University of Amsterdam</p>
 
+  <img class="art" src="img/home.svg" width="1000" height="340" alt="A crowd of small robots on its way into an archive, and one reader with a book among them">
+
   <p class="lead">A model gives a fluent answer to almost any question. The skill is to see what the answer rests on, what it leaves out, and what it adds.</p>
   <p>Each unit takes one part of research and about 45 minutes. You need no programming, only <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Every unit works on its own, so start where you like.</p>
 
   <h2 id="units">Six units</h2>
+  <div class="units">
   <div class="unit">
+    <img class="art" src="img/find.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Find and collect</h3>
     <p><b>What is missing from my collection, and which sources repeat each other?</b></p>
     <p>Collect five sources on bots and archives by hand and five with a chatbot.</p>
-    <p><a class="try primary" href="find.html" aria-label="Open the unit Find and collect">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="find.html" aria-label="Open the unit Find and collect">Open the unit</a></p>
   </div>
   <div class="unit">
+    <img class="art" src="img/read.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Read</h3>
     <p><b>Who adds more to a text, the model or I, and what gets lost?</b></p>
     <p>Read a short post by the Internet Archive and compare your summary with two by a chatbot.</p>
-    <p><a class="try primary" href="read.html" aria-label="Open the unit Read">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="read.html" aria-label="Open the unit Read">Open the unit</a></p>
   </div>
   <div class="unit">
+    <img class="art" src="img/interpret.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Interpret</h3>
     <p><b>Whose point of view is the default, and which readings disappear?</b></p>
     <p>Tell the same news as an archivist, a news publisher, an AI developer and a reader whose country is blocked.</p>
-    <p><a class="try primary" href="interpret.html" aria-label="Open the unit Interpret">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="interpret.html" aria-label="Open the unit Interpret">Open the unit</a></p>
   </div>
   <div class="unit">
+    <img class="art" src="img/ask.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Ask</h3>
     <p><b>What can simulated people tell us, and who decides what they know?</b></p>
     <p>Simulate a survey and an interview, then compare them with real ones.</p>
-    <p><a class="try primary" href="ask.html" aria-label="Open the unit Ask">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="ask.html" aria-label="Open the unit Ask">Open the unit</a></p>
   </div>
   <div class="unit">
+    <img class="art" src="img/code.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Code</h3>
     <p><b>Does a model apply my codebook as I would?</b></p>
     <p>Label the comments under the archive’s post. “Code” means labelling material with a codebook here, not programming.</p>
-    <p><a class="try primary" href="code.html" aria-label="Open the unit Code">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="code.html" aria-label="Open the unit Code">Open the unit</a></p>
   </div>
   <div class="unit">
+    <img class="art" src="img/answer.svg" width="360" height="200" alt="" loading="lazy">
     <h3>Answer for it</h3>
     <p><b>What counts as evidence, who agreed to this use, and when do I not use AI?</b></p>
     <p>You have found the perfect interviews at DANS, the Dutch data archive. May you give them to a chatbot?</p>
-    <p><a class="try primary" href="answer.html" aria-label="Open the unit Answer for it">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+    <p><a class="try primary" href="answer.html" aria-label="Open the unit Answer for it">Open the unit</a></p>
+  </div>
   </div>
 
   <h2 id="steps">How a unit works</h2>
