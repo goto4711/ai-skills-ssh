@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is missing from my collection?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a></p>
+  <h1>What is missing from my collection?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Find and collect &middot; about 45 minutes</p>
+
+  <p class="lead">A chatbot can collect sources for you in a minute. But a good collection is more than a list of links that work. Who speaks in it, who is missing, and which sources only repeat each other?</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Work in pairs.</p>
+
+  <h2>1. By hand first <span class="time">· 15 minutes</span></h2>
+  <p>Our question is <b>how do AI bots affect archives and museums that put their collections online?</b></p>
+  <ol class="steps">
+    <li>Find <b>five sources</b> without a chatbot. Use a search engine, the library catalogue or the references in a source that you already have. If the search engine shows an AI summary, scroll past it.</li>
+    <li>Note for each one <b>who speaks</b> and <b>where its facts come from</b>. A news article may rest on a report, and the report on a survey.</li>
+    <li>Add them to your collection below.</li>
+  </ol>
+
+  <h2>2. The same task with AI <span class="time">· 5 minutes</span></h2>
+  <p>Open a <b>new chat</b>. If there is a switch for web search, turn it <b>on</b>.</p>
+  <pre class="spec" id="prompt">Find five sources on this question: how do AI bots affect archives and museums that put their collections online?
+
+For each source give the title, the author or organisation, the date and a link. Add one sentence on what the source contributes.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Look at how it searched. UvA AI Chat shows the text that it sends to its search. Compare this text with your question. What was changed, added or lost?</li>
+    <li>Count the sources. Did you get what you asked for?</li>
+  </ol>
+
+  <h2>3. Compare <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li><b>Open every link.</b> Does the source exist, and does it say what the chatbot says?</li>
+    <li>Add five of the chatbot’s sources to your collection. If it gave you more, who decides which five?</li>
+  </ol>
+  <h3>Our collection</h3>
+  <form id="add">
+    <label for="title">Title</label>
+    <input type="text" id="title" autocomplete="off" required>
+    <label for="by">Found by</label>
+    <select id="by"><option value="us">us</option><option value="chatbot">the chatbot</option></select>
+    <label for="who">Who speaks?</label>
+    <select id="who">
+      <option>an archive, library or museum</option><option>a news medium</option><option>a researcher</option><option>a technology or AI company</option><option>a news publisher that blocks crawlers</option><option>a government or a lawyer</option><option>a reader or user</option>
+      <option>somebody else</option>
+    </select>
+    <label for="rests">Where do its facts come from?</label>
+    <input type="text" id="rests" autocomplete="off" placeholder="its own survey, or the name of another source">
+    <p><button type="submit" class="plain">Add the source</button> <span id="said" role="status" class="small muted"></span></p>
+  </form>
+  <div class="tablewrap"><table id="list" hidden>
+    <thead><tr><th scope="col">Source</th><th scope="col">Found by</th><th scope="col">Who speaks</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="result" id="sum" aria-live="polite">Your collection is empty.</div>
+  <pre class="spec" id="export" hidden></pre>
+  <div id="exrow" hidden><div class="copyrow noprint"><button type="button" data-copy="export">Copy the collection</button><span role="status"></span></div></div>
+  <p class="small muted">The page only counts what you type in. Your list is gone when you close or reload the page, so copy it.</p>
+
+  <h2>4. Find what is missing <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li>Choose one voice that is missing from your collection. Think of countries and languages too.</li>
+    <li>One of you looks for it by hand. The other asks the chatbot in a new chat and names the missing voice.</li>
+    <li>Who found something, and why was it not in the first list?</li>
+  </ol>
+
+  <h2>5. Together <span class="time">· 5 minutes</span></h2>
+  <ul>
+    <li>Which sources repeat each other? How many independent sources do you really have?</li>
+    <li>What did you find that the chatbot could not, and the other way round?</li>
+    <li>What would you write in a method section about how this collection was made?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A collection is an argument about what matters. A chatbot can suggest sources, but it does not tell you whom it left out.</div>
+
+  <p class="small muted">Draft, December 2026.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const kinds = [...$('who').options].map(o => o.value).slice(0, -1);
+  const rows = [];
+  const line = (parent, tag, text) => { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; };
+  const draw = () => {
+    const body = $('list').tBodies[0], sum = $('sum');
+    body.textContent = ''; sum.textContent = '';
+    $('list').hidden = $('export').hidden = $('exrow').hidden = !rows.length;
+    if (!rows.length) { sum.textContent = 'Your collection is empty.'; return; }
+    rows.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      [r.title, r.by, r.who].forEach(t => line(tr, 'td', t));
+      const b = line(line(tr, 'td', ''), 'button', '×');
+      b.type = 'button'; b.className = 'x'; b.setAttribute('aria-label', 'Remove ' + r.title);
+      b.addEventListener('click', () => { rows.splice(i, 1); draw(); });
+      body.append(tr);
+    });
+    const n = f => rows.filter(f).length;
+    line(sum, 'b', 'By you: ' + n(r => r.by === 'us') + '. By the chatbot: ' + n(r => r.by !== 'us') + '.');
+    ['us', 'chatbot'].forEach(w => {
+      const mine = rows.filter(r => r.by === w);
+      if (!mine.length) return;
+      const c = {};
+      mine.forEach(r => { c[r.who] = (c[r.who] || 0) + 1; });
+      line(sum, 'p', (w === 'us' ? 'Who speaks in your sources: ' : 'Who speaks in the chatbot’s sources: ') + Object.entries(c).map(([k, v]) => k + ' (' + v + ')').join(', ') + '.');
+    });
+    const none = kinds.filter(k => !rows.some(r => r.who === k));
+    line(sum, 'p', none.length ? 'Nobody speaks yet for: ' + none.map(k => k.replace(/^an? /, '')).join('; ') + '.' : 'Every voice on our list is there. Who is not on our list?');
+    const g = {};
+    rows.forEach(r => { const k = r.rests.toLowerCase().replace(/^(the|a|an|its own)\s+/, '').trim(); if (k) (g[k] = g[k] || []).push(r); });
+    Object.values(g).filter(a => a.length > 1).forEach(a => line(sum, 'p', a.length + ' sources rest on “' + a[0].rests + '”: ' + a.map(r => r.title).join('; ') + '.'));
+    $('export').textContent = rows.map((r, i) => (i + 1) + '. ' + r.title + '\n   found by: ' + r.by + '; who speaks: ' + r.who + '; facts from: ' + (r.rests || 'not noted')).join('\n');
+  };
+  $('add').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('title').value.trim();
+    if (!t) { $('said').textContent = 'Write a title first.'; return; }
+    rows.push({ title: t, by: $('by').value, who: $('who').value, rests: $('rests').value.trim() });
+    $('title').value = $('rests').value = ''; $('said').textContent = 'Added.'; $('title').focus(); draw();
+  });
+  draw();
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+}
+</script>
+</body>
+</html>

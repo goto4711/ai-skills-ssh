@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May I upload this?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a></p>
+  <h1>May I upload this?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Answer for it &middot; about 45 minutes</p>
+
+  <p class="lead">You have found the perfect interviews at DANS, the Dutch data archive. Access to them is restricted, but you have permission to use them for your thesis. May you also give them to a chatbot?</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Start alone and then work in groups of three or four.</p>
+
+  <h2>1. Decide first <span class="time">· 5 minutes, alone</span></h2>
+  <ol class="steps">
+    <li>May you upload the interviews to UvA AI Chat? Write down <b>yes</b>, <b>no</b> or <b>it depends</b>, and one reason.</li>
+    <li>Who has a say in this? List everyone you can think of, starting with the people who were interviewed.</li>
+  </ol>
+
+  <h2>2. Ask the chatbot <span class="time">· 5 minutes, in groups</span></h2>
+  <pre class="spec" id="prompt">I have permission to use restricted interviews from DANS, the Dutch data archive, for my thesis. May I upload them to UvA AI Chat to help me analyse them?</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the question</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Does it decide for you, or does it tell you what to check?</li>
+    <li>Compare its answer with your list from step 1. Whom does it leave out?</li>
+    <li>Does it know how UvA AI Chat handles your data? Look for yourselves on <a href="https://my.uva.nl/en/information/uva-ai-chat" target="_blank" rel="noopener">the UvA’s page</a>.</li>
+  </ol>
+
+  <h2>3. Find out <span class="time">· 20 minutes, in groups</span></h2>
+  <p>Each group takes one or two of these. Go to the source and do not ask the chatbot.</p>
+  <div class="tablewrap"><table>
+    <tr><th scope="col">Material</th><th scope="col">Where to look</th></tr>
+    <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
+  </table></div>
+  <h3>Your record</h3>
+  <label for="mat">Material</label>
+  <select id="mat"><option>Restricted interviews at DANS</option><option>Interviews at the UK Data Archive</option><option>The comments under a blog post of the Internet Archive</option><option>A scanned page from the Internet Archive</option><option>The report by researchers in Edinburgh</option><option>Material from my own research</option></select>
+  <label for="agreed">Who agreed to what? Who was never asked?</label>
+  <textarea id="agreed" rows="2" autocomplete="off"></textarea>
+  <label for="rules">What do the rules say, and where did you find this?</label>
+  <textarea id="rules" rows="2" autocomplete="off"></textarea>
+  <label for="dec">Our decision</label>
+  <select id="dec"><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask first</option><option>we do not give it to any model</option></select>
+  <label for="next">What do we do now, or whom do we ask?</label>
+  <textarea id="next" rows="2" autocomplete="off"></textarea>
+  <pre class="spec" id="record"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="record">Copy the record</button><span role="status"></span></div>
+  <p class="small muted">Rules change. This page tells you where to look and not what the answer is. If you are unsure in your own research, ask your supervisor or a data steward before you upload anything.</p>
+
+  <h2>4. What counts as evidence? <span class="time">· 5 minutes</span></h2>
+  <p>May this stand as evidence in your thesis? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
+  <ul>
+    <li>a sentence from an interview that you read yourself</li>
+    <li>a sentence that the chatbot found and that you checked in the interview</li>
+    <li>the chatbot’s summary of 20 interviews that nobody has checked</li>
+    <li>the answer of a simulated archivist</li>
+    <li>the chatbot’s answer, in a thesis about chatbots</li>
+  </ul>
+
+  <h2>5. When do I not use AI? <span class="time">· 10 minutes, together</span></h2>
+  <ol class="steps">
+    <li>Each group reports its decision in one minute. Did somebody have a similar case and decide differently?</li>
+    <li>Suppose all the rules allowed it. Would you still do one of these yourself?
+      <ul>
+        <li>transcribe an interview about an illness</li>
+        <li>decide which interviews to leave out</li>
+        <li>translate a quotation</li>
+        <li>say what an interview means</li>
+        <li>write about your own role in the research</li>
+      </ul></li>
+    <li>Write one sentence that starts with “I do not use AI when …”.</li>
+  </ol>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A chatbot can tell you which questions to ask. It cannot answer for you, because it has made no promise to the people in your material. You have.</div>
+
+  <p class="small muted">Draft, December 2026.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i), val = i => $(i).value.trim() || 'not filled in yet';
+  const fill = () => {
+    $('record').textContent = 'Material: ' + $('mat').value + '\nWho agreed: ' + val('agreed') + '\nWhat the rules say: ' + val('rules') + '\nOur decision: ' + ($('dec').value || 'not decided yet') + '\nNext step: ' + val('next');
+  };
+  ['mat', 'agreed', 'rules', 'dec', 'next'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
+  fill();
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+}
+</script>
+</body>
+</html>

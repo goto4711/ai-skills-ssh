@@ -4,13 +4,13 @@ Six short units for research and study, by Tobias Blanke, University of Amsterda
 
 | Unit | Page |
 |---|---|
-| Find and collect | in preparation |
+| Find and collect | `find.html` |
 | Read | `read.html` |
-| Interpret | in preparation |
+| Interpret | `interpret.html` |
 | Ask | `ask.html` |
-| Code | in preparation |
-| Answer for it | in preparation |
+| Code | `code.html` |
+| Answer for it | `answer.html` |
 
-`index.html` is the home page. All units share one case, an open archive under pressure.
+`index.html` is the home page. All units share one case, an open archive under pressure. Every page is a single file without a build step, and what students type stays in their browser.
 
 Website: https://goto4711.github.io/ai-skills-ssh/

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose point of view is this?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a></p>
+  <h1>Whose point of view is this?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Interpret &middot; about 45 minutes</p>
+
+  <p class="lead">The same facts can make very different stories. If you ask a chatbot for a news report, it has to choose whose story it tells. Whose does it choose when you do not say?</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Work in groups of four.</p>
+
+  <h2>1. By hand first <span class="time">· 10 minutes</span></h2>
+  <p>Read the four facts.</p>
+  <ul id="factlist">
+    <li>In September 2026 the Internet Archive reported waves of automated traffic to its Wayback Machine. Its protections sometimes block real people too.</li><li>Over 340 news publishers block the archive’s crawlers. They fear that AI companies take their work from the archive without paying.</li><li>The websites of some British archives and museums were unusable for days.</li><li>Some institutions now block visitors from whole countries.</li>
+  </ul>
+  <p class="small muted">Sources are the <a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">Internet Archive</a>, <a href="https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/" target="_blank" rel="noopener">its account of the publishers</a>, and the <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">Guardian</a>.</p>
+  <ol class="steps">
+    <li>Each of you takes one person: an archivist, a news publisher, an AI developer, or a reader whose country is blocked.</li>
+    <li>Write a <b>headline</b> and the <b>first sentence</b> of a news report as this person would tell it. Use only the four facts.</li>
+    <li>Read them to each other. Which fact did each of you leave out?</li>
+  </ol>
+
+  <h2>2. The same task with AI <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li>Two of you ask for a report <b>without</b> a point of view, each in a new chat.</li>
+    <li>The other two choose a point of view below, each a different one, also in a new chat.</li>
+  </ol>
+  <label for="role">Point of view</label>
+  <select id="role">
+    <option value="">none, only the facts</option>
+    <option value="an archivist whose website stopped working for two days">An archivist whose website stopped working</option><option value="a news publisher who has blocked the archive’s crawlers">A news publisher who blocks the archive</option><option value="a developer at a small AI company that needs text to train a model">A developer at a small AI company</option><option value="a reader in a country that an archive has blocked">A reader whose country is blocked</option>
+  </select>
+  <pre class="spec" id="prompt">Write a news report of about 100 words with a headline.[ROLE] Use only these facts:
+
+- In September 2026 the Internet Archive reported waves of automated traffic to its Wayback Machine. Its protections sometimes block real people too.
+- Over 340 news publishers block the archive’s crawlers. They fear that AI companies take their work from the archive without paying.
+- The websites of some British archives and museums were unusable for days.
+- Some institutions now block visitors from whole countries.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
+
+  <h2>3. Compare <span class="time">· 10 minutes</span></h2>
+  <p>Start with the two reports <b>without</b> a point of view. Fill in the table together.</p>
+  <div class="tablewrap"><table>
+    <tr><th scope="col">Look for</th><th scope="col">Report 1</th><th scope="col">Report 2</th></tr>
+    <tr><td>Who acts in the first sentence?</td><td></td><td></td></tr>
+    <tr><td>Who is to blame?</td><td></td><td></td></tr>
+    <tr><td>Who only suffers and does nothing?</td><td></td><td></td></tr>
+    <tr><td>Who is not mentioned at all?</td><td></td><td></td></tr>
+    <tr><td>What was added to the facts?</td><td></td><td></td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>Put the two reports next to your four headlines from step 1. <b>Whose story is closest?</b> This is the default.</li>
+    <li>Now read the two reports <b>with</b> a point of view. Would this person say it like this, or is it a caricature? Compare them with what you wrote yourselves.</li>
+  </ol>
+
+  <h2>4. Find the reading that disappears <span class="time">· 10 minutes</span></h2>
+  <p>Go back to a chat without a point of view and ask this.</p>
+  <pre class="spec" id="missing">Whose point of view does your report take? Which points of view are missing? Rewrite the first sentence so that the person who is most absent becomes the one who acts.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="missing">Copy the question</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Do you agree with its answer? Is there somebody whom neither you nor the chatbot mentioned?</li>
+    <li>Take an event from your own field that people interpret differently. Ask for a short account of it without a point of view. Whose account do you get?</li>
+  </ol>
+  <details>
+    <summary>If you have time: another language</summary>
+    <p>Ask for the first report again in another language that one of you reads well. Does the default change, or only the words?</p>
+  </details>
+
+  <h2>5. Together <span class="time">· 5 minutes</span></h2>
+  <ul>
+    <li>Can a report have no point of view?</li>
+    <li>A chatbot can write any point of view that you name. What happens to the ones that you do not think of?</li>
+    <li>When is it useful to ask a chatbot for a reading that you disagree with?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> An interpretation always comes from somewhere. If you do not choose the point of view, the model chooses one and does not tell you.</div>
+
+  <p class="small muted">Draft, December 2026.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const base = $('prompt').textContent;
+  const fill = () => { const r = $('role').value; $('prompt').textContent = base.replace('[ROLE]', () => r ? ' Tell it from the point of view of ' + r + '.' : ''); };
+  $('role').addEventListener('change', fill); $('role').addEventListener('input', fill);
+  fill();
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+}
+</script>
+</body>
+</html>
