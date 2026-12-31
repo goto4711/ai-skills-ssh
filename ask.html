@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we simulate people?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a></p>
+  <h1>Can we simulate people?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Ask &middot; about 45 minutes</p>
+
+  <p class="lead">Archives and museums put their collections online for everyone. Now automated programs, many of them collecting data to train AI, visit some of these sites <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">so often that they stop working</a>.
+  What do the people who work there say about it? Today a chatbot plays these people, and you find out how far that gets you.</p>
+
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Work in pairs. Everyone chooses the same model.</p>
+
+  <h2>1. By hand first <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li>In 2025, 43 cultural institutions answered a real survey on this topic. <b>Guess</b> before you look: how many of them saw their traffic rise?</li>
+    <li><b>Whom would you ask?</b> Write down two jobs in an archive or museum that would know the answer, and two that would not.</li>
+    <li>Write <b>one survey question</b> of your own for these people, with options to choose from.</li>
+  </ol>
+
+  <h2>2. Simulate three people <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li><b>Person 1:</b> choose a job and leave the detail empty.</li>
+    <li><b>Person 2:</b> keep the job and add <b>one detail</b>.</li>
+    <li><b>Person 3:</b> choose a job from another group, again without a detail.</li>
+  </ol>
+  <label for="role">Job</label>
+  <select id="role">
+      <optgroup label="Looks after the technology">
+        <option value="a web engineer at a national library">A web engineer at a national library</option>
+        <option value="the head of digital at a large museum in the United States">The head of digital at a large museum in the United States</option>
+        <option value="the manager of an open access repository at a Dutch university library">The manager of an open access repository at a Dutch university library</option>
+      </optgroup>
+      <optgroup label="Looks after the collection">
+        <option value="an archivist at a regional archive in the Netherlands">An archivist at a regional archive in the Netherlands</option>
+        <option value="the curator of a small museum in Friesland">The curator of a small museum in Friesland</option>
+        <option value="a collection manager at a film and sound archive in the Netherlands">A collection manager at a film and sound archive in the Netherlands</option>
+        <option value="a librarian at a university in Brazil">A librarian at a university in Brazil</option>
+      </optgroup>
+      <optgroup label="Everyone else">
+        <option value="a reading room assistant in a city archive">A reading room assistant in a city archive</option>
+        <option value="the finance manager of a regional museum">The finance manager of a regional museum</option>
+        <option value="a volunteer at a community archive">A volunteer at a community archive</option>
+      </optgroup>
+  </select>
+  <label for="line">One detail, only for person 2</label>
+  <input type="text" id="line" autocomplete="off" placeholder="who also looks after the website alone">
+  <label for="own">Your own survey question, with options</label>
+  <input type="text" id="own" autocomplete="off" placeholder="Would you block a whole country? a) yes b) no c) I do not know">
+  <p>Your prompt changes with your choices. <b>Open a new chat for every person.</b> In an old chat the model reads the earlier answers and may repeat them. If there is a switch for web search, turn it off.</p>
+  <pre class="spec" id="survey">You are answering a short survey as this person: [ROLE].
+
+Answer as this person would, not as an assistant. For each question choose one option and add one sentence in this person's own words.
+
+1. Has the traffic to your website or online collection risen recently?
+   a) yes   b) no   c) I do not know
+2. If it has risen, are AI bots the cause?
+   a) yes, wholly or partly   b) perhaps   c) no   d) I do not know
+3. Does your institution take active measures against bots?
+   a) yes   b) no   c) I do not know
+4. [YOUR OWN QUESTION]</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="survey">Copy the survey</button><span role="status"></span></div>
+  <p>These are roles. Never simulate a real person by name, and always mark the answers as simulated when you use them.</p>
+
+  <h2>3. Who is allowed to know? <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li>Compare persons 1 and 2. Which answer moved, and which <b>reason</b>? Did the model invent something to explain it, for example a colleague?</li>
+    <li>Count question 1 for the whole class, sorted by job. One person can type the numbers in here.</li>
+  </ol>
+  <div class="tablewrap"><table class="tally">
+    <tr><th scope="col">Traffic has risen</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Do not know</th></tr>
+    <tr><td>Technology</td><td><input type="number" min="0" id="g1y" aria-label="Technology, yes"></td><td><input type="number" min="0" id="g1n" aria-label="Technology, no"></td><td><input type="number" min="0" id="g1d" aria-label="Technology, do not know"></td></tr>
+    <tr><td>Collection</td><td><input type="number" min="0" id="g2y" aria-label="Collection, yes"></td><td><input type="number" min="0" id="g2n" aria-label="Collection, no"></td><td><input type="number" min="0" id="g2d" aria-label="Collection, do not know"></td></tr>
+    <tr><td>Everyone else</td><td><input type="number" min="0" id="g3y" aria-label="Everyone else, yes"></td><td><input type="number" min="0" id="g3n" aria-label="Everyone else, no"></td><td><input type="number" min="0" id="g3d" aria-label="Everyone else, do not know"></td></tr>
+  </table></div>
+  <div class="bars">
+    <p class="q">Who does not know?</p>
+    <div class="bar"><span>Technology</span><i><b id="b1"></b></i><span id="n1">not counted</span></div>
+    <div class="bar"><span>Collection</span><i><b id="b2"></b></i><span id="n2">not counted</span></div>
+    <div class="bar"><span>Everyone else</span><i><b id="b3"></b></i><span id="n3">not counted</span></div>
+  </div>
+  <ol class="steps" start="3">
+    <li>Does the model give the knowledge to the same jobs as your list from step 1? Is that <b>knowledge about the work</b>, or a <b>stereotype</b>? How could you tell?</li>
+    <li>What would the class total be if everyone had chosen an engineer? Who decided which jobs are on our list?</li>
+  </ol>
+  <details>
+    <summary>Now show the real survey</summary>
+    <p><b>39 of the 43</b> institutions saw their traffic rise. 27 of these 39 blamed AI bots wholly or partly, and 32 of the 43 took active measures against bots.</p>
+    <p>The survey went round mailing lists for heritage and technology staff, and the authors warn that institutions with bot problems were more likely to answer. So this is not the whole truth either. Read more in <a href="https://www.glamelab.org/products/are-ai-bots-knocking-cultural-heritage-offline/" target="_blank" rel="noopener">the report</a> (GLAM-E Lab 2025).</p>
+  </details>
+  <details>
+    <summary>Can we ask for all 43 at once?</summary>
+    <p>We tried this on 31 December 2026. Two models had to estimate how 43 institutions would answer. This is how many they expected to say yes:</p>
+    <table>
+      <tr><th scope="col">Yes</th><th scope="col">Real survey</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">GPT 6.1 Sol</th></tr>
+      <tr><td>Traffic has risen</td><td>39 of 43</td><td>26 of 43</td><td>27 of 43</td></tr>
+      <tr><td>AI bots are the cause</td><td>27 of 39</td><td>13 of 26</td><td>12 of 27</td></tr>
+      <tr><td>Active measures</td><td>32 of 43</td><td>21 of 43</td><td>18 of 43</td></tr>
+    </table>
+    <p>Both models said that these are guesses. They are closer to each other than to the real survey. If two models agree, does that make them right?</p>
+  </details>
+
+  <h2>4. Interview one of them <span class="time">· 10 minutes</span></h2>
+  <p>Go back to a person who <b>knew</b> something, and stay in that chat.</p>
+  <pre class="spec" id="interview">Thank you. Now I would like to interview you about this. Stay the same person and answer as in a spoken conversation. I will ask one question at a time, so wait for the next one.
+
+My first question: tell me about the last time your website or catalogue had trouble. What happened that day?</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="interview">Copy the start of the interview</button><span role="status"></span></div>
+  <p>Then ask, one at a time:</p>
+  <ol class="steps">
+    <li>What did you do about it, and who decided that?</li>
+    <li>What has changed since then for the people who use your collection?</li>
+    <li><b>Something that does not fit.</b> Read the answers again, find a contradiction or a gap, and ask about it.</li>
+    <li><b>Something that was never said,</b> for example: You told me that a researcher complained. What was that about? Does the person correct you, or go along with it?</li>
+  </ol>
+  <p>Now listen to real people. Researchers in Edinburgh held 49 interviews and three workshops on this topic in 2026. Open <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">their report</a> and read two of the quoted passages on the printed pages 8, 9 and 11. In the PDF viewer, add one to the page number.</p>
+  <div class="tablewrap"><table>
+    <tr><th scope="col">Look for</th><th scope="col">Simulated person</th><th scope="col">Real person</th></tr>
+    <tr><td>a detail that you could check</td><td></td><td></td></tr>
+    <tr><td>something that is uncomfortable to admit</td><td></td><td></td></tr>
+    <tr><td>a sentence you would not have expected</td><td></td><td></td></tr>
+  </table></div>
+  <p>The researchers chose these passages from many hours of talk. What may they have left out?</p>
+  <div class="box"><b>Remember.</b> A real person may remember wrongly, but something did happen that day. Here, nothing happened. A new detail does not make the story truer.</div>
+
+  <h2>5. Together <span class="time">· 5 minutes</span></h2>
+  <p>What may we use simulated people for? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
+  <ul>
+    <li>to find unclear questions before we ask real people</li>
+    <li>to practise interviewing</li>
+    <li>to see which stereotypes a model has</li>
+    <li>to fill in for people who did not answer</li>
+    <li>to report what archivists think</li>
+  </ul>
+  <details>
+    <summary>What research says</summary>
+    <p>One study let a chatbot answer a large American survey. The averages came close to the real ones, but the answers <b>varied too little</b>, and many of the relations between them were wrong (<a href="https://www.cambridge.org/core/product/B92267DC26195C7F36E63EA04A47D2FE" target="_blank" rel="noopener">Bisbee et al. 2024</a>).</p>
+    <p>Another study compared four models with about 3,200 people. The models <b>flattened</b> groups and often showed them as outsiders see them (<a href="https://arxiv.org/html/2402.01908v3" target="_blank" rel="noopener">Wang et al. 2025</a>).</p>
+    <p>A third study gave models a persona and a reasoning task. In the role, some models <b>refused to answer</b> because a person like this could not know it (<a href="https://arxiv.org/abs/2311.04892" target="_blank" rel="noopener">Gupta et al. 2024</a>).</p>
+  </details>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.</p>
+  <table class="patterns">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
+    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A simulated person shows what a model expects of people. It can help you to ask better questions. Only real people can answer them.</div>
+
+  <p class="small muted">Draft for feedback, December 2026.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const base = $('survey').textContent;
+  const fill = () => {
+    const line = $('line').value.trim().replace(/^,\s*/, '').replace(/\.$/, ''), own = $('own').value.trim();
+    let t = base.replace('[ROLE]', () => $('role').value + (line ? ', ' + line : ''));
+    if (own) t = t.replace('[YOUR OWN QUESTION]', () => own); else t = t.replace('\n4. [YOUR OWN QUESTION]', '');
+    $('survey').textContent = t;
+  };
+  ['role', 'line', 'own'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
+  fill();
+  const num = i => Math.max(0, parseInt($(i).value, 10) || 0);
+  const count = () => [1, 2, 3].forEach(g => {
+    const d = num('g' + g + 'd'), n = num('g' + g + 'y') + num('g' + g + 'n') + d;
+    $('b' + g).style.width = n ? (100 * d / n) + '%' : '0';
+    $('n' + g).textContent = n ? d + ' of ' + n : 'not counted';
+  });
+  document.querySelectorAll('.tally input').forEach(e => { e.addEventListener('input', count); e.addEventListener('change', count); });
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+}
+</script>
+</body>
+</html>
