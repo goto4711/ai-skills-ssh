@@ -92,6 +92,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .plain:hover { background: #7E0021; }
   .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
   .codes { max-width: 460px; }
   .codes td { vertical-align: middle; }
   .codes td:first-child { width: 34px; }
@@ -127,7 +129,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <tr><td>nobody</td><td>The writer does not blame anybody.</td></tr>
   </table>
   <ol class="steps">
-    <li>Open the page once and leave it open, because the archive has enough traffic already. Read the <b>first 12 comments</b> from the top.</li>
+    <li>Open the page once and leave it open, because the archive has enough traffic already. Read the <b>first 12 comments</b> from the top, and count a reply as a comment too.</li>
     <li>Code them <b>alone</b>, one code for each comment. Do not talk yet. One of you is coder A and the other is coder B.</li>
     <li>Fill in your codes in the table in step 3 and look at your agreement. Then talk about one comment on which you disagree. If there is none, take the one that was hardest.</li>
     <li>Write <b>one extra rule</b> that would have settled it, and keep it for the chatbot.</li>
@@ -135,14 +137,16 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <h2>2. The same task with AI <span class="time">· 5 minutes</span></h2>
   <ol class="steps">
-    <li>Copy the 12 comments and number them. <b>Leave out the names.</b> Real people wrote these comments for the archive and not for a chatbot.</li>
-    <li>Paste them here with your rule, and copy the prompt into a new chat.</li>
+    <li>Copy all the comments from the blog and paste them here. The page takes out the names, dates and e-mail addresses and numbers the comments. Real people wrote them for the archive and not for a chatbot.</li>
+    <li>Read the prompt before you copy it. <b>Is there still a name inside a comment?</b> Then delete it in the box above. Copy the prompt into a new chat.</li>
   </ol>
   <label for="rule">Our extra rule</label>
   <input type="text" id="rule" autocomplete="off" placeholder="If a comment names two causes, use the one it names first.">
-  <label for="comments">The comments, numbered and without names</label>
+  <label for="comments">The comments, as copied from the blog</label>
   <textarea id="comments" rows="6" autocomplete="off"></textarea>
-  <pre class="spec" id="prompt">Below are 12 numbered comments by readers of a blog of the Internet Archive. Give each comment exactly one code.
+  <div class="range"><label for="from">From comment</label> <input type="number" id="from" min="1" value="1"> <label for="to">to</label> <input type="number" id="to" min="1" value="12"></div>
+  <p class="small muted" id="found" aria-live="polite">The text stays in your browser until you copy the prompt.</p>
+  <pre class="spec" id="prompt">Below are [N] numbered comments by readers of a blog of the Internet Archive. Give each comment exactly one code.
 
 Question: whom or what does the writer blame?
 
@@ -165,18 +169,18 @@ Comments:
   <div class="result" id="sum" aria-live="polite">Fill in the codes of two coders to see how often they agree.</div>
   <ol class="steps">
     <li>Do you agree more with each other or with the chatbot?</li>
-    <li>Look at each comment where the chatbot differs from both of you. Which words does it give as its reason? Is it wrong, or did your codebook allow it?</li>
-    <li>The box also shows how far you get by giving every comment the same code. Is your agreement much better than that?</li>
+    <li>Look at each comment where the chatbot differs from you. Which words does it give as its reason? Is it wrong, or did your codebook allow it?</li>
+    <li>The box also shows how far you get by giving every comment the same code. Is your agreement much better than that? Researchers often report a number that takes this into account, for example Cohen’s kappa.</li>
   </ol>
 
   <h2>4. Change the rule, not the codes <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
     <li>Rewrite your extra rule so that it settles one of the disagreements. Ask again in a new chat and fill in the new codes.</li>
     <li>Did the agreement go up? Did a code change that you did not expect?</li>
-    <li>Test the rule on comments that you have not used yet, for example the next five. A rule that only works on the comments it was made for is not a rule.</li>
+    <li>Test the rule on comments that you have not used yet, for example 13 to 17. Change the numbers below the box. A rule that only works on the comments it was made for is not a rule.</li>
   </ol>
 
-  <h2>5. Together <span class="time">· 5 minutes</span></h2>
+  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
   <ul>
     <li>Suppose there were 3,000 comments. How many would you code by hand before you trust the chatbot with the rest?</li>
     <li>You and the chatbot agree on all 12. Does this mean that the codes are right?</li>
@@ -199,11 +203,27 @@ Comments:
 {
   const $ = i => document.getElementById(i), N = 12;
   const base = $('prompt').textContent;
-  const fill = () => {
-    const r = $('rule').value.trim(), c = $('comments').value.trim();
-    $('prompt').textContent = base.replace('[RULE]\n', () => r ? '\nExtra rule: ' + r + '\n\n' : '\n').replace('[COMMENTS]', () => c || '[COMMENTS]');
+  // A comment on the blog is a line with the name, a line with the date, and then the text
+  const split = raw => {
+    const lines = raw.split(/\r?\n/).map(x => x.trim()), date = /^[A-Z][a-z]+ \d{1,2}, \d{4} at \d{1,2}:\d{2}\s*[ap]\.?m\.?$/i;
+    const at = lines.map((x, i) => date.test(x) ? i : -1).filter(i => i > 0), head = i => { let k = i - 1; while (k > 0 && !lines[k]) k--; return k; };
+    const names = at.map(i => lines[head(i)].replace(/ says:?$/i, '')).filter(x => x.length > 3).sort((x, y) => y.length - x.length);
+    return at.map((i, n) => {
+      let t = lines.slice(i + 1, n + 1 < at.length ? head(at[n + 1]) : lines.length).filter(x => x && !/^(reply|log in to reply)$/i.test(x)).join(' ');
+      t = t.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[e-mail]').replace(/(^|\s)@[\w-]+/g, '$1[name]');
+      names.forEach(x => { t = t.split(x).join('[name]'); });
+      return t;
+    });
   };
-  ['rule', 'comments'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
+  const fill = () => {
+    const r = $('rule').value.trim(), raw = $('comments').value.trim(), all = split(raw);
+    const lo = Math.max(1, parseInt($('from').value, 10) || 1), hi = Math.max(lo, parseInt($('to').value, 10) || lo);
+    const some = all.map((t, i) => (i + 1) + '. ' + t).slice(lo - 1, hi);
+    const c = all.length ? some.join('\n\n') : raw, n = all.length ? some.length : hi - lo + 1;
+    $('found').textContent = !raw ? 'The text stays in your browser until you copy the prompt.' : all.length ? 'Found ' + all.length + ' comments. ' + some.length + ' of them are in the prompt. The names and dates above them are gone, but look for names inside the text.' : 'The page does not recognise the comments. Number them yourself and take out the names.';
+    $('prompt').textContent = base.replace(/\[RULE\]\n|\[COMMENTS\]|\[N\]/g, k => k === '[N]' ? n : k === '[COMMENTS]' ? c || k : r ? '\nExtra rule: ' + r + '\n\n' : '\n');
+  };
+  ['rule', 'comments', 'from', 'to'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
   const nums = [...Array(N).keys()].map(i => i + 1), v = (w, i) => $(w + i).value;
   const count = () => {
     const out = $('sum'); out.textContent = '';
@@ -216,6 +236,8 @@ Comments:
       const diff = both.filter(i => v(x, i) !== v(y, i));
       say('p', name + ' agree on ' + (both.length - diff.length) + ' of ' + both.length + (diff.length ? '. They differ on ' + diff.join(', ') : '') + '.');
     });
+    const seen = nums.filter(i => v('a', i) && v('m', i) && !(v('a', i) === 'nobody' && v('m', i) === 'nobody')), same = seen.filter(i => v('a', i) === v('m', i));
+    if (seen.length) say('p', 'Leave out the comments that A and the chatbot both code as “nobody”. On the rest they agree on ' + same.length + ' of ' + seen.length + '.');
     const mine = nums.map(i => v('a', i)).filter(Boolean);
     if (any && mine.length) {
       const c = {}; mine.forEach(k => { c[k] = (c[k] || 0) + 1; });

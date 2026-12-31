@@ -92,6 +92,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .plain:hover { background: #7E0021; }
   .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
   .codes { max-width: 460px; }
   .codes td { vertical-align: middle; }
   .codes td:first-child { width: 34px; }
@@ -120,7 +122,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Work in pairs.</p>
 
   <h2>1. By hand first <span class="time">· 15 minutes</span></h2>
-  <p>Our question is <b>how do AI bots affect archives and museums that put their collections online?</b></p>
+  <p>This is our question:</p>
+  <div class="box"><b>How do AI bots affect archives and museums that put their collections online?</b></div>
   <ol class="steps">
     <li>Find <b>five sources</b> without a chatbot. Use a search engine, the library catalogue or the references in a source that you already have. If the search engine shows an AI summary, scroll past it.</li>
     <li>Note for each one <b>who speaks</b> and <b>where its facts come from</b>. A news article may rest on a report, and the report on a survey.</li>
@@ -148,7 +151,7 @@ For each source give the title, the author or organisation, the date and a link.
     <label for="title">Title</label>
     <input type="text" id="title" autocomplete="off" required>
     <label for="by">Found by</label>
-    <select id="by"><option value="us">us</option><option value="chatbot">the chatbot</option></select>
+    <select id="by"><option value="us">us, by hand</option><option value="chatbot">the chatbot</option></select>
     <label for="who">Who speaks?</label>
     <select id="who">
       <option>an archive, library or museum</option><option>a news medium</option><option>a researcher</option><option>a technology or AI company</option><option>a news publisher that blocks crawlers</option><option>a government or a lawyer</option><option>a reader or user</option>
@@ -156,6 +159,8 @@ For each source give the title, the author or organisation, the date and a link.
     </select>
     <label for="rests">Where do its facts come from?</label>
     <input type="text" id="rests" autocomplete="off" placeholder="its own survey, or the name of another source">
+    <label for="place">Country and language, if you know them</label>
+    <input type="text" id="place" autocomplete="off" placeholder="Netherlands, Dutch">
     <p><button type="submit" class="plain">Add the source</button> <span id="said" role="status" class="small muted"></span></p>
   </form>
   <div class="tablewrap"><table id="list" hidden>
@@ -174,7 +179,7 @@ For each source give the title, the author or organisation, the date and a link.
     <li>Who found something, and why was it not in the first list?</li>
   </ol>
 
-  <h2>5. Together <span class="time">· 5 minutes</span></h2>
+  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
   <ul>
     <li>Which sources repeat each other? How many independent sources do you really have?</li>
     <li>What did you find that the chatbot could not, and the other way round?</li>
@@ -223,17 +228,19 @@ For each source give the title, the author or organisation, the date and a link.
     });
     const none = kinds.filter(k => !rows.some(r => r.who === k));
     line(sum, 'p', none.length ? 'Nobody speaks yet for: ' + none.map(k => k.replace(/^an? /, '')).join('; ') + '.' : 'Every voice on our list is there. Who is not on our list?');
+    const places = [...new Set(rows.map(r => r.place).filter(Boolean))];
+    if (places.length) line(sum, 'p', 'Countries and languages: ' + places.join('; ') + '.');
     const g = {};
     rows.forEach(r => { const k = r.rests.toLowerCase().replace(/^(the|a|an|its own)\s+/, '').trim(); if (k) (g[k] = g[k] || []).push(r); });
     Object.values(g).filter(a => a.length > 1).forEach(a => line(sum, 'p', a.length + ' sources rest on “' + a[0].rests + '”: ' + a.map(r => r.title).join('; ') + '.'));
-    $('export').textContent = rows.map((r, i) => (i + 1) + '. ' + r.title + '\n   found by: ' + r.by + '; who speaks: ' + r.who + '; facts from: ' + (r.rests || 'not noted')).join('\n');
+    $('export').textContent = rows.map((r, i) => (i + 1) + '. ' + r.title + '\n   found by: ' + r.by + '; who speaks: ' + r.who + '; facts from: ' + (r.rests || 'not noted') + (r.place ? '; ' + r.place : '')).join('\n');
   };
   $('add').addEventListener('submit', e => {
     e.preventDefault();
     const t = $('title').value.trim();
     if (!t) { $('said').textContent = 'Write a title first.'; return; }
-    rows.push({ title: t, by: $('by').value, who: $('who').value, rests: $('rests').value.trim() });
-    $('title').value = $('rests').value = ''; $('said').textContent = 'Added.'; $('title').focus(); draw();
+    rows.push({ title: t, by: $('by').value, who: $('who').value, rests: $('rests').value.trim(), place: $('place').value.trim() });
+    $('title').value = $('rests').value = $('place').value = ''; $('said').textContent = 'Added.'; $('title').focus(); draw();
   });
   draw();
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {

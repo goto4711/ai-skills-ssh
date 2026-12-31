@@ -92,6 +92,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .plain:hover { background: #7E0021; }
   .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
   .codes { max-width: 460px; }
   .codes td { vertical-align: middle; }
   .codes td:first-child { width: 34px; }
@@ -136,7 +138,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <textarea id="post" rows="6" autocomplete="off"></textarea>
   <pre class="spec" id="prompt">Below is a short text. Write in two sentences what happened and why.
 
-[THE POST]</pre>
+[the post appears here when you paste it above]</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
 
   <h2>3. Compare <span class="time">· 10 minutes, in pairs</span></h2>
@@ -144,7 +146,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <label for="version">One version</label>
   <textarea id="version" rows="4" autocomplete="off"></textarea>
   <p id="result" class="result" aria-live="polite">Paste the post in step 2 and a version here.</p>
-  <p class="small muted">The page only compares words and ignores small ones such as “the” and “of”. It cannot tell whether a new word is a problem. The texts stay in your browser.</p>
+  <p class="small muted">The page only compares the spelling of words and ignores small ones such as “the” and “of”. It cannot tell whether a new word is a problem. The texts stay in your browser.</p>
   <ol class="steps">
     <li>Look at each new word. Does it say the same as the post, or something else? Find the sentence in the post that it replaces.</li>
     <li>Does a version give a <b>cause</b> that is not in the post? Who added it, one of you or the chatbot?</li>
@@ -163,7 +165,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <p>The <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">Guardian</a> reports 2.5 million requests in four days at the Wellcome Collection, and 500,000 requests in seven minutes at Oxford’s research archive. Which site was hit harder? Decide first and write down how you know. Then ask the chatbot.</p>
   </details>
 
-  <h2>5. Together <span class="time">· 10 minutes</span></h2>
+  <h2>5. Together <span class="time">· 10 minutes, the whole class</span></h2>
   <p>When is a summary good enough? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
   <ul>
     <li>to decide whether a text is worth reading</li>
@@ -191,10 +193,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   const base = $('prompt').textContent;
   const small = new Set('a an the and or but nor so if as of to in on at by for from with without into onto over than then that this these those there here it its they them their we us our you your he she his her i me my is are was were be been being am has have had do does did will would can could may might must shall should not no who whom whose which what when where why how all any some such also more most very too just only both each because while during after before about between'.split(' '));
   const words = t => t.replace(/[’‘]/g, "'").match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) || [];
-  const stem = w => { w = w.toLowerCase().replace(/'s$/, ''); const s = w.replace(/(ies|ied)$/, 'y').replace(/(ing|ed|es|s|ly)$/, '').replace(/e$/, ''); return s.length > 2 ? s : w; };
+  const stem = w => { w = w.toLowerCase().replace(/'s$/, ''); const s = w.replace(/(ies|ied)$/, 'y').replace(/(ing|ed|es|s|ly)$/, '').replace(/e$/, '').replace(/z$/, 's'); return s.length > 2 ? s : w; };
   const fill = () => {
     const p = $('post').value.trim(), v = $('version').value.trim(), out = $('result');
-    $('prompt').textContent = p ? base.replace('[THE POST]', () => p) : base;
+    $('prompt').textContent = p ? base.replace('[the post appears here when you paste it above]', () => p) : base;
     if (!p || !v) { out.textContent = 'Paste the post in step 2 and a version here.'; return; }
     const known = new Set();
     words(p).forEach(w => [w, ...w.split('-')].forEach(x => known.add(stem(x))));

@@ -92,6 +92,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .plain:hover { background: #7E0021; }
   .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
   .codes { max-width: 460px; }
   .codes td { vertical-align: middle; }
   .codes td:first-child { width: 34px; }
@@ -135,10 +137,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
 
   <h2>3. Find out <span class="time">· 20 minutes, in groups</span></h2>
-  <p>Each group takes one or two of these. Go to the source and do not ask the chatbot.</p>
+  <p>Each group takes <b>one</b> of these. If two groups have the same one, compare your decisions at the end. Go to the source and do not ask the chatbot.</p>
   <div class="tablewrap"><table>
     <tr><th scope="col">Material</th><th scope="col">Where to look</th></tr>
-    <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
+    <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch, so choose it only if one of you reads Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
   </table></div>
   <h3>Your record</h3>
   <label for="mat">Material</label>
@@ -148,7 +150,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <label for="rules">What do the rules say, and where did you find this?</label>
   <textarea id="rules" rows="2" autocomplete="off"></textarea>
   <label for="dec">Our decision</label>
-  <select id="dec"><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask first</option><option>we do not give it to any model</option></select>
+  <select id="dec"><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask for permission first</option><option>we do not give it to any model</option></select>
   <label for="next">What do we do now, or whom do we ask?</label>
   <textarea id="next" rows="2" autocomplete="off"></textarea>
   <pre class="spec" id="record"></pre>
@@ -165,7 +167,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>the chatbot’s answer, in a thesis about chatbots</li>
   </ul>
 
-  <h2>5. When do I not use AI? <span class="time">· 10 minutes, together</span></h2>
+  <h2>5. When do I not use AI? <span class="time">· 10 minutes, the whole class</span></h2>
   <ol class="steps">
     <li>Each group reports its decision in one minute. Did somebody have a similar case and decide differently?</li>
     <li>Suppose all the rules allowed it. Would you still do one of these yourself?
