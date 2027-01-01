@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One collection, several methods</title>
+<meta name="description" content="The project at the end of the course: a group studies one collection with several methods">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
+<link rel="stylesheet" href="course.css">
+<script src="course.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Digital research with a chatbot</a> &middot; <a href="../notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>One collection, several methods</h1>
+  <p class="sub">Digital research with a chatbot &middot; Project, <span class="g">two sessions of 90 minutes</span><span class="s">for one person, about three hours</span></p>
+  </div>
+  <img class="art" src="img/course-project.svg" width="360" height="200" alt="Four tools point at the same collection of papers in the middle">
+  </div>
+
+  <div data-mode></div>
+
+  <p class="lead">In the seven sessions, you tried one method after the other. In this project you use several of them for the same question. Each method sees something else, and you find out what they can tell you together.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and a table.<span class="g"> Work in groups of three or four, and each of you needs a laptop. One of you writes on this page for the whole group.</span> It helps if you have done at least three of the sessions. <span class="g">You can stop after step 3 and do the rest in a second session.</span><span class="s">You can stop after every step.</span></p>
+
+  <h2>1. A collection and a question <span class="time">&middot; 30 minutes</span></h2>
+  <ol class="steps">
+    <li><b>Choose a collection.</b> Take your own table, or our table with the 20 hearings. The page <a href="table.html">Make your own table</a> helps you to make and check one.</li>
+    <li><b>Ask one question</b> that nobody can answer by reading a single text. For our hearings, you could take one of these.
+      <ul><li>When people speak about privacy, whose privacy is it?</li><li>Who is responsible when a machine makes a mistake?</li><li>Who speaks about jobs, and who speaks for those who may lose them?</li></ul></li>
+    <li><b>Write down what you expect.</b> Later you can see whether the methods only told you what you thought already.</li>
+  </ol>
+  <div class="t"><label for="question"><span class="g">Our</span><span class="s">My</span> question</label>
+  <textarea id="question" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="about">The collection: what is in it, who made it, and what is one row?</label>
+  <textarea id="about" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="missing">Who or what is missing in it?</label>
+  <textarea id="missing" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect</label>
+  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>2. By hand, ten rows <span class="time">&middot; 25 minutes</span></h2>
+  <p><span class="g">All of you read the same ten rows. The page chooses them by chance. If you use the same number and the same word, each of you gets the same rows on your own computer.</span><span class="s">Read ten rows before you use a chatbot. The page chooses them by chance.</span></p>
+  <div class="pair2"><div><label for="must">Only rows with this word (can stay empty)</label><input type="text" id="must" autocomplete="off"></div><div><label for="seed">Any number from 1 to 999</label><input type="number" id="seed" min="1" max="999" value="1"></div></div>
+  <label for="owntable">Your own table (.csv), if you do not use ours</label><input type="file" id="owntable" accept=".csv,.tsv,.txt,text/csv" data-nosave>
+  <p><button type="button" class="plain" id="draw">Give me ten rows</button> <span class="small" id="drawsay" role="status"></span></p>
+  <div class="scroll read" id="sample" tabindex="0" role="region" aria-label="The ten rows" hidden></div>
+  <pre id="sampletext" hidden></pre>
+  <ol class="steps">
+    <li><span class="g">Each of you answers the question for these ten rows alone, on paper.</span><span class="s">Answer the question for these ten rows.</span> Write “not said” if a row has no answer.</li>
+    <li class="g">Compare your answers. Where do you differ, and why?</li>
+    <li class="s">Which row was the hardest, and why?</li>
+    <li>Is this still a good question? Change it now if the rows cannot answer it.</li>
+  </ol>
+  <div class="t"><label for="byhand">What <span class="g">we</span><span class="s">I</span> found in the ten rows by hand</label>
+  <textarea id="byhand" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>3. <span class="g">One method for each of you</span><span class="s">Two methods</span> <span class="time">&middot; 35 minutes</span></h2>
+  <p><span class="g">Now each of you takes another method. Work at the same time, each in your own chat. A group of three can leave out one of the four.</span><span class="s">Take two of these methods, and use a new chat for each of them.</span> Do what you did in the sessions. Ask, check three places by hand and change one setting.</p>
+  <p class="small muted">Open your method. The prompts are a beginning, and you can change them so that they fit your question.</p>
+  <details class="method" id="m-words"><summary>Words <span class="small muted">(session 2)</span></summary>
+  <p>Attach the table. One program counts your words in all rows.</p>
+  <div class="input"><label for="in-words">Words to count, with commas between them</label><input type="text" id="in-words" placeholder="privacy, private, secret" autocomplete="off"></div>
+  <pre class="spec" id="p-words" tabindex="0" data-prompt="I have attached a table with texts. The texts are in the column “text”, and the year is in the column “year” if there is one.
+
+Write and run a program that counts these words in the column “text”: [WORDS]. Count whole words only, in capital and small letters. Give me one table with one line for each year, the number of all words in this year and how often each word occurs. If there is no year, count the whole table.
+
+At the end, tell me in at most four sentences what you decided without asking me.">I have attached a table with texts. The texts are in the column “text”, and the year is in the column “year” if there is one.
+
+Write and run a program that counts these words in the column “text”: [WORDS]. Count whole words only, in capital and small letters. Give me one table with one line for each year, the number of all words in this year and how often each word occurs. If there is no year, count the whole table.
+
+At the end, tell me in at most four sentences what you decided without asking me.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="p-words">Copy the prompt</button><span role="status"></span></div>
+  <div class="t"><label for="r-words">Words, what this method shows in one sentence</label>
+  <textarea id="r-words" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="c-words">Words, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
+  <textarea id="c-words" rows="2" autocomplete="off"></textarea></div>
+  </details>
+  <details class="method" id="m-topics"><summary>Topics <span class="small muted">(session 3)</span></summary>
+  <p>Attach the table. This works best with more than 200 rows. If you have fewer, take another method.</p>
+  <pre class="spec" id="p-topics" tabindex="0" data-prompt="I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (LDA). Use exactly these settings: 6 topics, random start 1, 50 rounds. Leave out the usual small words of the language of the texts, and all words that occur in more than a fifth of the rows.
+
+For each topic, give me the ten strongest words and the numbers of the three rows in which it is strongest. Do not give the topics names. At the end, list everything else that you decided.">I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (LDA). Use exactly these settings: 6 topics, random start 1, 50 rounds. Leave out the usual small words of the language of the texts, and all words that occur in more than a fifth of the rows.
+
+For each topic, give me the ten strongest words and the numbers of the three rows in which it is strongest. Do not give the topics names. At the end, list everything else that you decided.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="p-topics">Copy the prompt</button><span role="status"></span></div>
+  <div class="t"><label for="r-topics">Topics, what this method shows in one sentence</label>
+  <textarea id="r-topics" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="c-topics">Topics, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
+  <textarea id="c-topics" rows="2" autocomplete="off"></textarea></div>
+  </details>
+  <details class="method" id="m-names"><summary>Names and a network <span class="small muted">(sessions 4 and 5)</span></summary>
+  <p>Copy the prompt and the ten rows from step 2 into one message. To draw the network, put the lines into the page of <a href="networks.html">session 5</a>.</p>
+  <pre class="spec" id="p-names" tabindex="0" data-prompt="Below are ten texts. Each one begins with its number. Read them and write down every person, company, organisation and country that is named in them. Do not use a program.
+
+Give me one line for each name in each text, with a semicolon between the three parts: number of the text; name; kind (person, company, organisation or country). After the lines, tell me which people are in the texts without a name.">Below are ten texts. Each one begins with its number. Read them and write down every person, company, organisation and country that is named in them. Do not use a program.
+
+Give me one line for each name in each text, with a semicolon between the three parts: number of the text; name; kind (person, company, organisation or country). After the lines, tell me which people are in the texts without a name.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="p-names">1. Copy the prompt</button><button type="button" data-copy="sampletext">2. Copy the ten rows</button><span role="status"></span></div>
+  <div class="t"><label for="r-names">Names and a network, what this method shows in one sentence</label>
+  <textarea id="r-names" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="c-names">Names and a network, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
+  <textarea id="c-names" rows="2" autocomplete="off"></textarea></div>
+  </details>
+  <details class="method" id="m-tone"><summary>Tone <span class="small muted">(session 6)</span></summary>
+  <p>Copy the prompt and the ten rows from step 2 into one message. Decide on your own before you read the answer.</p>
+  <div class="input"><label for="in-tone">Two words for the tone, with a comma between them</label><input type="text" id="in-tone" placeholder="trust, mistrust" autocomplete="off"></div>
+  <pre class="spec" id="p-tone" tabindex="0" data-prompt="Below are ten texts. Each one begins with its number. Read every text and decide whether its tone is [WORDS], both or neither. Do not use a program.
+
+Give me one table with the number, your decision, the words in the text that led you to it, and how sure you are (sure or not sure). Do not change the words of the texts. At the end, tell me in two sentences where you drew the line between the two words.">Below are ten texts. Each one begins with its number. Read every text and decide whether its tone is [WORDS], both or neither. Do not use a program.
+
+Give me one table with the number, your decision, the words in the text that led you to it, and how sure you are (sure or not sure). Do not change the words of the texts. At the end, tell me in two sentences where you drew the line between the two words.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="p-tone">1. Copy the prompt</button><button type="button" data-copy="sampletext">2. Copy the ten rows</button><span role="status"></span></div>
+  <div class="t"><label for="r-tone">Tone, what this method shows in one sentence</label>
+  <textarea id="r-tone" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="c-tone">Tone, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
+  <textarea id="c-tone" rows="2" autocomplete="off"></textarea></div>
+  </details>
+
+  <h2>4. Put the results next to each other <span class="time">&middot; 35 minutes</span></h2>
+  <ol class="steps">
+    <li class="g"><b>Each of you explains one result</b> in two minutes. The others ask who decided it, the collection, the program, the chatbot or you.</li>
+    <li class="s"><b>Put your two results next to each other</b> and the answers by hand below them.</li>
+    <li><b>Look for a contradiction.</b> Does one method show something that another one does not? For example, a word can become more frequent while nobody speaks about it with fear.</li>
+    <li><b>Go back to the rows.</b> Find one row that supports your answer and one that speaks against it.</li>
+    <li><b>Try to be wrong.</b> Take the result that you like best, and check it with another method.</li>
+  </ol>
+  <div class="t"><label for="agree">Where do the methods agree?</label>
+  <textarea id="agree" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="against">Where do they not agree, and what could be the reason?</label>
+  <textarea id="against" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="rows">One row that supports <span class="g">our</span><span class="s">my</span> answer and one that speaks against it, with their numbers</label>
+  <textarea id="rows" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>5. Write one report <span class="time">&middot; 25 minutes</span></h2>
+  <p>Write two sentences as in every session. <span class="h">The page then puts everything together into one report that somebody else can test.</span><span class="d">Then put everything together in your document, with the prompts at the end.</span></p>
+  <div class="t"><label for="yes">A sentence that the result supports</label>
+  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
+  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="next">What <span class="g">we</span><span class="s">I</span> would do next if <span class="g">we</span><span class="s">I</span> had more time</label>
+  <textarea id="next" rows="2" autocomplete="off"></textarea></div>
+  <div class="h"><h3><span class="g">Our</span><span class="s">My</span> report</h3>
+  <pre class="spec" id="report" tabindex="0"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="report">Copy the report</button><span role="status"></span></div></div>
+  <p class="small">Say in the report that you used a chatbot, and which one. The prompts at the end show what you asked.</p>
+
+  <h2>6. <span class="g">Show it to the others</span><span class="s">Read it again</span> <span class="time">&middot; 30 minutes</span></h2>
+  <p class="g">Each group shows its report for five minutes. The other groups have one task. They look for the sentence that the result does not support.</p>
+  <p class="s">Put the report away for a day. Then read it as if somebody else had written it, and look for the sentence that the result does not support.</p>
+  <ul>
+    <li>Which decision changed the result most, and who made it?</li>
+    <li>What could you only find because you used more than one method?</li>
+    <li>What would a person who knows this collection well tell you?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> One method always gives you a result. Only a second one shows you how much of it came from the method.</div>
+  <div data-keep></div>
+  <p class="small muted">Draft, January 2027. We have not tried this project with a class or in a chatbot yet.</p>
+</div>
+<script>
+{
+  const page = Course.study();
+  Notes.start({ unit: 'course-project', title: 'One collection, several methods', parts: {} });
+  if (page && page.start) page.start();
+  Course.copies();
+}
+</script>
+</body>
+</html>

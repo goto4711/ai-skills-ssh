@@ -86,6 +86,34 @@ window.Course = (() => {
     show();
   };
 
+  /* ---------- The project ---------- */
+  const study = () => {
+    const METHODS = [['words', 'Words'], ['topics', 'Topics'], ['names', 'Names'], ['tone', 'Tone']]; let own = null, file = '', rows = [];
+    const prompts = () => METHODS.forEach(([k]) => { const p = $('p-' + k), i = $('in-' + k); if (!i) return; const v = i.value.split(',').map(x => x.trim()).filter(Boolean); p.textContent = v.length ? p.dataset.prompt.replace('[WORDS]', k === 'tone' ? v.map(x => '“' + x + '”').join(', ') : v.join(', ')) : p.dataset.prompt; });
+    /* Ten rows by chance, the same ones for the same number */
+    const chance = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const draw = quiet => {
+      const say = $('drawsay'), n = +$('seed').value, w = $('must').value.toLowerCase().trim(); if (!Number.isInteger(n) || n < 1 || n > 999) { say.textContent = 'Choose a number from 1 to 999.'; return; } say.textContent = 'The table is loading …';
+      (own ? Promise.resolve(own) : load('data/hearings.csv')).then(R => {
+        const X = R.map((r, i) => ({ ...r, id: (r.id || '').trim() || String(i + 1) })).filter(r => r.text.trim() && (!w || (' ' + tokens(r.text).join(' ') + ' ').includes(' ' + tokens(w).join(' ') + ' '))), f = chance(n); for (let i = X.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [X[i], X[j]] = [X[j], X[i]]; }
+        rows = X.slice(0, 10).sort((a, b) => a.id - b.id || a.id.localeCompare(b.id)); $('sample').hidden = !rows.length; $('sample').scrollTop = 0;
+        $('sample').replaceChildren(...rows.map(r => { const p = make('p'); p.append(make('b', r.id + '. '), make('span', [r.year, r.speaker || r.author].filter(Boolean).join(', ') + '. ', 'small muted'), r.text); return p; }));
+        $('sampletext').textContent = rows.map(r => '[' + r.id + '] ' + r.text.trim()).join('\n\n');
+        say.textContent = X.length ? (w ? 'The word is in ' + num(X.length) + ' of ' + num(R.length) + ' rows. ' : '') + (X.length < 10 ? 'These are all of them.' : 'Here are ten rows' + (own ? ' from ' + file : ' from the hearings') + '.') : 'No row has this word.'; drawn = true; report();
+      }, () => late(say));
+    }; let drawn = false;
+    const report = () => {
+      const v = i => $(i) ? $(i).value.trim() : '', out = [], add = (h, t) => { if (t) out.push(h + '\n' + t); }, used = METHODS.filter(([k]) => v('r-' + k) || v('c-' + k));
+      add('Question', v('question') || 'not filled in yet'); add('Collection', [v('about'), v('missing') && 'What is missing: ' + v('missing')].filter(Boolean).join('\n')); add('What we expected', v('expect')); add('Ten rows by hand', [v('byhand'), drawn && rows.length ? 'Rows ' + rows.map(r => r.id).join(', ') + (v('must') ? ', all with the word “' + v('must') + '”' : '') : ''].filter(Boolean).join('\n'));
+      used.forEach(([k, n]) => add('Method: ' + n, [v('r-' + k), v('c-' + k) && 'Check: ' + v('c-' + k)].filter(Boolean).join('\n')));
+      add('Where the methods agree', v('agree')); add('Where they do not agree', v('against')); add('Rows for and against', v('rows')); add('The result supports', v('yes')); add('The result does not support', v('no')); add('What comes next', v('next')); add('We asked, it decided, we checked', [v('l1'), v('l2'), v('l3')].filter(Boolean).join('\n'));
+      used.forEach(([k, n]) => add('Prompt for ' + n.toLowerCase(), $('p-' + k).textContent)); $('report').textContent = document.documentElement.classList.contains('alone') ? out.join('\n\n').replace('What we expected', 'What I expected').replace('We asked, it decided, we checked', 'I asked, it decided, I checked') : out.join('\n\n');
+    };
+    $('draw').addEventListener('click', () => { draw(); changed(); }); $('owntable').addEventListener('change', () => { const f = $('owntable').files[0]; if (!f) { own = null; return; } f.arrayBuffer().then(b => { const d = objects(decode(b)); if (!d.length || !('text' in d[0])) { own = null; $('drawsay').textContent = 'The page needs a CSV table with a column called text. The page “Make your own table” can help.'; return; } own = d; file = f.name; draw(); }); });
+    document.addEventListener('input', () => { prompts(); report(); }); document.addEventListener('mode', report);
+    return { start: () => { prompts(); METHODS.forEach(([k]) => { if ($('r-' + k).value.trim()) $('m-' + k).open = true; }); if ($('byhand').value.trim() && !own) draw(); report(); } };
+  };
+
   /* ---------- 1. The collection ---------- */
   const collection = () => {
     const TEN = data('ten'), ours = $('ourten');
@@ -252,5 +280,5 @@ window.Course = (() => {
     return { start: () => { gallery(); scheme(); compare(); }, part: { at: $('schemes'), get: () => mine, set: d => { Object.keys(mine).forEach(k => delete mine[k]); Object.entries(d).forEach(([k, v]) => { if (P[k - 1] && v) mine[k] = { kind: '', people: '', doing: '', how: '', ...v }; }); }, lines: () => chosen().map(n => ['Picture ' + n, [mine[n].kind, mine[n].people !== '' ? mine[n].people + (String(mine[n].people) === '1' ? ' person' : ' people') : '', mine[n].doing, mine[n].how].filter(Boolean).join('; ') || 'not described yet']) } };
   };
 
-  return { mytable, collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
+  return { study, mytable, collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
 })();

@@ -85,3 +85,11 @@ table.small td, table.small th { font-size: 15px; }
 .checklist { list-style: none; padding: 0; margin: 8px 0 14px; }
 .checklist li { padding: 6px 10px 6px 14px; margin: 6px 0; border-left: 4px solid #3F6391; }
 .checklist li.todo { border-left-color: #BC0031; font-weight: 600; }
+.finish { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border: 2px solid #BC0031; border-radius: 10px; overflow: hidden; margin: 22px 0; }
+.finish .art { height: 100%; object-fit: contain; border-radius: 0; background: #FBEEF1; }
+.finish > div { padding: 8px 18px 12px; } .finish h3 { margin: 8px 0 2px; font-size: 21px; color: #BC0031; } .finish p { margin: 4px 0 8px; }
+@media (max-width: 640px) { .finish { grid-template-columns: minmax(0, 1fr); } }
+.method { border: 1px solid #BEC6D1; border-radius: 8px; padding: 10px 16px; margin: 10px 0; }
+.method > summary { font-size: 18px; }
+#sample { max-height: 420px; padding: 10px 14px; }
+#sample p { margin: 0 0 12px; }

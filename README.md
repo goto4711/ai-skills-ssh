@@ -26,6 +26,7 @@ The second part is a course, *Digital research with a chatbot*, with seven sessi
 | 5. Networks | `course/networks.html` |
 | 6. Tone | `course/tone.html` |
 | 7. Pictures | `course/pictures.html` |
+| Project, one collection and several methods | `course/project.html` |
 | Help with making and checking a CSV table | `course/table.html` |
 | The files and prompts in one folder, for Copilot and similar programs | `course/folder.html` and `course/digital-research-with-a-chatbot.zip` |
 
