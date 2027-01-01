@@ -82,8 +82,9 @@ window.Analyse = (() => {
   ];
   const km = (a, b, c, d) => { const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(Math.min(1, h))); };
   const degree = s => { const m = /^\s*([+\-−–]?)\s*(\d{1,3}(?:[.,]\d+)?)\s*°?\s*([NSEWO]?)\s*$/i.exec(s || ''); if (!m) return null; const v = +m[2].replace(',', '.'); return m[1] && m[1] !== '+' || /[SW]/i.test(m[3]) ? -v : v; };
+  /* Some chats lose the ends of the lines when you copy, so a new number after a position begins a new line */
   /* Reads the lines of a table, with semicolons, tabs, upright lines or commas between the parts */
-  const table = raw => raw.split('\n').map(l => l.trim().replace(/^\|/, '').replace(/\|$/, '')).filter(l => l && !/^[\s|:\-]+$/.test(l)).map(l => {
+  const table = raw => raw.replace(/(\d°? ?[NSEWO]?)[ \t]+(?=\d{1,3}\s*;\s*[^\s\d+\-−–])/g, '$1\n').split('\n').map(l => l.trim().replace(/^\|/, '').replace(/\|$/, '')).filter(l => l && !/^[\s|:\-]+$/.test(l)).map(l => {
     const sep = [';', '|', '\t', ','].find(x => l.split(x).length >= 4); if (!sep) return null;
     let c = l.split(sep).map(x => x.trim().replace(/^["*`]+|["*`]+$/g, '')); const both = /^([^,]+\d),\s*([+\-−–]?\d.*)$/.exec(c[c.length - 1]); if (sep !== ',' && both && degree(both[1]) !== null && degree(both[2]) !== null) c.splice(-1, 1, both[1], both[2]);
     const n = /^\D{0,9}(\d+)\D{0,2}$/.exec(c[0]); if (!n) return null;
