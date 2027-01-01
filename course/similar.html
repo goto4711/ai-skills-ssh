@@ -178,6 +178,7 @@ At the end, tell me in at most four sentences what you decided without asking me
   <ol class="steps">
     <li>Send the prompt in the same chat, or change the second field above.</li>
     <li>Which hearings are close to each other now? Look at the years.</li>
+    <li>Ask for the 100 most frequent words instead of 50. Which pairs stay, and which ones are gone?</li>
     <li>In the topic model of part 3, the same small words were only in the way. When is a word in the way, and when is it the evidence?</li>
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Use the same 20 texts again, but compare something else. Do not leave out any small words this time. Take only the 50 most frequent words of the whole table. For each text, calculate how large the share of each of these words is, and turn the shares into z-scores. The distance between two texts is the average of the absolute differences of these 50 z-scores. This is called Burrows’s Delta, and a small number means that two texts are alike.
@@ -192,12 +193,12 @@ For each hearing, name the two hearings with the smallest distance, with the num
   <textarea id="no" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-similar.svg" alt="Two squares with 20 by 20 fields. On the left, a few dark fields far from each other. On the right, darker fields near the middle line." loading="lazy"><figcaption>All 20 hearings in the order of time. On the left they are compared by subject, and on the right by the 50 most frequent words. Darker means more similar.</figcaption></figure><ul>
-      <li>In the passages, A and B belong together, because machines do the work of people in both. But they share only 1 word about it, <i>workers</i>. C and D are about companies that collect data, and they share <i>data, information</i>. We understand that “take the place of” and “replace” mean the same. A program that counts words does not.</li>
-      <li>By subject, the two hearings about artificial intelligence of 2016 and 2023 are most alike, with 0.55. The two about robots of 1982 and 1983 come next, with 0.48. Facial recognition in 2012 and Facebook in 2018 are a pair too, with 0.40.</li>
-      <li>The hearing about privacy of 1966 is most similar to the one about data mining of 2003, with 0.38. There are 37 years between them. In both, people speak about information, data and the government.</li>
-      <li>We repeated this 50 times with only half of the rows, chosen by chance. The two hearings about artificial intelligence found each other every time, and those of 1966 and 2003 in 35 of 50 tries. So not every pair is equally sure.</li>
-      <li>With the 50 most frequent words, the hearing of 2023 is closest to those of 2018 and 2013, and not to the one of 2016 about the same subject. In general, hearings that are less than 20 years apart have a distance of 1.08, and those more than 40 years apart 1.39. The way of speaking changes slowly.</li>
-      <li>One sentence that the result supports: “In our table, the hearings about artificial intelligence use the same words more than any other two.” One that it does not support: “Congress had the same opinion about privacy in 1966 and 2003.” Two people can use the same words and disagree.</li>
+      <li>In the passages, A and B belong together, because machines do the work of people in both. But they share only one word about it, <i>workers</i>. C and D are about companies that collect data, and they share <i>data, information</i>. We understand that “take the place of” and “replace” mean the same. A program that counts words does not.</li>
+      <li>By subject, the two hearings about artificial intelligence of 2016 and 2023 are most alike, with 0.55. But 0.24 of this comes from a single word, <i>ai</i>. The two about robots of 1982 and 1983 follow with 0.48, the two about the internet of 1995 and 1999 with 0.43, and facial recognition in 2012 and Facebook in 2018 with 0.40.</li>
+      <li>The hearing about privacy of 1966 is most similar to the one about data mining of 2003, with 0.38. There are 37 years between them. But the hearing of 1974 is almost as close, with 0.37. We repeated the comparison 50 times with only half of the rows, chosen by chance. The two hearings about artificial intelligence found each other every time, and those of 1966 and 2003 only in 35 of 50 tries. So not every pair is equally sure.</li>
+      <li>With the 50 most frequent words, the hearing of 2023 is closest to the one of 2018 about Facebook. With the 100 most frequent words, it is closest to the other one about artificial intelligence again. So this result depends on our setting, and we should not build a story on it.</li>
+      <li>One pattern stays with both settings. Hearings that are close in time are also closer in their small words. With 50 words, the average distance is 1.08 if they are less than 20 years apart, and 1.39 if they are more than 40 years apart. This may come from the speakers, or from the people who wrote the minutes.</li>
+      <li>One sentence that the result supports: “In our table and with our weights, the two hearings about artificial intelligence are most similar.” One that it does not support: “Congress had the same opinion about privacy in 1966 and 2003.” Two people can use the same words and disagree.</li>
     </ul>
   </details></div>
 
@@ -220,7 +221,7 @@ For each hearing, name the two hearings with the smallest distance, with the num
   <div class="box"><b>Why.</b> Two texts are never simply alike. Somebody has decided which words count. If you say what you compared, a number such as 0.55 becomes a statement that others can discuss.</div>
 
   <h2 id="own">Now with your own collection</h2>
-  <p>This method is good for a first look at many texts, for example letters, articles or speeches. It needs texts that are long enough, and we suggest at least 1,000 words for each of them.</p>
+  <p>This method is good for a first look at many texts, for example letters, articles or speeches. It needs texts that are long enough, and we suggest at least 1,000 words for each of them. To compare the small words, even 2,000 words are not enough.</p>
   <ol class="steps">
     <li>Decide what one text is. You can put all rows of a year, an author or a newspaper together.</li>
     <li>Write down two texts that must be alike, because you know them. This is your test.</li>
