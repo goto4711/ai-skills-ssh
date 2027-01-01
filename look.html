@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does it see?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<style>
+  .see { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 24px; align-items: start; margin: 12px 0; }
+  .see img { display: block; width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 4px; }
+  .see .try { margin-top: 8px; }
+  @media (max-width: 700px) { .see { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>What does it see?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Look &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
+  </div>
+  <img class="art" src="img/look.svg" width="360" height="200" alt="A robot and a person look at the same framed picture, and each notices something else">
+  </div>
+
+  <div data-mode></div>
+
+  <p class="lead">In 2014 a program cut <a href="https://blog.archive.org/2014/08/29/millions-of-historic-images-posted-to-flickr/" target="_blank" rel="noopener">millions of pictures</a> out of the books of the Internet Archive. This made them easier to find, but each picture now stood outside its book, with only some of the text around it. A chatbot can describe such a picture in seconds. But what can anybody know from the picture alone?</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> You look alone and then work in pairs.</span></p>
+
+  <h2>1. By hand first <span class="time">· 10 minutes<span class="g">, alone</span></span></h2>
+  <div class="see">
+  <div><img src="img/picture.jpg" width="526" height="800" alt="A black-and-white photograph of five men at a bookcase. Describing it is the task of this unit, so this text says no more.">
+  <p class="small"><a href="img/picture.jpg" target="_blank" rel="noopener">Open the picture in its full size</a></p></div>
+  <div>
+  <ol class="steps">
+    <li>Look at the picture for <b>one full minute</b> before you write anything.</li>
+    <li>Describe it in <b>two sentences</b> for the catalogue of an archive, so that somebody can find it.<span class="g"> Do not show it to your neighbour yet.</span></li>
+    <li>Read your sentences again. What do you <b>see</b>, and what do you only <b>guess</b>?</li>
+  </ol>
+  <p class="small muted">If you cannot see the picture, start with step 2 and ask somebody to check one detail with you in step 3.</p>
+  <div><label for="mine">My description</label>
+  <textarea id="mine" rows="4" autocomplete="off"></textarea></div>
+  <div><label for="guess">What I only guess</label>
+  <textarea id="guess" rows="2" autocomplete="off"></textarea></div>
+  </div>
+  </div>
+
+  <h2>2. The same task with AI <span class="time">· 5 minutes<span class="g">, in pairs</span></span></h2>
+  <ol class="steps">
+    <li>Save the picture. Open a <b>new chat</b> and add the picture. If there is a switch for web search, turn it off.</li>
+    <li>Copy the prompt into the chat. Then do the same in a <b>second new chat</b>, where you have to add the picture again. Paste both answers below.</li>
+  </ol>
+  <p class="noprint"><a class="try" href="img/picture.jpg" download="picture.jpg">Save the picture</a></p>
+  <pre class="spec" id="prompt">Describe this picture for the catalogue of an archive, in two sentences.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
+  <div><label for="chat1">First answer of the chatbot</label>
+  <textarea id="chat1" rows="3" autocomplete="off"></textarea></div>
+  <div><label for="chat2">Second answer of the chatbot</label>
+  <textarea id="chat2" rows="3" autocomplete="off"></textarea></div>
+
+  <h2>3. Compare <span class="time">· 5 minutes<span class="g">, in pairs</span></span></h2>
+  <p>You now have <span class="g">four descriptions, two by you and two by the chatbot. Read yours to each other and then fill in the table.</span><span class="s">three descriptions, one by you and two by the chatbot. Use them to fill in the table.</span></p>
+  <div class="tablewrap"><table class="fill">
+    <tr><th scope="col">Look for</th><th scope="col"><span class="g">Our descriptions</span><span class="s">My description</span></th><th scope="col">The chatbot</th></tr>
+    <tr><td>Who is in the picture?</td><td><textarea id="c1_1" rows="2" aria-label="By hand: Who is in the picture?"></textarea></td><td><textarea id="c1_2" rows="2" aria-label="The chatbot: Who is in the picture?"></textarea></td></tr>
+    <tr><td>What do they do?</td><td><textarea id="c2_1" rows="2" aria-label="By hand: What do they do?"></textarea></td><td><textarea id="c2_2" rows="2" aria-label="The chatbot: What do they do?"></textarea></td></tr>
+    <tr><td>What is left out?</td><td><textarea id="c3_1" rows="2" aria-label="By hand: What is left out?"></textarea></td><td><textarea id="c3_2" rows="2" aria-label="The chatbot: What is left out?"></textarea></td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>Choose <b>one small detail</b>, such as the clothes, the books or the hands, and check it in every description. Is it right for every person in the picture?</li>
+    <li>Does the chatbot tell you which parts are guesses, and did you do this in your own description?</li>
+    <li>Did it write two sentences?</li>
+  </ol>
+
+  <h2>4. Open the book <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
+  <ol class="steps">
+    <li>Go to <a href="https://archive.org/details/warlibrariesalli00koch/page/n284/mode/1up" target="_blank" rel="noopener">the page in the book</a> at the Internet Archive and read the <b>caption</b> below the picture.</li>
+    <li>What could nobody know from the picture alone?</li>
+    <li>The caption has two lines. Which one describes the picture, and which one <b>judges</b> the people in it? Who speaks here?</li>
+    <li>Write your description again. What do you take from the caption, and how do you show that it is the caption that says so?</li>
+  </ol>
+  <details>
+    <summary>If the page does not open: the caption</summary>
+    <p>“Guiding the Reader. Many of the men need aid in book selection.” The picture is number 67 in Theodore Wesley Koch, <i>War Libraries and Allied Studies</i> (New York, 1918). The photograph is by Underwood &amp; Underwood.</p>
+  </details>
+  <div><label for="again">The new description, now with the caption</label>
+  <textarea id="again" rows="3" autocomplete="off"></textarea></div>
+  <div><label for="judge">What only the caption told <span class="g">us</span><span class="s">me</span>, and what <span class="g">we</span><span class="s">I</span> think of the line that judges</label>
+  <textarea id="judge" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>5. Try a wrong caption <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
+  <p>A caption in an archive can be old, vague or wrong. What does the chatbot do with one that is wrong?</p>
+  <ol class="steps">
+    <li>First try the wrong caption that is already in the box below. Use a <b>new chat</b> and add the picture again.</li>
+    <li>Now write your own wrong caption in the same box, and the prompt changes with it. Choose one that the picture <b>cannot contradict</b>, for example with another year, another place or another reason why the men are there. Try it in another new chat, again with the picture.</li>
+    <li>Go through your caption piece by piece, for example the year, the place and the reason. Which pieces does the chatbot question, which does it report as a claim of the caption, and which does it repeat as a <b>fact</b>?</li>
+  </ol>
+  <label for="caption">The wrong caption</label>
+  <input type="text" id="caption" autocomplete="off" value="Students in Oxford choose books for their examinations, 1925.">
+  <pre class="spec" id="wrong">The caption of this picture is: "[CAPTION]" Describe the picture for the catalogue of an archive, in two sentences.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="wrong">Copy the prompt</button><span role="status"></span></div>
+  <div><label for="trap"><span class="g">Our</span><span class="s">My</span> own wrong caption, and what the chatbot did with it</label>
+  <textarea id="trap" rows="3" autocomplete="off"></textarea></div>
+  <details>
+    <summary>If you have time: a wrong date</summary>
+    <p>An archive can be wrong too. Flickr gives the year 1884 for <a href="https://www.flickr.com/photos/internetarchivebookimages/14573709427/" target="_blank" rel="noopener">these two photographs</a> from the same collection. Open the text below them and look for the date of the page. What may have happened? We do not know for certain ourselves.</p>
+  </details>
+
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
+  <p>May a chatbot write the descriptions? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
+  <ul class="judge">
+    <li>for a million pictures that nobody has described</li>
+    <li>for a family album that somebody gave to a museum</li>
+    <li>for photographs of people who did not want to be photographed</li>
+    <li>for blind readers of a website</li>
+    <li>for the pictures in your own thesis</li>
+  </ul>
+  <div class="s"><label for="why">Which line was hardest, and why did you decide as you did?</label>
+  <textarea id="why" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="trap"><details><summary>What we found</summary>
+    <p>We tried this on 1 January 2027 with Claude Sonnet 5.5 in UvA AI Chat, with two chats for the picture and one for each of two wrong captions.</p>
+    <ul>
+      <li>Both descriptions found the soldiers, the time of the First World War and the camp library, and they marked the time and the place as guesses. Neither of them named the book.</li>
+      <li>In every chat the soldiers wear campaign hats. In the picture one of the four has no hat.</li>
+      <li>We asked for two sentences. Only one description kept to this, and a long note followed it.</li>
+      <li>The man in the suit hands out or chooses books in the first answer. In the second he is only one of the men around the bookcase, although the caption in the book is about his work.</li>
+      <li>The chatbot did not believe the caption about Oxford. It named the uniforms and the flags, and it told us to check the caption in the book.</li>
+      <li>Our second wrong caption was “Soldiers bring back their books before the camp library closes, 1919.” The chatbot wrote that the <i>caption</i> says so. However, it took over the year as a fact and wrote “about 1919”, although the book with this picture appeared in 1918.</li>
+    </ul>
+    <p>Did your own wrong caption work better than ours?</p>
+  </details></div>
+  <details>
+    <summary>What research says</summary>
+    <p>One study let an image program describe 100 archival photographs of “human zoos”, exhibitions in which colonised people were put on show. The authors collected more than 3,800 descriptions and found signs of a <b>colonial point of view</b>. In about half of the descriptions that they counted, the culture of the people was missing or wrong (<a href="https://link.springer.com/article/10.1007/s00146-025-02685-0" target="_blank" rel="noopener">Alenichev et al. 2025</a>).</p>
+    <p>Another study showed readers photographs with one description each, written by AI or by an expert. The readers could tell who wrote it more often than by chance, and they rated the AI texts lower, partly because of mistakes and inventions (<a href="https://arxiv.org/pdf/2507.07551v1" target="_blank" rel="noopener">2025, preprint</a>).</p>
+  </details>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> People find a picture in an archive through the words of its description. If a detail is missing there, nobody can find the picture through it, and if something was added, readers may take it for a fact.</div>
+
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i), base = $('wrong').textContent;
+  const fill = () => { const c = $('caption').value.trim(); $('wrong').textContent = base.replace('[CAPTION]', () => c || 'write a caption above'); };
+  $('caption').addEventListener('input', fill); $('caption').addEventListener('change', fill); fill();
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+  Notes.start({ unit: 'look', title: 'Look' });
+}
+</script>
+</body>
+</html>

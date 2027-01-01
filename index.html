@@ -59,6 +59,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .unit h3 { margin: 12px 16px 2px; font-size: 21px; color: #BC0031; }
   .unit p { margin: 2px 16px 6px; }
   .unit p:last-child { margin: auto 16px 12px; padding-top: 4px; }
+  .unit.project { border: 2px solid #BC0031; }
   @media (max-width: 640px) { .units { grid-template-columns: minmax(0, 1fr); } }
   li { margin: 5px 0; }
 </style>
@@ -68,14 +69,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 <body>
 <div class="wrap">
   <h1>AI skills for the humanities and social sciences</h1>
-  <p class="sub">Six short units for research and study &middot; Tobias Blanke, University of Amsterdam</p>
+  <p class="sub">Seven short units and a project for research and study &middot; Tobias Blanke, University of Amsterdam</p>
 
   <img class="art" src="img/home.svg" width="1000" height="340" alt="A crowd of small robots on its way into an archive, and one reader with a book among them">
 
   <p class="lead">A model gives a fluent answer to almost any question. The skill is therefore to see what the answer is based on, what it leaves out and what it adds.</p>
   <p>Each unit covers one part of research and takes about 45 minutes. You need no programming, only <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Every unit works on its own, so that you can start where you like, together or alone.</p>
 
-  <h2 id="units">Six units</h2>
+  <h2 id="units">Seven units and a project</h2>
   <div class="units">
   <div class="unit">
     <img class="art" src="img/find.svg" width="360" height="200" alt="" loading="lazy">
@@ -90,6 +91,13 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <p><b>Who adds more to a text, the model or I, and what gets lost?</b></p>
     <p>Read a short post by the Internet Archive and compare your summary with two by a chatbot.</p>
     <p><a class="try primary" href="read.html" aria-label="Open the unit Read">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
+  </div>
+  <div class="unit">
+    <img class="art" src="img/look.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>Look</h3>
+    <p><b>What does a chatbot see in a picture, and what can nobody know from the picture alone?</b></p>
+    <p>Describe an old photograph for the catalogue of an archive, and then open the book that it comes from.</p>
+    <p><a class="try primary" href="look.html" aria-label="Open the unit Look">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
   </div>
   <div class="unit">
     <img class="art" src="img/interpret.svg" width="360" height="200" alt="" loading="lazy">
@@ -119,6 +127,13 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <p>You have found the perfect interviews at DANS, the Dutch data archive. May you give them to a chatbot?</p>
     <p><a class="try primary" href="answer.html" aria-label="Open the unit Answer for it">Open the unit</a> <span class="small muted">about 45 minutes</span></p>
   </div>
+  <div class="unit project">
+    <img class="art" src="img/project.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>Bring it together</h3>
+    <p><b>What do you want to know, and how far may a chatbot help you?</b></p>
+    <p>Take about 20 short items from your own field, write your own prompt and check what comes out.</p>
+    <p><a class="try primary" href="project.html" aria-label="Open the project Bring it together">Open the project</a> <span class="small muted">about three hours</span></p>
+  </div>
   </div>
 
   <h2 id="steps">How a unit works</h2>
@@ -144,8 +159,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <h2 id="lecturers">For lecturers</h2>
   <p>You can use one unit and leave the rest, because no unit is required or tied to an assignment. You can also replace the case with material from your own field.</p>
-  <p>Students work in pairs in <i>Find and collect</i>, <i>Read</i>, <i>Ask</i> and <i>Code</i>, in groups of four in <i>Interpret</i>, and in groups of three or four in <i>Answer for it</i>. Every step has a time, and every unit ends with the whole class. Students can also do a unit alone, for example if they missed the session. If you want to choose quickly, start with <i>Read</i>, because it needs the least preparation.</p>
-  <p>The units follow what the digital humanities call scholarly primitives, which are basic activities that scholars share across disciplines. John Unsworth proposed them in 2000 and <a href="https://campus.dariah.eu/resource/posts/scholarly-primitives-20-years-later" target="_blank" rel="noopener">looked back at them after twenty years</a>. <a href="https://doi.org/10.1016/j.future.2011.06.006" target="_blank" rel="noopener">Blanke and Hedges (2013)</a> used them to plan research infrastructure, and we have added <i>Ask</i> from the social sciences. Here, the units help to decide where students keep the judgement themselves.</p>
+  <p>Students work in pairs in <i>Find and collect</i>, <i>Read</i>, <i>Look</i>, <i>Ask</i> and <i>Code</i>, in groups of four in <i>Interpret</i>, and in groups of three or four in <i>Answer for it</i>. Every step has a time, and every unit ends with the whole class. Students can also do a unit alone, for example if they missed the session. If you want to choose quickly, start with <i>Read</i>, because it needs the least preparation.</p>
+  <p><i>Bring it together</i> is for pairs and takes about three hours. You can spread it over two sessions, with steps 1 to 4 in the first and steps 5 to 7 in the second, or let the students do it at home. They save time if they bring their own items to the first session.</p>
+  <p>The units follow what the digital humanities call scholarly primitives, which are basic activities that scholars share across disciplines. John Unsworth proposed them in 2000 and <a href="https://campus.dariah.eu/resource/posts/scholarly-primitives-20-years-later" target="_blank" rel="noopener">looked back at them after twenty years</a>. <a href="https://doi.org/10.1016/j.future.2011.06.006" target="_blank" rel="noopener">Blanke and Hedges (2013)</a> used them to plan research infrastructure, and we have added <i>Look</i> and <i>Ask</i>. Here, the units help to decide where students keep the judgement themselves.</p>
   <p>Students who want to work with code and agents can use the pages of <a href="https://goto4711.github.io/cda-teaching-tools/">Cultural Data Analysis</a>.</p>
 
   <p class="small muted" style="margin-top:32px">Draft, January 2027.</p>

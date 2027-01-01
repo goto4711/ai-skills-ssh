@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What do you want to know?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<style>
+  #cap1, #cap2 { max-height: 230px; overflow-y: auto; }
+  .items td { vertical-align: middle; }
+  .items td:first-child { width: 44px; }
+  .items td:last-child { width: 190px; }
+  .items.one td:last-child { width: auto; }
+  @media (max-width: 480px) { .items td, .items th { padding: 5px 3px; } .items td:last-child { width: 132px; } }
+  .help { display: block; font-weight: 400; color: #555555; }
+  #page { white-space: pre-wrap; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  @media (max-width: 700px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>What do you want to know?</h1>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Bring it together &middot; <span class="g">about three hours</span><span class="s">about three hours, for one person</span></p>
+  </div>
+  <img class="art" src="img/project.svg" width="360" height="200" alt="A person and a robot work on the same page, and the person has the pencil">
+  </div>
+
+  <div data-mode></div>
+
+  <p class="lead">In the units, we chose the material, the question and the prompt. In this project you choose them yourself. You also decide what the chatbot may do and how you check it. At the end you have one page about your question that somebody else can test.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and about 20 short items from your own field, or our 24 captions.<span class="g"> Work in pairs.</span> It helps if you have done two or three units before. The page saves what you write, so you can stop after every step.</p>
+
+  <h2>1. Choose a question <span class="time">· 20 minutes</span></h2>
+  <ol class="steps">
+    <li>Choose about <b>20 short items</b>, for example comments, letters, headlines, short poems or pictures. If they are sorted by date or type, mix them first. Then give each of them a number, and with pictures put the number into the name of the file.</li>
+    <li>Write <b>one question</b> that has a short answer for each item, such as a word, a name, or “yes” or “no”. “What are the letters about?” is too wide, while “Whom does the writer thank?” can be answered for every letter, even if the answer is “nobody”.</li>
+    <li>Decide what the chatbot is going to do with each item. One of these units may help.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <tr><th scope="col">What you want to do</th><th scope="col">The unit that helps</th></tr>
+    <tr><td>collect items and see what is missing</td><td><a href="find.html">Find and collect</a></td></tr>
+    <tr><td>say what a text is about</td><td><a href="read.html">Read</a></td></tr>
+    <tr><td>say what is in a picture</td><td><a href="look.html">Look</a></td></tr>
+    <tr><td>see whose point of view a text takes</td><td><a href="interpret.html">Interpret</a></td></tr>
+    <tr><td>sort items with a few codes, which are short labels such as “work” or “comfort”</td><td><a href="code.html">Code</a></td></tr>
+  </table></div>
+  <details id="example">
+    <summary>If you have no items: 24 captions from a book of 1918</summary>
+    <p>During the First World War, the American Library Association (A.L.A.) collected books for soldiers. Theodore Wesley Koch helped with the publicity, and he wrote about this and about similar work in Britain in <i>War Libraries and Allied Studies</i>. The book has 86 numbered pictures, and we copied 24 of the captions from its <a href="https://archive.org/details/warlibrariesalli00koch/page/n20/mode/2up" target="_blank" rel="noopener">list of illustrations</a>.</p>
+    <p>Your question could be: <b>what is reading good for, according to the caption?</b> You decide which short answers you need. We chose captions about reading and mixed them, so also look at the list and see what we left out.</p>
+    <p class="small muted">The Y.M.C.A. is the Young Men’s Christian Association, which ran huts and tents for soldiers. “Tommies” are British soldiers, and a dreadnought is a warship.</p>
+    <pre class="spec" id="cap1">1. Books, Music, and Writing Facilities in Y.M.C.A. Building at Camp Dix. Forces tending to keep up the morale of the men.
+2. The Book Line at a British Army Post. Books fill a definite need which bread cannot satisfy.
+3. Prisoners of War Reading after Lunch. The men who read and study “are protected against the infectious poison of their captivity.”
+4. A Bugler Reading by Flashlight in his Tent. A book of travel or romance, a magazine, or even a newspaper, often proves a “magic carpet” by which one is happily carried far from the war.
+5. Books Being Studied by the Crew of a Dreadnought. School in session on board the “Arkansas.”
+6. Reading and Resting in Barracks. A scene from everyday life at Camp Meade.
+7. A Ward in the Base Hospital, Camp McClellan. Everywhere an interest is manifested in books and current magazines.
+8. Cheerful Reading. A convalescent soldier “over there” enjoying the Stars and Stripes.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="cap1">Copy captions 1 to 8</button><span role="status"></span></div>
+    <pre class="spec" id="cap2">9. Librarian and Orderly Visiting a Ward in the Base Hospital, Camp Devens, Massachusetts. Technical books are frequently asked for by men who wish to keep up in their special line of work.
+10. A.L.A. Library, Camp Lewis. Delivery desk, showing charging and return-counters. The percentage of non-fiction reading being done in the camp libraries is higher than in the average public library.
+11. Something to Read is Appreciated by the Nurses and by the Mothers who Visit their Sons in Hospital.
+12. Interior of a Dugout in France, Showing the Elephant Iron Construction. Here, often by the light of a candle, a map is scanned, a paper read or a book studied.
+13. Library in Y.M.C.A. Tent at Vancouver Barracks. Technical books are in great demand among these men, who are working in the lumber mills.
+14. Owing to a Scarcity of Literary Matter at the Front, the British Soldiers Were sometimes Reduced to Telling Stories.
+15. Students in Khaki. The amount of serious reading done in camp is a source of constant surprise.
+16. Hospital Train. It is important that our soldiers be provided with reading matter while on long journeys.
+17. Reading by the Fireside. A touch of home at Camp Upton.
+18. Browsing in the Alcoves of the A.L.A. Library at Camp Upton. All kinds of books for all kinds of men.
+19. Magazines and Newspapers are Popular in the Camp Libraries. The men are anxious to get the news and to keep up on general reading. The demand for technical books is constant and insistent.
+20. Studying French in the Camp at Gettysburg. The men are taught the phrases in every-day use in army life “over there.”
+21. Class in English, Camp Custer. Of great value in the Americanization of the foreign born and in the education of native illiterates.
+22. Two “Tommies” in Hospital, Discussing the News. Men who have been through it, are fond of comparing notes and keeping posted.
+23. Reading his Home Paper. The paper which he just glanced at when home is now eagerly devoured.
+24. Newspapers in the Trenches. British soldiers interested in reading, although the enemy is but a thousand yards away.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="cap2">Copy captions 9 to 24</button><span role="status"></span></div>
+  </details>
+  <div><label for="question"><span class="g">Our question</span><span class="s">My question</span></label>
+  <textarea id="question" rows="2" autocomplete="off"></textarea></div>
+  <div><label for="items">What are the items, and where do they come from?</label>
+  <textarea id="items" rows="2" autocomplete="off"></textarea></div>
+  <div class="range"><label for="total">How many items do you have?</label> <input type="number" id="total" min="12" max="60" value="24"></div>
+
+  <h2>2. May I use this? <span class="time">· 10 minutes</span></h2>
+  <p>Answer this before you give anything to a chatbot. The unit <a href="answer.html">Answer for it</a> shows where to look.</p>
+  <p>If you take our captions, look at the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">entry for the book</a>. When did it appear, and when did the author die? In the Netherlands, copyright usually ends 70 years after the death of the author.</p>
+  <div><label for="who">Who made the items, and are there people in them who never agreed to this use?</label>
+  <textarea id="who" rows="2" autocomplete="off"></textarea></div>
+  <div><label for="rules">What does the law, the licence or the archive allow, and where did you find this?</label>
+  <textarea id="rules" rows="2" autocomplete="off"></textarea></div>
+  <label for="dec"><span class="g">Our</span><span class="s">My</span> decision</label>
+  <select id="dec"><option value="">not decided yet</option><option>the items may go into UvA AI Chat</option><option>the items may only go into a model that runs on a local computer</option><option>somebody has to give permission first</option><option>the items should not go into any model</option></select>
+  <p>If your items may not go into UvA AI Chat, take our captions for this project. Copy what you wrote in steps 1 and 2 into a file of your own, so that you can come back to it later. Then fill in both steps again for the captions.</p>
+
+  <h2>3. By hand first <span class="time">· 30 minutes</span></h2>
+  <ol class="steps">
+    <li>Answer your question for the <b>first eight items</b> before you ask the chatbot.</li>
+    <li class="g">Each of you does this alone, on paper. Then compare your answers, talk about the items on which you differ and write one answer for each item in the table.</li>
+    <li class="s">Which item was hardest? Think of another answer that you could have given, and decide why you did not give it.</li>
+    <li>Write down the <b>rules</b> that you followed. Somebody else should be able to reach the same answers with them.</li>
+  </ol>
+  <div class="tablewrap"><table class="items one"><thead><tr><th scope="col">Item</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th></tr></thead><tbody id="first"></tbody></table></div>
+  <div><label for="myrules">The rules that <span class="g">we</span><span class="s">I</span> followed</label>
+  <textarea id="myrules" rows="3" autocomplete="off"></textarea></div>
+
+  <h2>4. Write your own prompt <span class="time">· 40 minutes</span></h2>
+  <p>This time we do not give you a prompt. Fill in the four boxes, and the page puts them together.</p>
+  <div class="two">
+  <div><label for="p1">The task <span class="help">What should the chatbot do with each item? Which of your rules does it need?</span></label>
+  <textarea id="p1" rows="3" autocomplete="off" data-label="Prompt: The task"></textarea></div>
+  <div><label for="p2">The material <span class="help">What are the items, who made them, and when? You can use your words from step 1.</span></label>
+  <textarea id="p2" rows="3" autocomplete="off" data-label="Prompt: The material"></textarea></div>
+  <div><label for="p3">The answer <span class="help">What should it look like? Ask for the words or the detail that decided it.</span></label>
+  <textarea id="p3" rows="3" autocomplete="off" data-label="Prompt: The answer"></textarea></div>
+  <div><label for="p4">The limits <span class="help">What should it not do? What should it do if it is not sure?</span></label>
+  <textarea id="p4" rows="3" autocomplete="off" data-label="Prompt: The limits"></textarea></div>
+  </div>
+  <pre class="spec" id="prompt"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Copy the prompt into a <b>new chat</b> and add only items 1 to 8. If there is a switch for web search, turn it off. Use the same model every time and write down its name.</li>
+    <li>Compare the answers with yours and choose “accepted” or “not accepted” for each item in the table below. Accept an answer if it follows your rules. If you do not accept it, did the chatbot make a mistake, or did your prompt allow it?</li>
+    <li>If the chatbot is right and you were wrong, correct your own answer in step 3.</li>
+    <li>Write below the table what went wrong, and press “Keep this version”. Then change <b>one thing</b> in the prompt and try it again in a new chat. Do this at least twice, and keep the last version too.</li>
+  </ol>
+  <div class="tablewrap"><table class="items"><thead><tr><th scope="col">Item</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th><th scope="col">The chatbot’s answer</th></tr></thead><tbody id="test"></tbody></table></div>
+  <div><label for="went">What went wrong, and what do you change next?</label>
+  <textarea id="went" rows="2" autocomplete="off" data-quiet></textarea></div>
+  <p class="noprint"><button type="button" class="ghost" id="keep">Keep this version</button> <span id="keptsay" role="status" class="small muted"></span></p>
+  <ul class="kept" id="versions"></ul>
+  <p class="small muted">If you want to give examples in the prompt, take them from items outside your list. Otherwise the chatbot already knows some of the answers that you count.</p>
+
+  <h2>5. Do the rest, and check it <span class="time">· 30 minutes</span></h2>
+  <ol class="steps">
+    <li>Let the page choose a few of the items that come after the first eight. Answer these <b>by hand</b> now, before you see what the chatbot says.</li>
+    <li>Take the version of your prompt that worked best. If it is not the last one, press “Use again” in step 4, because your page takes the prompt from the four boxes. In a new chat, give the chatbot <b>all</b> the items after the first eight, and paste its answers below. Did it answer for every item?</li>
+    <li>Compare its answers with yours for the items that the page has chosen.</li>
+  </ol>
+  <div class="range"><label for="some">Items to check</label> <input type="number" id="some" min="1" max="52" value="5" data-quiet> <button type="button" class="ghost" id="choose">Choose the items</button> <span id="chosay" role="status" class="small muted"></span></div>
+  <div class="tablewrap"><table class="items" id="checks" hidden><thead><tr><th scope="col">Item</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th><th scope="col">The chatbot’s answer</th></tr></thead><tbody id="sample"></tbody></table></div>
+  <div><label for="rest">All answers of the chatbot after item 8</label>
+  <textarea id="rest" rows="5" autocomplete="off"></textarea></div>
+  <div class="result" id="says" aria-live="polite"></div>
+  <label for="then">What do you do now?</label>
+  <select id="then"><option value="">not decided yet</option><option>use the answers of the chatbot as they are</option><option>read and correct all of them first</option><option>change the prompt and check other items</option><option>use only the items done by hand</option></select>
+  <p class="small muted">If you change the prompt, test it in step 4 with items 1 to 8 first. Then press “Choose the items” once more and do step 5 again. The page now takes items that you have not checked yet.</p>
+
+  <h2>6. Write your page <span class="time">· 30 minutes</span></h2>
+  <p>The page is for somebody who was not there. Say for how many items your result is true, and give their numbers. The table with the three lines describes your method, as in the units.</p>
+  <div><label for="found">What did <span class="g">we</span><span class="s">I</span> find out?</label>
+  <textarea id="found" rows="4" autocomplete="off"></textarea></div>
+  <div><label for="quote">One item that shows this, and one that does not fit</label>
+  <textarea id="quote" rows="2" autocomplete="off"></textarea></div>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence. Name the model and the date.</td><td><textarea id="l1" rows="3" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>What it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="3" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested, how many items, and what came out.</td><td><textarea id="l3" rows="3" aria-label="We checked"></textarea></td></tr>
+  </table>
+  <p class="s">If you work alone, “we” simply means you.</p>
+  <div><label for="cannot">What can <span class="g">we</span><span class="s">I</span> not say with this material?</label>
+  <textarea id="cannot" rows="2" autocomplete="off"></textarea></div>
+  <h3><span class="g">Our</span><span class="s">My</span> page</h3>
+  <p class="small muted">The page adds your prompt, your answers, your checks and the number of your versions by itself.</p>
+  <pre class="spec" id="page"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="page">Copy the page</button><span role="status"></span></div>
+
+  <h2>7. <span class="g">Swap your pages</span><span class="s">Look back</span> <span class="time">· 10 minutes</span></h2>
+  <ol class="steps">
+    <li class="g">Swap pages with another pair. Choose one sentence on their page and try to check it with what they give you. What is missing?</li>
+    <li class="s">Read your page again on another day, as if somebody else had written it. Which sentence could you not check with what is on the page?</li>
+    <li>Where did the chatbot save you time, and where did it cost you time?</li>
+  </ol>
+  <div><label for="next">Suppose you had 2,000 items. What would you do differently?</label>
+  <textarea id="next" rows="2" autocomplete="off"></textarea></div>
+
+  <div class="box"><b>Why.</b> If you use a chatbot in your research, it becomes part of your method. Readers can therefore only judge your result if they see what you asked, what the chatbot decided and what you checked.</div>
+
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
+</div>
+<script>
+{
+  const $ = i => document.getElementById(i), val = i => $(i).value.trim(), HAND = 8, BOXES = ['p1', 'p2', 'p3', 'p4'], changed = () => document.dispatchEvent(new Event('change'));
+  const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  /* hand: our answers by number. test and check: what we think of the chatbot's answer. sample: the items to check now. old: items checked before */
+  const mine = { hand: {}, test: {}, check: {}, sample: [], old: [] }, versions = [];
+  const total = () => { const n = parseInt($('total').value, 10); return Math.min(60, Math.max(12, Number.isFinite(n) ? n : 24)); };
+  const prompt = () => BOXES.map(val).filter(Boolean).join('\n\n');
+  const first = () => [...Array(HAND).keys()].map(i => i + 1);
+  const count = (a, d) => ({ yes: a.filter(i => d[i] === 'accepted'), no: a.filter(i => d[i] === 'not accepted') });
+  const answer = (i, say) => { const e = make('input'); e.type = 'text'; e.autocomplete = 'off'; e.value = mine.hand[i] || ''; e.setAttribute('aria-label', say + ' ' + i); e.addEventListener('input', () => { if (e.value.trim()) mine.hand[i] = e.value; else delete mine.hand[i]; if (i <= HAND) $('t' + i).textContent = e.value.trim() || '–'; }); return e; };
+  const judge = (i, d) => { const e = make('select'); e.setAttribute('aria-label', 'The chatbot’s answer for item ' + i); ['', 'accepted', 'not accepted'].forEach(v => { const o = make('option', v || '–'); o.value = v; e.append(o); }); e.value = d[i] || ''; e.addEventListener('change', () => { if (e.value) d[i] = e.value; else delete d[i]; }); return e; };
+  const row = (i, ...cells) => { const tr = make('tr'); tr.append(make('td', String(i)), ...cells.map(c => { const td = make('td'); td.append(c); return td; })); return tr; };
+  const tables = () => {
+    $('first').replaceChildren(...first().map(i => row(i, answer(i, 'Your answer for item'))));
+    $('test').replaceChildren(...first().map(i => { const s = make('span', (mine.hand[i] || '').trim() || '–'); s.id = 't' + i; return row(i, s, judge(i, mine.test)); }));
+    $('sample').replaceChildren(...mine.sample.map(i => row(i, answer(i, 'Your answer for item'), judge(i, mine.check))));
+    $('checks').hidden = !mine.sample.length;
+  };
+  const fill = () => {
+    $('prompt').textContent = prompt() || 'Your prompt appears here.';
+    /* What a sample says, and what it does not say */
+    const n = mine.sample.length, c = count(mine.sample, mine.check), done = c.yes.length + c.no.length, rest = total() - HAND - mine.old.length - n, w = c.no.length;
+    $('says').textContent = !n ? 'Choose the items first. When you have compared them, you can see here what your check says about the other items.'
+      : done < n ? 'You have compared ' + done + ' of ' + n + ' items.'
+      : rest < 1 ? 'You have now answered all items by hand.'
+      : rest < 3 ? 'Only ' + rest + (rest === 1 ? ' item is' : ' items are') + ' left, so you can check ' + (rest === 1 ? 'it' : 'them') + ' too.'
+      : w ? 'You do not accept ' + w + ' of ' + n + ' answers. If the other ' + rest + ' are similar, about ' + Math.max(1, Math.round(w / n * rest)) + ' of them are not good enough either. With so few items this is only a rough guess.'
+      : 'You accept all ' + n + ' answers. However, this does not show that the other ' + rest + ' are right, because a small check can easily miss mistakes.';
+    const me = Notes.alone(), part = (h, x) => h + '\n' + (x || 'not filled in yet'), lines = a => a.filter(Boolean).join('\n');
+    const byhand = [...first(), ...[...mine.old].sort((a, b) => a - b)].filter(i => mine.hand[i]), I = me ? 'I' : 'We';
+    $('page').textContent = [
+      part('Question', val('question')),
+      part('Material', lines([val('items'), total() + ' items.', $('dec').value && 'Decision: ' + $('dec').value + '.'])),
+      part(I + ' found', lines([val('found'), val('quote')])),
+      part('How ' + (me ? 'I' : 'we') + ' worked with the chatbot', lines([...[[I + ' asked', 'l1'], ['It decided', 'l2'], [I + ' checked', 'l3']].filter(([, i]) => val(i)).map(([h, i]) => h + ': ' + val(i)), versions.length && 'Versions of the prompt: ' + versions.length + '. Number of accepted answers for items 1 to 8 in each version: ' + versions.map(v => v.n === null ? 'not counted' : v.n).join(', ') + '.'])),
+      part(I + ' cannot say', val('cannot')),
+      part('The prompt', prompt()),
+      part('Answers by hand', byhand.map(i => i + '. ' + mine.hand[i].trim()).join('\n')),
+      part('Items checked by hand', mine.sample.filter(i => mine.hand[i] || mine.check[i]).map(i => i + '. ' + lines([(mine.hand[i] || '').trim() || 'no answer yet']) + (mine.check[i] ? ' (the chatbot’s answer is ' + mine.check[i] + ')' : '')).join('\n')),
+      part('Answers of the chatbot', lines([$('then').value && 'Decision: ' + $('then').value + '.', val('rest')]))
+    ].join('\n\n');
+  };
+  const list = () => {
+    $('versions').replaceChildren(...versions.map((v, i) => {
+      const li = make('li'), d = make('div', 'Version ' + (i + 1) + '\n' + v.text), use = make('button', 'Use again', 'ghost'), b = make('button', '×', 'x');
+      use.type = b.type = 'button'; use.setAttribute('aria-label', 'Use version ' + (i + 1) + ' again'); b.setAttribute('aria-label', 'Remove version ' + (i + 1));
+      use.addEventListener('click', () => { BOXES.forEach((x, k) => { $(x).value = v.boxes[k]; }); $('keptsay').textContent = 'Version ' + (i + 1) + ' is in the boxes again.'; changed(); });
+      b.addEventListener('click', () => { versions.splice(i, 1); list(); changed(); }); li.append(d, use, b); return li;
+    }));
+  };
+  $('keep').addEventListener('click', () => {
+    if (!prompt()) { $('keptsay').textContent = 'Write your prompt first.'; return; }
+    const c = count(first(), mine.test), all = c.yes.length + c.no.length;
+    const result = all ? c.yes.length + ' of ' + all + ' answers accepted' + (c.no.length ? ', not ' + c.no.join(', ') : '') : 'not counted';
+    versions.push({ boxes: BOXES.map(i => $(i).value), n: all ? c.yes.length : null, text: prompt() + '\n\nResult: ' + result + '.' + (val('went') ? ' ' + val('went') : '') });
+    mine.test = {}; $('went').value = ''; $('keptsay').textContent = 'Kept. Now change one thing in the prompt.'; tables(); list(); changed();
+  });
+  $('choose').addEventListener('click', () => {
+    const before = mine.sample.filter(i => mine.hand[i] || mine.check[i]), old = [...mine.old, ...before], all = [];
+    for (let i = HAND + 1; i <= total(); i++) if (!old.includes(i)) all.push(i);
+    if (!all.length) { $('chosay').textContent = 'You have already checked all items.'; return; }
+    const some = []; let n = Math.min(all.length, Math.max(1, parseInt($('some').value, 10) || 5));
+    while (n--) some.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]);
+    mine.old = old; mine.check = {}; mine.sample = some.sort((a, b) => a - b); $('chosay').textContent = before.length ? 'These are new items.' : ''; tables(); changed();
+  });
+  $('total').addEventListener('change', () => { mine.sample = mine.sample.filter(i => i <= total()); mine.old = mine.old.filter(i => i <= total()); tables(); });
+  document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if (b.dataset.copy === 'prompt' && !prompt()) { s.textContent = 'Write your prompt first.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
+    else no();
+  }));
+  const own = a => a.filter(i => mine.hand[i]).map(i => i + '. ' + mine.hand[i].trim()).join('\n');
+  const nums = a => Array.isArray(a) ? a.filter(i => Number.isInteger(i) && i > HAND && i <= 60) : [], words = d => Object.fromEntries(Object.entries(d || {}).filter(([, v]) => typeof v === 'string'));
+  tables();
+  Notes.start({ unit: 'project', title: 'Bring it together', parts: {
+    mine: { at: $('first'), get: () => Object.keys(mine.hand).length || Object.keys(mine.test).length || mine.sample.length ? mine : [], set: d => { Object.assign(mine, { hand: words(d.hand), test: words(d.test), check: words(d.check), sample: nums(d.sample), old: nums(d.old) }); tables(); }, lines: () => own(first()) ? [['Answers by hand for items 1 to 8', own(first())]] : [] },
+    versions: { at: $('versions'), get: () => versions, set: d => { versions.splice(0, versions.length, ...d.filter(v => v && typeof v.text === 'string' && Array.isArray(v.boxes))); list(); }, lines: () => versions.map((v, i) => ['Version ' + (i + 1) + ' of the prompt', v.text]) },
+    check: { at: $('checks'), get: () => [], set: () => {}, lines: () => { const a = [...mine.old, ...mine.sample].filter(i => mine.hand[i]); return a.length ? [['Items checked by hand', a.map(i => i + '. ' + mine.hand[i].trim() + (mine.check[i] ? ' (the chatbot’s answer is ' + mine.check[i] + ')' : '')).join('\n')]] : []; } }
+  } });
+  document.addEventListener('input', fill); document.addEventListener('change', fill); document.addEventListener('mode', fill); fill();
+}
+</script>
+</body>
+</html>
