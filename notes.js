@@ -1,18 +1,18 @@
-/* In class or alone, and notes that stay in this browser. No account and no server.
+/* Together or alone, and notes that stay in this browser. No account and no server.
    A page calls Notes.start({ unit, title, parts }) at the end.
    Fields with an id are saved, except those with data-nosave. */
 window.Notes = (() => {
   const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'interpret', 'ask', 'code', 'answer'];
   const NAMES = { find: 'Find and collect', read: 'Read', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it' };
   const root = document.documentElement, make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-  let works = true, mode = 'class';
+  let works = true, mode = 'together';
   const get = k => { try { return localStorage.getItem(P + k); } catch (e) { works = false; return null; } };
   const put = (k, v) => { try { localStorage.setItem(P + k, v); return true; } catch (e) { works = false; return false; } };
   const drop = k => { try { localStorage.removeItem(P + k); } catch (e) { works = false; } };
   const read = u => { try { const d = JSON.parse(get(u) || 'null'); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; } };
   const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const wanted = /[?&](alone|class)\b/.exec(location.search);
-  mode = wanted ? wanted[1] : get('mode') === 'alone' ? 'alone' : 'class';
+  const wanted = /[?&](alone|together)\b/.exec(location.search);
+  mode = wanted ? wanted[1] : get('mode') === 'alone' ? 'alone' : 'together';
   root.classList.toggle('alone', mode === 'alone');
 
   /* One file for reading and for moving: a page with the notes, and the same notes as data at the end */
@@ -86,14 +86,14 @@ window.Notes = (() => {
     });
     /* The switch */
     const bar = make('div', '', 'mode noprint'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'How do you work?');
-    const a = make('button', 'In class'), b = make('button', 'Alone'), note = make('p'); a.type = b.type = 'button'; bar.append(make('b', 'I work'), a, b, note);
+    const a = make('button', 'Together'), b = make('button', 'Alone'), note = make('p'); a.type = b.type = 'button'; bar.append(make('b', 'I work'), a, b, note);
     const show = () => {
-      root.classList.toggle('alone', mode === 'alone'); a.setAttribute('aria-pressed', mode === 'class'); b.setAttribute('aria-pressed', mode === 'alone');
+      root.classList.toggle('alone', mode === 'alone'); a.setAttribute('aria-pressed', mode === 'together'); b.setAttribute('aria-pressed', mode === 'alone');
       note.textContent = (mode === 'alone' ? 'The steps are now for one person. Stop when you like and come back later. ' : '') + (works ? 'The page saves what you write, but only in this browser.' : 'This browser does not save what you write.');
       document.dispatchEvent(new CustomEvent('mode', { detail: mode }));
     };
     const turn = m => { mode = m; put('mode', m); show(); later(); };
-    a.addEventListener('click', () => turn('class')); b.addEventListener('click', () => turn('alone'));
+    a.addEventListener('click', () => turn('together')); b.addEventListener('click', () => turn('alone'));
     document.querySelector('[data-mode]').replaceWith(bar);
     /* The box at the end */
     const keep = make('div', '', 'keep noprint'), row = make('div', '', 'row'), dl = make('button', 'Download my notes', 'plain'), link = make('a', 'See all my notes', 'try'), del = make('button', 'Delete the notes of this unit', 'ghost');

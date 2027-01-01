@@ -1,4 +1,4 @@
-/* In class or alone, and the saved notes */
+/* Together or alone, and the saved notes */
 .s, html.alone .g { display: none !important; }
 html.alone .s { display: revert !important; }
 .mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 14px 0; padding: 8px 14px; background: #EEF2F7; border: 1px solid #BEC6D1; border-radius: 8px; }
