@@ -255,26 +255,8 @@ Show me the new table with one line for each year and a last line with the sum o
   <div class="box"><b>Why.</b> A table looks neutral, but every row is there because somebody invited a person, wrote down the words and chose them for the table. If you know these steps, you can say what the numbers stand for.</div>
 
   <h2>For your own collection</h2>
-  <p>You can make a table like ours from your own texts. All sessions of the course then also work with your material.</p>
-  <h3>Make your own table</h3>
-  <ol class="steps">
-    <li><b>Name your text files</b> with the year and the author, for example <i>1918-koch.txt</i>. The page reads both from the name.</li>
-    <li><b>Load them,</b> or paste some rows from a spreadsheet. If the first line has the names of the columns, one of them must be <i>text</i>. Otherwise every line becomes a text.</li>
-    <li><b>Choose the length.</b> The page divides long texts at the end of a sentence. Passages of about 120 words are good for topics and for checking by eye.</li>
-    <li><b>Download the table</b> and look at it before you give it to a chatbot.</li>
-  </ol>
-  <label for="texts">Your texts (.txt)</label><input type="file" id="texts" multiple accept=".txt,text/plain" data-nosave>
-  <label for="pasted">Or paste your rows here</label><textarea id="pasted" rows="3" data-nosave autocomplete="off"></textarea>
-  <div><label for="size">How long is a passage?</label><select id="size" data-nosave><option value="120">about 120 words</option><option value="250">about 250 words</option><option value="0">do not divide the texts</option></select></div>
-  <p><button type="button" class="plain" id="makeit">Make the table</button> <button type="button" class="ghost" id="save" hidden>Download my-collection.csv</button></p>
-  <p class="said" id="madesay" role="status"></p>
-  <div id="preview" hidden><p class="small muted">The first five rows</p><div class="tablewrap"><table class="small"></table></div></div>
-  <details>
-    <summary>Something to know about your table</summary>
-    <p>The column <i>text</i> is needed, because the chatbot and our pages count in it. The column <i>year</i> is useful for everything that changes over time. You can add columns of your own, such as <i>group</i>, in a spreadsheet.</p>
-    <p>Excel cuts the text in a cell after 32,767 characters and does not always warn you. Shorter passages avoid this problem.</p>
-    <p>Your files stay in your browser, and the page does not send them anywhere. A chatbot does receive what you attach. <a href="../answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
-  </details>
+  <p>You can make a table like ours from your own texts. Most sessions of the course then also work with your material.</p>
+  <p><a class="try" href="table.html">Make your own table</a></p>
 
   <div data-keep></div>
   <nav class="sessions" aria-label="Sessions, bottom"><span><a href="./">&larr; The course</a></span><span><a href="./">All seven sessions</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>

@@ -82,3 +82,6 @@ table.small td, table.small th { font-size: 15px; }
 .found { margin: 12px 0 16px; }
 .found img { display: block; width: 100%; max-width: 520px; height: auto; border: 1px solid #BEC6D1; border-radius: 8px; }
 .found figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+.checklist { list-style: none; padding: 0; margin: 8px 0 14px; }
+.checklist li { padding: 6px 10px 6px 14px; margin: 6px 0; border-left: 4px solid #3F6391; }
+.checklist li.todo { border-left-color: #BC0031; font-weight: 600; }

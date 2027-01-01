@@ -26,6 +26,7 @@ The second part is a course, *Digital research with a chatbot*, with seven sessi
 | 5. Networks | `course/networks.html` |
 | 6. Tone | `course/tone.html` |
 | 7. Pictures | `course/pictures.html` |
+| Help with making and checking a CSV table | `course/table.html` |
 | The files and prompts in one folder, for Copilot and similar programs | `course/folder.html` and `course/digital-research-with-a-chatbot.zip` |
 
 The course uses `course/course.js` and `course/course.css`, the tables `course/data/hearings.csv` (20 hearings of the US Congress about computers) and `course/data/war-libraries-table.csv` (the book of 1918 in passages), and the pictures `course/img/ai-*.jpg` from Wikimedia Commons. The overview lists all sources with their licences. A page loads a table only when a student needs it.

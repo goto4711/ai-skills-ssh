@@ -38,6 +38,54 @@ window.Course = (() => {
   /* ---------- Bars ---------- */
   const bars = (box, items, click) => { const m = Math.max(...items.map(i => i.v), 1e-9); box.replaceChildren(...items.map((i, k) => { const d = make(click ? 'button' : 'div', '', 'hb'), t = make('i'), b = make('b'); b.style.width = (i.v / m * 100) + '%'; t.append(b); d.append(make('span', i.label), t, make('span', i.text === undefined ? num(i.v) : i.text)); if (click) { d.type = 'button'; d.disabled = !i.v; d.setAttribute('aria-pressed', !!i.on); d.addEventListener('click', () => { click(i, k); box.children[k].focus(); }); } return d; })); };
 
+  /* ---------- Your own table ---------- */
+  const mytable = () => {
+    /* Make your own table */
+    let files = [], made = [], typed = [];
+    const cut = (raw, size) => { const t = raw.replace(/\s+/g, ' ').trim(); if (!size) return t ? [t] : []; const out = []; let cur = ''; t.split(/(?<=[.!?]["”’]?)\s+/).forEach(s => { cur = (cur + ' ' + s).trim(); if (cur.split(' ').length >= size) { out.push(cur); cur = ''; } }); if (cur) { if (out.length && cur.split(' ').length < size / 4) out[out.length - 1] += ' ' + cur; else out.push(cur); } return out; };
+    const table = () => {
+      const size = +$('size').value, out = []; let head = ['id', 'year', 'author', 'file', 'text'];
+      files.forEach(([name, raw]) => { const base = name.replace(/\.txt$/i, ''), m = /^(\d{4})(?:[-_ ]+([^-_ ]+))?/.exec(base); cut(raw, size).forEach(t => out.push([m ? m[1] : '', m && m[2] ? m[2] : '', name, t])); });
+      typed.forEach(([y, w, t]) => cut(t, size).forEach(x => out.push([y, w, 'typed', x])));
+      const p = $('pasted').value.trim();
+      if (p) { const rows = /\t/.test(p.split('\n')[0]) ? parse(p, '\t') : p.split(/\n+/).map(x => [x.trim()]), h = rows[0].map(x => x.trim().toLowerCase()), ti = h.indexOf('text');
+        if (ti >= 0) rows.slice(1).forEach(r => cut(r[ti] || '', size).forEach(t => out.push([h.includes('year') ? r[h.indexOf('year')] || '' : '', h.includes('author') ? r[h.indexOf('author')] || '' : '', 'pasted', t])));
+        else rows.forEach(r => cut(r.join(' '), size).forEach(t => out.push(['', '', 'pasted', t]))); }
+      made = [head, ...out.map((r, i) => [i + 1, ...r])]; const say = $('madesay'), n = out.length, long = out.filter(r => r[3].length > 32767).length, none = files.filter(([f]) => !/^\d{4}/.test(f)).map(f => f[0]);
+      say.textContent = n ? 'Your table has ' + num(n) + (n === 1 ? ' row' : ' rows') + (files.length ? ' from ' + files.length + (files.length === 1 ? ' file' : ' files') : '') + '.' + (none.length ? ' There is no year in the name of ' + list(none.slice(0, 5)) + '.' : '') + (long ? ' In ' + (long === 1 ? 'one row' : long + ' rows') + ' the text has more than 32,767 characters, and Excel would cut it.' : '') : 'Load a text file or paste some rows first.';
+      $('preview').hidden = $('save').hidden = !n; if (n) { const t = $('preview').querySelector('table'); t.replaceChildren(...made.slice(0, 6).map((r, i) => { const tr = make('tr'); r.forEach((x, k) => { const c = make(i ? 'td' : 'th', String(x).length > 90 && k === 4 ? x.slice(0, 90) + ' …' : String(x)); if (!i) c.scope = 'col'; tr.append(c); }); return tr; })); }
+    };
+    $('texts').addEventListener('change', () => Promise.all([...$('texts').files].map(f => f.arrayBuffer().then(b => [f.name, decode(b)]))).then(a => { files = a.sort((x, y) => x[0].localeCompare(y[0])); table(); }));
+    $('makeit').addEventListener('click', table); $('size').addEventListener('change', () => { if (made.length) table(); });
+    $('save').addEventListener('click', () => give('my-collection.csv', csv(made)));
+    const show = () => { $('typedsay').textContent = typed.length ? typed.length + (typed.length === 1 ? ' text is' : ' texts are') + ' in your table.' : 'There is no text in your table yet.'; $('untype').hidden = !typed.length; };
+    $('addtext').addEventListener('click', () => { const t = $('onetext').value.trim(), y = $('oneyear').value.trim(); if (!t) { $('typedsay').textContent = 'Write or paste a text first.'; return; } if (y && !/^\d{4}$/.test(y)) { $('typedsay').textContent = 'Write the year with four numbers, for example 1918, or leave it empty.'; return; } typed.push([y, $('oneauthor').value.trim(), t]); $('onetext').value = ''; show(); table(); $('onetext').focus(); });
+    $('untype').addEventListener('click', () => { const [y, w, t] = typed.pop(); $('oneyear').value = y; $('oneauthor').value = w; $('onetext').value = t; show(); table(); });
+    /* Check a table that people already have */
+    let H = [], X = [], file = '';
+    const pick = (i, k) => { const at = H.findIndex(h => h.trim().toLowerCase() === k); $(i).replaceChildren(option('', k === 'text' ? 'choose a column' : 'there is none'), ...H.map((h, n) => option(String(n), h.trim() || 'column ' + (n + 1) + ' without a name'))); $(i).value = at < 0 ? '' : String(at); };
+    const check = () => {
+      const t = $('textcol').value, y = $('yearcol').value, good = [], bad = [], rows = n => num(n) + (n === 1 ? ' row' : ' rows'), at = a => 'in ' + (a.length === 1 ? 'row ' : 'rows ') + list(a.slice(0, 5).map(String)) + (a.length > 5 ? ' and ' + (a.length - 5) + ' more' : '');
+      good.push('The table has ' + rows(X.length) + ' and ' + H.length + (H.length === 1 ? ' column' : ' columns') + '. The first line has the names ' + list(H.map(h => '“' + (h.trim().length > 30 ? h.trim().slice(0, 30) + ' …' : h.trim()) + '”').slice(0, 12)) + '.');
+      const where = g => X.map((r, n) => g(r) ? n + 1 : 0).filter(Boolean);
+      if (H.length === 1) bad.push('There is only one column. If your spreadsheet has more, save it again as CSV.');
+      if (H.some(h => h.trim().length > 60)) bad.push('The first line looks like a text and not like the names of the columns. Add a first line with names, for example year and text.');
+      const other = where(r => r.length !== H.length); if (other.length) bad.push('Some rows have more or fewer columns than the first line, ' + at(other) + '. A text with a comma or a new line needs quotation marks around it, and a spreadsheet adds them for you.');
+      if (t === '') bad.push('There is no column called “text”. Choose below which column has your texts.');
+      else { const e = where(r => !(r[t] || '').trim()), b = where(r => /\uFFFD|Ã[\u0080-\u00BF]|â€/.test(r[t] || '')), l = where(r => (r[t] || '').length >= 32767), seen = new Set(), d = where(r => { const v = (r[t] || '').trim(); if (!v) return false; if (seen.has(v)) return true; seen.add(v); return false; });
+        if (e.length) bad.push('The text is empty ' + at(e) + '.'); if (b.length) bad.push('Some letters look broken, ' + at(b) + '. Save the table again and choose CSV with UTF-8.'); if (l.length) bad.push('The text is very long ' + at(l) + '. Excel may have cut it after 32,767 characters.'); if (d.length) bad.push('The same text occurs twice, ' + at(d) + '.');
+        if (!e.length && !b.length && !l.length) good.push('Every row has a text, and the letters look right.'); }
+      if (y === '') good.push('There is no column with the year. This is fine, but you cannot follow words over time.');
+      else { const w = where(r => !/^\d{4}$/.test((r[y] || '').trim())); if (w.length) bad.push('The year does not have four numbers ' + at(w) + '. Write 1918, and put the full date into another column.'); else good.push('Every row has a year, from ' + X.map(r => +r[y]).reduce((a, b) => Math.min(a, b)) + ' to ' + X.map(r => +r[y]).reduce((a, b) => Math.max(a, b)) + '.'); }
+      $('checksay').textContent = bad.length ? (bad.length === 1 ? 'There is one thing to look at.' : 'There are ' + bad.length + ' things to look at.') : 'Your table is ready.';
+      const li = (a, c) => a.map(x => make('li', x, c)); $('checklist').replaceChildren(...li(bad, 'todo'), ...li(good, 'fine')); $('checkbox').hidden = false; $('repair').hidden = t === '';
+    };
+    $('tocheck').addEventListener('change', () => { const f = $('tocheck').files[0]; if (!f) return; f.arrayBuffer().then(b => { file = f.name; const u = new Uint8Array(b.slice(0, 4)); if ((u[0] === 80 && u[1] === 75) || u[0] === 208 || /\.(xlsx?|numbers|ods)$/i.test(file)) { $('checkbox').hidden = true; $('checksay').textContent = 'This is a spreadsheet and not a CSV file. Open it and save it again as CSV.'; return; } const [h, ...r] = parse(decode(b)); if (!h || !r.length) { $('checkbox').hidden = true; $('checksay').textContent = 'The page found no rows in this file.'; return; } H = h; X = r; pick('textcol', 'text'); pick('yearcol', 'year'); check(); }); });
+    ['textcol', 'yearcol'].forEach(i => $(i).addEventListener('change', check));
+    $('repair').addEventListener('click', () => { const t = +$('textcol').value, y = $('yearcol').value, names = H.map((h, n) => n === t ? 'text' : y !== '' && n === +y ? 'year' : ['text', 'year'].includes(h.trim().toLowerCase()) ? h.trim().toLowerCase() + ' (old)' : h.trim() || 'column ' + (n + 1)), id = names.some(n => n.toLowerCase() === 'id'); give(file.replace(/\.[^.]*$/, '') + '-checked.csv', csv([[...(id ? [] : ['id']), ...names], ...X.filter(r => (r[t] || '').trim()).map((r, n) => [...(id ? [] : [n + 1]), ...H.map((_, k) => (r[k] || '').trim())])])); });
+    show();
+  };
+
   /* ---------- 1. The collection ---------- */
   const collection = () => {
     const TEN = data('ten'), ours = $('ourten');
@@ -51,23 +99,6 @@ window.Course = (() => {
       bars($('groups'), [...c].sort((a, b) => b[1] - a[1]).map(([g, n]) => ({ label: g, v: n }))); $('groupsay').textContent = num(all) + (by === 'rows' ? ' rows' : ' speakers') + (from && from !== into ? '. The group “' + from + '” is now a part of “' + into + '”.' : '.'); };
     opens.forEach((o, k) => o.querySelector('button').addEventListener('click', () => { waits[k].textContent = 'The table is loading …'; ready(() => { waits[k].textContent = ''; $(k ? 'groupbox' : 'opened').hidden = false; o.hidden = true; if (k) groups(); else rowsOf(); $(k ? 'where' : 'hearing').focus(); }); }));
     $('hearing').addEventListener('change', rowsOf); ['from', 'into', 'where', 'what'].forEach(i => $(i).addEventListener('change', groups));
-    /* Make your own table */
-    let files = [], made = [];
-    const cut = (raw, size) => { const t = raw.replace(/\s+/g, ' ').trim(); if (!size) return t ? [t] : []; const out = []; let cur = ''; t.split(/(?<=[.!?]["”’]?)\s+/).forEach(s => { cur = (cur + ' ' + s).trim(); if (cur.split(' ').length >= size) { out.push(cur); cur = ''; } }); if (cur) { if (out.length && cur.split(' ').length < size / 4) out[out.length - 1] += ' ' + cur; else out.push(cur); } return out; };
-    const table = () => {
-      const size = +$('size').value, out = []; let head = ['id', 'year', 'author', 'file', 'text'];
-      files.forEach(([name, raw]) => { const base = name.replace(/\.txt$/i, ''), m = /^(\d{4})(?:[-_ ]+([^-_ ]+))?/.exec(base); cut(raw, size).forEach(t => out.push([m ? m[1] : '', m && m[2] ? m[2] : '', name, t])); });
-      const p = $('pasted').value.trim();
-      if (p) { const rows = /\t/.test(p.split('\n')[0]) ? parse(p, '\t') : p.split(/\n+/).map(x => [x.trim()]), h = rows[0].map(x => x.trim().toLowerCase()), ti = h.indexOf('text');
-        if (ti >= 0) rows.slice(1).forEach(r => cut(r[ti] || '', size).forEach(t => out.push([h.includes('year') ? r[h.indexOf('year')] || '' : '', h.includes('author') ? r[h.indexOf('author')] || '' : '', 'pasted', t])));
-        else rows.forEach(r => cut(r.join(' '), size).forEach(t => out.push(['', '', 'pasted', t]))); }
-      made = [head, ...out.map((r, i) => [i + 1, ...r])]; const say = $('madesay'), n = out.length, long = out.filter(r => r[3].length > 32767).length, none = files.filter(([f]) => !/^\d{4}/.test(f)).map(f => f[0]);
-      say.textContent = n ? 'Your table has ' + num(n) + (n === 1 ? ' row' : ' rows') + (files.length ? ' from ' + files.length + (files.length === 1 ? ' file' : ' files') : '') + '.' + (none.length ? ' There is no year in the name of ' + list(none.slice(0, 5)) + '.' : '') + (long ? ' In ' + (long === 1 ? 'one row' : long + ' rows') + ' the text has more than 32,767 characters, and Excel would cut it.' : '') : 'Load a text file or paste some rows first.';
-      $('preview').hidden = $('save').hidden = !n; if (n) { const t = $('preview').querySelector('table'); t.replaceChildren(...made.slice(0, 6).map((r, i) => { const tr = make('tr'); r.forEach((x, k) => { const c = make(i ? 'td' : 'th', String(x).length > 90 && k === 4 ? x.slice(0, 90) + ' …' : String(x)); if (!i) c.scope = 'col'; tr.append(c); }); return tr; })); }
-    };
-    $('texts').addEventListener('change', () => Promise.all([...$('texts').files].map(f => f.arrayBuffer().then(b => [f.name, decode(b)]))).then(a => { files = a.sort((x, y) => x[0].localeCompare(y[0])); table(); }));
-    $('makeit').addEventListener('click', table); $('size').addEventListener('change', () => { if (made.length) table(); });
-    $('save').addEventListener('click', () => give('my-collection.csv', csv(made)));
   };
 
   /* ---------- 2. Words over time ---------- */
@@ -221,5 +252,5 @@ window.Course = (() => {
     return { start: () => { gallery(); scheme(); compare(); }, part: { at: $('schemes'), get: () => mine, set: d => { Object.keys(mine).forEach(k => delete mine[k]); Object.entries(d).forEach(([k, v]) => { if (P[k - 1] && v) mine[k] = { kind: '', people: '', doing: '', how: '', ...v }; }); }, lines: () => chosen().map(n => ['Picture ' + n, [mine[n].kind, mine[n].people !== '' ? mine[n].people + (String(mine[n].people) === '1' ? ' person' : ' people') : '', mine[n].doing, mine[n].how].filter(Boolean).join('; ') || 'not described yet']) } };
   };
 
-  return { collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
+  return { mytable, collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
 })();
