@@ -11,9 +11,9 @@ Seven short units and a project for research and study, by Tobias Blanke, Univer
 | Ask | `ask.html` |
 | Code | `code.html` |
 | Answer for it | `answer.html` |
-| Bring it together (project) | `project.html` |
+| Bringing it all together (project) | `project.html`, and `own.html` for a second round with the student’s own material |
 
-Every page works for groups and for one person alone, with a switch at the top. `notes.js` and `notes.css` belong to all pages. They hold the switch and save the notes of a student in the browser (localStorage), without an account or a server. `notes.html` shows all notes and can download, load and delete them. Pasted texts, such as the comments in `code.html` and the post in `read.html`, are not saved.
+Every page works for groups and for one person alone, with a switch at the top. `notes.js` and `notes.css` belong to all pages. They hold the switch and save the notes of a student in the browser (localStorage), without an account or a server. `project.js` holds the steps of the two project pages. `notes.html` shows all notes and can download, load and delete them. Pasted texts, such as the comments in `code.html` and the post in `read.html`, are not saved, but the answers of the chatbot are.
 
 `index.html` is the home page. All units share one case, an open archive under pressure. There is no build step, and what students type stays in their browser.
 

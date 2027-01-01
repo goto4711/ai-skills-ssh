@@ -2,8 +2,8 @@
    A page calls Notes.start({ unit, title, parts }) at the end.
    Fields with an id are saved, except those with data-nosave. */
 window.Notes = (() => {
-  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'interpret', 'ask', 'code', 'answer', 'project'];
-  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bring it together' };
+  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'interpret', 'ask', 'code', 'answer', 'project', 'own'];
+  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question' };
   const root = document.documentElement, make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   let works = true, mode = 'together';
   const get = k => { try { return localStorage.getItem(P + k); } catch (e) { works = false; return null; } };
@@ -79,7 +79,7 @@ window.Notes = (() => {
     }
     /* What we found: opens after you have written something yourself */
     document.querySelectorAll('.ours').forEach(box => {
-      const own = document.getElementById(box.dataset.after), d = box.querySelector('details'), hint = make('p', 'Write your own answer first. Then you can open what we found.', 'muted');
+      const own = document.getElementById(box.dataset.after), d = box.querySelector('details'), hint = make('p', box.dataset.hint || 'Write your own answer first. Then you can open what we found.', 'muted');
       box.prepend(hint);
       const check = () => { const ok = own.value.trim().length > 14; hint.hidden = ok; d.hidden = !ok; if (!ok) d.open = false; };
       own.addEventListener('input', check); check();
