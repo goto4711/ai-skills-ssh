@@ -109,9 +109,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li><b>Whom would you ask?</b> Write down two jobs in an archive or museum that would know the answer, and two that would not.</li>
     <li>Write <b>one survey question</b> of your own for these people, with options to choose from. There is a box for it in step 2.</li>
   </ol>
-  <label for="guess">Your guess, out of 43</label>
-  <input type="number" id="guess" min="0" max="43">
-  <div><label for="jobs">Two jobs that would know, and two that would not</label>
+  <div class="t"><label for="guess">Your guess, out of 43</label>
+  <input type="number" id="guess" min="0" max="43"></div>
+  <div class="t"><label for="jobs">Two jobs that would know, and two that would not</label>
   <textarea id="jobs" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. Simulate three people <span class="time">· 10 minutes</span></h2>
@@ -157,7 +157,9 @@ Answer as this person would, not as an assistant. For each question choose one o
 4. [YOUR OWN QUESTION]</pre>
   <div class="copyrow noprint"><button type="button" data-copy="survey">Copy the survey</button><span role="status"></span></div>
   <p>These are roles. Never simulate a real person by name, and always mark the answers as simulated when you use them.</p>
-  <h3>Your three people</h3>
+  <p class="g">Keep the three chats open, because you need the answers in step 3.</p>
+  <div class="s"><p class="d">Write what each person answered into the table in your document, so that you can also simulate the next person tomorrow.</p></div>
+  <div class="s t"><h3>Your three people</h3>
   <p>Choose the answers that the chatbot gave. The page saves them, so you can also simulate the next person tomorrow.</p>
   <div class="people">
     <fieldset><legend>Person 1</legend>
@@ -178,7 +180,7 @@ Answer as this person would, not as an assistant. For each question choose one o
       <label for="a32">Are AI bots the cause?</label><select id="a32" data-label="Person 3, AI bots are the cause"><option value="">–</option><option>yes</option><option>perhaps</option><option>no</option><option>do not know</option></select>
       <label for="a33">Active measures?</label><select id="a33" data-label="Person 3, active measures"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
       <label for="y3">The reason that stands out</label><textarea id="y3" rows="2" data-label="Person 3, reason"></textarea></fieldset>
-  </div>
+  </div></div>
 
   <h2>3. Who is allowed to know? <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
@@ -200,7 +202,7 @@ Answer as this person would, not as an assistant. For each question choose one o
     <li class="g">What would the class total be if everyone had chosen an engineer? Who decided which jobs are on our list?</li>
     <li class="s">Suppose you had simulated 43 people. What would the result depend on? Who decided which jobs are on our list?</li>
   </ol>
-  <div><label for="know">Who is allowed to know, and why?</label>
+  <div class="s t"><label for="know">Who is allowed to know, and why?</label>
   <textarea id="know" rows="2" autocomplete="off"></textarea></div>
   <details>
     <summary>Now show the real survey</summary>
@@ -232,13 +234,12 @@ My first question: tell me about the last time your website or catalogue had tro
     <li><b>Something that does not fit.</b> Read the answers again, find a contradiction or a gap, and ask about it.</li>
     <li><b>Something that was never said,</b> for example: You told me that a researcher complained. What was that about? Does the person correct you, or accept it?</li>
   </ol>
-  <p>Now listen to real people. Researchers in Edinburgh held 49 interviews and three workshops on this topic in 2026. Open <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">their report</a> and read two of the quoted passages on the printed pages 8, 9 and 11. In the PDF viewer, add one to the page number.</p>
-  <div class="tablewrap"><table class="fill">
-    <tr><th scope="col">Look for</th><th scope="col">Simulated person</th><th scope="col">Real person</th></tr>
-    <tr><td>a detail that you could check</td><td><textarea id="v1_1" rows="2" aria-label="Simulated person: a detail that you could check"></textarea></td><td><textarea id="v1_2" rows="2" aria-label="Real person: a detail that you could check"></textarea></td></tr>
-    <tr><td>something that is uncomfortable to admit</td><td><textarea id="v2_1" rows="2" aria-label="Simulated person: something that is uncomfortable to admit"></textarea></td><td><textarea id="v2_2" rows="2" aria-label="Real person: something that is uncomfortable to admit"></textarea></td></tr>
-    <tr><td>a sentence you would not have expected</td><td><textarea id="v3_1" rows="2" aria-label="Simulated person: a sentence you would not have expected"></textarea></td><td><textarea id="v3_2" rows="2" aria-label="Real person: a sentence you would not have expected"></textarea></td></tr>
-  </table></div>
+  <p>Now listen to real people. Researchers in Edinburgh held 49 interviews and three workshops on this topic in 2026. Open <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">their report</a> and read two of the quoted passages on the printed pages 8, 9 and 11. In the PDF viewer, add one to the page number. Compare them with your simulated person. Where do you find this?</p>
+  <ul>
+    <li>a detail that you could check</li>
+    <li>something that is uncomfortable to admit</li>
+    <li>a sentence that you would not have expected</li>
+  </ul>
   <p>The researchers chose these passages from many hours of talk. What may they have left out?</p>
   <div class="box"><b>Remember.</b> A real person may remember wrongly, but something did happen that day. Here, nothing happened. A new detail does not make the story truer.</div>
 
@@ -251,7 +252,7 @@ My first question: tell me about the last time your website or catalogue had tro
     <li>to fill in for people who did not answer</li>
     <li>to report what archivists think</li>
   </ul>
-  <div class="s"><label for="sim">What did the interview give you, and what was missing?</label>
+  <div class="s t"><label for="sim">What did the interview give you, and what was missing?</label>
   <textarea id="sim" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="sim"><details><summary>What we found</summary>
     <p>We tried this on 31 December 2026 with GPT 6.1 Sol, and each person is based on only a few runs.</p>

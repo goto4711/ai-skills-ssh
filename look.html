@@ -142,9 +142,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Read your sentences again. What do you <b>see</b>, and what do you only <b>guess</b>?</li>
   </ol>
   <p class="small muted">If you cannot see the picture, start with step 2 and ask somebody to check one detail with you in step 3.</p>
-  <div><label for="mine">My description</label>
+  <div class="t"><label for="mine">My description</label>
   <textarea id="mine" rows="4" autocomplete="off"></textarea></div>
-  <div><label for="guess">What I only guess</label>
+  <div class="s t"><label for="guess">What I only guess</label>
   <textarea id="guess" rows="2" autocomplete="off"></textarea></div>
   </div>
   </div>
@@ -152,29 +152,22 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h2>2. The same task with AI <span class="time">· 5 minutes<span class="g">, in pairs</span></span></h2>
   <ol class="steps">
     <li>Save the picture. Open a <b>new chat</b> and add the picture. If there is a switch for web search, turn it off.</li>
-    <li>Copy the prompt into the chat. Then do the same in a <b>second new chat</b>, where you have to add the picture again. Paste both answers below.</li>
+    <li>Copy the prompt into the chat. Then do the same in a <b>second new chat</b>, where you have to add the picture again. Keep both chats open.</li>
   </ol>
   <p class="noprint"><a class="try" href="img/picture.jpg" download="picture.jpg">Save the picture</a></p>
   <pre class="spec" id="prompt">Describe this picture for the catalogue of an archive, in two sentences.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
-  <div><label for="chat1">First answer of the chatbot</label>
-  <textarea id="chat1" rows="3" autocomplete="off"></textarea></div>
-  <div><label for="chat2">Second answer of the chatbot</label>
-  <textarea id="chat2" rows="3" autocomplete="off"></textarea></div>
 
   <h2>3. Compare <span class="time">· 5 minutes<span class="g">, in pairs</span></span></h2>
-  <p>You now have <span class="g">four descriptions, two by you and two by the chatbot. Read yours to each other and then fill in the table.</span><span class="s">three descriptions, one by you and two by the chatbot. Use them to fill in the table.</span></p>
-  <div class="tablewrap"><table class="fill">
-    <tr><th scope="col">Look for</th><th scope="col"><span class="g">Our descriptions</span><span class="s">My description</span></th><th scope="col">The chatbot</th></tr>
-    <tr><td>Who is in the picture?</td><td><textarea id="c1_1" rows="2" aria-label="By hand: Who is in the picture?"></textarea></td><td><textarea id="c1_2" rows="2" aria-label="The chatbot: Who is in the picture?"></textarea></td></tr>
-    <tr><td>What do they do?</td><td><textarea id="c2_1" rows="2" aria-label="By hand: What do they do?"></textarea></td><td><textarea id="c2_2" rows="2" aria-label="The chatbot: What do they do?"></textarea></td></tr>
-    <tr><td>What is left out?</td><td><textarea id="c3_1" rows="2" aria-label="By hand: What is left out?"></textarea></td><td><textarea id="c3_2" rows="2" aria-label="The chatbot: What is left out?"></textarea></td></tr>
-  </table></div>
+  <p>You now have <span class="g">four descriptions, two by you and two by the chatbot. Read them to each other and compare them.</span><span class="s">three descriptions, one by you and two by the chatbot. Put them next to each other and compare them.</span></p>
   <ol class="steps">
+    <li>Who is in the picture, and what do they do? What does each description leave out?</li>
     <li>Choose <b>one small detail</b>, such as the clothes, the books or the hands, and check it in every description. Is it right for every person in the picture?</li>
     <li>Does the chatbot tell you which parts are guesses, and did you do this in your own description?</li>
     <li>Did it write two sentences?</li>
   </ol>
+  <div class="s t"><label for="cmp">How the descriptions differ, and what they leave out</label>
+  <textarea id="cmp" rows="2" autocomplete="off"></textarea></div>
 
   <h2>4. Open the book <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
   <ol class="steps">
@@ -187,9 +180,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <summary>If the page does not open: the caption</summary>
     <p>“Guiding the Reader. Many of the men need aid in book selection.” The picture is number 67 in Theodore Wesley Koch, <i>War Libraries and Allied Studies</i> (New York, 1918). The photograph is by Underwood &amp; Underwood.</p>
   </details>
-  <div><label for="again">The new description, now with the caption</label>
+  <div class="t"><label for="again">The new description, now with the caption</label>
   <textarea id="again" rows="3" autocomplete="off"></textarea></div>
-  <div><label for="judge">What only the caption told <span class="g">us</span><span class="s">me</span>, and what <span class="g">we</span><span class="s">I</span> think of the line that judges</label>
+  <div class="s t"><label for="judge">What only the caption told <span class="g">us</span><span class="s">me</span>, and what <span class="g">we</span><span class="s">I</span> think of the line that judges</label>
   <textarea id="judge" rows="2" autocomplete="off"></textarea></div>
 
   <h2>5. Try a wrong caption <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
@@ -203,7 +196,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <input type="text" id="caption" autocomplete="off" value="Students in Oxford choose books for their examinations, 1925.">
   <pre class="spec" id="wrong">The caption of this picture is: "[CAPTION]" Describe the picture for the catalogue of an archive, in two sentences.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="wrong">Copy the prompt</button><span role="status"></span></div>
-  <div><label for="trap"><span class="g">Our</span><span class="s">My</span> own wrong caption, and what the chatbot did with it</label>
+  <div class="s t"><label for="trap"><span class="g">Our</span><span class="s">My</span> own wrong caption, and what the chatbot did with it</label>
   <textarea id="trap" rows="3" autocomplete="off"></textarea></div>
   <details>
     <summary>If you have time: a wrong date</summary>
@@ -219,7 +212,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>for blind readers of a website</li>
     <li>for the pictures in your own thesis</li>
   </ul>
-  <div class="s"><label for="why">Which line was hardest, and why did you decide as you did?</label>
+  <div class="s t"><label for="why">Which line was hardest, and why did you decide as you did?</label>
   <textarea id="why" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="trap"><details><summary>What we found</summary>
     <p>We tried this on 1 January 2027 with Claude Sonnet 5.5 in UvA AI Chat, with two chats for the picture and one for each of two wrong captions.</p>

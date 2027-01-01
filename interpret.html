@@ -138,13 +138,13 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li class="g">Read them to each other. Which fact did each of you leave out?</li>
     <li class="s">Read both again. Which fact did each of them leave out?</li>
   </ol>
-  <div><label for="p1"><span class="g">Your person</span><span class="s">First person</span></label>
+  <div class="t"><label for="p1"><span class="g">Your person</span><span class="s">First person</span></label>
   <select id="p1"><option value="">choose a person</option><option value="an archivist">An archivist</option><option value="a news publisher">A news publisher</option><option value="an AI developer">An AI developer</option><option value="a reader whose country is blocked">A reader whose country is blocked</option></select></div>
-  <div><label for="h1"><span class="g">Headline and first sentence</span><span class="s">Headline and first sentence of the first person</span></label>
+  <div class="t"><label for="h1"><span class="g">Headline and first sentence</span><span class="s">Headline and first sentence of the first person</span></label>
   <textarea id="h1" rows="2" autocomplete="off"></textarea></div>
-  <div class="s"><label for="p2">Second person</label>
+  <div class="s t"><label for="p2">Second person</label>
   <select id="p2"><option value="">choose a person</option><option value="an archivist">An archivist</option><option value="a news publisher">A news publisher</option><option value="an AI developer">An AI developer</option><option value="a reader whose country is blocked">A reader whose country is blocked</option></select></div>
-  <div class="s"><label for="h2">Headline and first sentence of the second person</label>
+  <div class="s t"><label for="h2">Headline and first sentence of the second person</label>
   <textarea id="h2" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. The same task with AI <span class="time">· 10 minutes</span></h2>
@@ -166,28 +166,25 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 - The websites of some British archives and museums were unusable for days.
 - Some institutions now block visitors from whole countries.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
-  <p>Paste the two reports without a point of view here if you want to keep them.</p>
-  <div><label for="r1">Report 1, without a point of view</label>
-  <textarea id="r1" rows="4" autocomplete="off"></textarea></div>
-  <div><label for="r2">Report 2, without a point of view</label>
-  <textarea id="r2" rows="4" autocomplete="off"></textarea></div>
+  <p>Keep the chats open, because you need the reports in step 3.</p>
 
   <h2>3. Compare <span class="time">· 10 minutes</span></h2>
-  <p>Start with the two reports <b>without</b> a point of view and fill in the table<span class="g"> together</span>.</p>
-  <div class="tablewrap"><table class="fill">
-    <tr><th scope="col">Look for</th><th scope="col">Report 1</th><th scope="col">Report 2</th></tr>
-    <tr><td>Who acts in the first sentence?</td><td><textarea id="t1_1" rows="2" aria-label="Report 1: Who acts in the first sentence?"></textarea></td><td><textarea id="t1_2" rows="2" aria-label="Report 2: Who acts in the first sentence?"></textarea></td></tr>
-    <tr><td>Who is to blame?</td><td><textarea id="t2_1" rows="2" aria-label="Report 1: Who is to blame?"></textarea></td><td><textarea id="t2_2" rows="2" aria-label="Report 2: Who is to blame?"></textarea></td></tr>
-    <tr><td>Who only suffers and does nothing?</td><td><textarea id="t3_1" rows="2" aria-label="Report 1: Who only suffers and does nothing?"></textarea></td><td><textarea id="t3_2" rows="2" aria-label="Report 2: Who only suffers and does nothing?"></textarea></td></tr>
-    <tr><td>Who is not mentioned at all?</td><td><textarea id="t4_1" rows="2" aria-label="Report 1: Who is not mentioned at all?"></textarea></td><td><textarea id="t4_2" rows="2" aria-label="Report 2: Who is not mentioned at all?"></textarea></td></tr>
-    <tr><td>What was added to the facts?</td><td><textarea id="t5_1" rows="2" aria-label="Report 1: What was added to the facts?"></textarea></td><td><textarea id="t5_2" rows="2" aria-label="Report 2: What was added to the facts?"></textarea></td></tr>
-  </table></div>
+  <p>Start with the two reports <b>without</b> a point of view. Look for this in both of them<span class="g"> and talk about it</span>.</p>
+  <ul>
+    <li>Who acts in the first sentence?</li>
+    <li>Who is to blame?</li>
+    <li>Who only suffers and does nothing?</li>
+    <li>Who is not mentioned at all?</li>
+    <li>What was added to the facts?</li>
+  </ul>
+  <div class="s t"><label for="cmp">What the two reports share, and where they differ</label>
+  <textarea id="cmp" rows="2" autocomplete="off"></textarea></div>
   <ol class="steps">
     <li>Put the two reports next to your <span class="g">four </span>headlines from step 1. <b>Whose story is closest?</b> This is the default.</li>
     <li>Now read the four facts again. Who acts in them, and who is only blocked? How much of the default came from the model, and how much from the facts that we chose for you?</li>
     <li>Now read the two reports <b>with</b> a point of view. Would this person say it like this, or is it a caricature? Compare them with what you wrote <span class="g">yourselves</span><span class="s">yourself</span>.</li>
   </ol>
-  <div><label for="default">Whose story is the default, and where does it come from?</label>
+  <div class="s t"><label for="default">Whose story is the default, and where does it come from?</label>
   <textarea id="default" rows="2" autocomplete="off"></textarea></div>
 
   <h2>4. Find the reading that disappears <span class="time">· 10 minutes</span></h2>
@@ -198,7 +195,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Do you agree with its answer? Is there somebody whom neither you nor the chatbot mentioned?</li>
     <li>Take an event from your own field that people interpret differently. Ask for a short account of it without a point of view. Whose account do you get?</li>
   </ol>
-  <div><label for="event">Your event, and whose account you got</label>
+  <div class="s t"><label for="event">Your event, and whose account you got</label>
   <textarea id="event" rows="2" autocomplete="off"></textarea></div>
   <details>
     <summary>If you have time: another language</summary>
@@ -211,8 +208,6 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>A chatbot can write from any point of view that you name. What happens to the ones that you do not think of?</li>
     <li>When is it useful to ask a chatbot for a reading that you disagree with?</li>
   </ul>
-  <div class="s"><label for="back">Your answer to one of these questions</label>
-  <textarea id="back" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="default"><details><summary>What we found</summary>
     <p>We tried this on 31 December 2026 and 1 January 2027, with Claude Sonnet 5.5 and the smaller Claude Haiku.</p>
     <ul>

@@ -136,7 +136,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div data-mode></div>
 
   <p class="lead">In this project you do a small study from beginning to end, with everything that you have learned in the units. You answer a question by hand, write your own prompt, make it better and check what the chatbot does with new material. At the end you have one page that somebody else can test.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> It helps if you have done two or three units before. The page saves what you write, so you can stop after every step.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> It helps if you have done two or three units before.<span class="h"> The page saves what you write, so you can stop after every step.</span></p>
 
   <h2>The case: what is reading good for?</h2>
   <p>During the First World War, the American Library Association (A.L.A.) collected books for soldiers. Theodore Wesley Koch helped with the publicity, and he wrote about this and about similar work in Britain in <i>War Libraries and Allied Studies</i> (New York, 1918). We copied 24 captions from its <a href="https://archive.org/details/warlibrariesalli00koch/page/n20/mode/2up" target="_blank" rel="noopener">list of illustrations</a> and mixed them. The book is no longer protected by copyright, so you may give them to a chatbot. With other material you would have to find this out first, as in <a href="answer.html">Answer for it</a>.</p>
@@ -159,7 +159,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 7. A Ward in the Base Hospital, Camp McClellan. Everywhere an interest is manifested in books and current magazines.
 8. Cheerful Reading. A convalescent soldier “over there” enjoying the Stars and Stripes.</pre>
   <div class="tablewrap"><table class="items one"><thead><tr><th scope="col">Caption</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th></tr></thead><tbody id="first"></tbody></table></div>
-  <div><label for="myrules"><span class="g">Our</span><span class="s">My</span> answers, and what each of them means</label>
+  <div class="t"><label for="myrules"><span class="g">Our</span><span class="s">My</span> answers, and what each of them means</label>
   <textarea id="myrules" rows="3" autocomplete="off"></textarea></div>
 
   <h2>2. Write your own prompt <span class="time">· 45 minutes</span></h2>
@@ -179,12 +179,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="noprint"><button type="button" class="plain" id="keep">Keep this version</button> <span id="keptsay" role="status" class="small muted"></span></p>
   <h3>Make it better</h3>
   <ol class="steps">
-    <li>What made a prompt work well in the units? Write down what you remember. Then open the list.</li>
+    <li>What made a prompt work well in the units? <span class="g">Tell each other what you remember.</span><span class="s">Write down what you remember.</span> Then open the list.</li>
     <li>Choose <b>one</b> thing from the list, add it to your prompt and ask again in a new chat. Mark the answers, say what is new and keep the version. Do this at least <b>twice</b>.</li>
     <li>If the number goes down, press “Use again” next to the better version before you add the next thing. If you already accept all eight answers, take one thing out again and see whether you need it.</li>
     <li>Press “Use again” next to your best version and ask once more in a new chat, without any change. Mark the answers, choose “nothing, the same prompt again” and keep this version too. Does the number stay the same?</li>
   </ol>
-  <div><label for="remember">What I remember from the units, or what I would try</label>
+  <div class="s t"><label for="remember">What I remember from the units, or what I would try</label>
   <textarea id="remember" rows="2" autocomplete="off"></textarea></div>
   <div class="ours" data-after="remember" data-hint="Write down your own ideas first. Then you can open the list."><details><summary>Seven things to try</summary>
     <div class="tablewrap"><table>
@@ -207,7 +207,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p>As in <a href="code.html">Code</a>, a prompt should also work on captions that it was not made for.</p>
   <ol class="steps">
     <li>Let the page choose a few of the other captions. Answer these <b>by hand</b> now, before you see what the chatbot says.</li>
-    <li>Take the version of your prompt that worked best. If it is no longer in the box, press “Use again” next to it. In a new chat, give the chatbot captions 9 to 24, and paste its answers below. Did it answer for every caption?</li>
+    <li>Take the version of your prompt that worked best. If it is no longer in the box, press “Use again” next to it. In a new chat, give the chatbot captions 9 to 24, and paste its answers <span class="h">below</span><span class="d">into your document</span>. Did it answer for every caption?</li>
     <li>Compare its answers with yours for the captions that the page has chosen.</li>
   </ol>
   <pre class="spec caps" id="cap2">9. Librarian and Orderly Visiting a Ward in the Base Hospital, Camp Devens, Massachusetts. Technical books are frequently asked for by men who wish to keep up in their special line of work.
@@ -229,7 +229,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="range"><label for="some">Captions to check</label> <input type="number" id="some" min="1" max="52" value="5" data-quiet> <button type="button" class="ghost" id="choose">Choose the captions</button> <span id="chosay" role="status" class="small muted"></span></div>
   <div class="tablewrap"><table class="items" id="checks" hidden><thead><tr><th scope="col">Caption</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th><th scope="col">The chatbot’s answer</th></tr></thead><tbody id="sample"></tbody></table></div>
   <div class="copyrow noprint"><button type="button" data-copy="b">Copy the prompt with captions 9 to 24</button><span role="status"></span></div>
-  <div><label for="rest">All answers of the chatbot after caption 8</label>
+  <div class="t"><label for="rest">All answers of the chatbot after caption 8</label>
   <textarea id="rest" rows="5" autocomplete="off"></textarea></div>
   <div class="result" id="says" aria-live="polite"></div>
   <label for="then">What do you do now?</label>
@@ -237,11 +237,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="small muted">If you change the prompt, test it with captions 1 to 8 first. Then press “Choose the captions” once more and do this step again. The page now takes captions that you have not checked yet.</p>
 
   <h2>4. Write your page <span class="time">· 15 minutes</span></h2>
-  <p>The page is for somebody who was not there. Say for how many captions your result is true, and give their numbers. The table with the three lines describes your method, as in the units.</p>
-  <div><label for="found">What did <span class="g">we</span><span class="s">I</span> find out about reading?</label>
+  <p><span class="h">The page is for somebody who was not there.</span><span class="d">Write this part into your document, for somebody who was not there.</span> Say for how many captions your result is true, and give their numbers. Name one caption that shows your result and one that does not fit. The table with the three lines describes your method, as in the units.</p>
+  <div class="t"><label for="found">What did <span class="g">we</span><span class="s">I</span> find out about reading?</label>
   <textarea id="found" rows="4" autocomplete="off"></textarea></div>
-  <div><label for="quote">One caption that shows this, and one that does not fit</label>
-  <textarea id="quote" rows="2" autocomplete="off"></textarea></div>
   <table class="patterns lines">
     <tr><td>We asked</td><td>What you told the model to do, in one sentence. Name the model and the date.</td><td><textarea id="l1" rows="3" aria-label="We asked"></textarea></td></tr>
     <tr><td>It decided</td><td>What it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="3" aria-label="It decided"></textarea></td></tr>
@@ -249,10 +247,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </table>
   <p class="s">If you work alone, “we” simply means you.</p>
   <p>We chose 24 of the 86 captions, and only captions about reading. As in <a href="find.html">Find and collect</a>, look at the <a href="https://archive.org/details/warlibrariesalli00koch/page/n20/mode/2up" target="_blank" rel="noopener">list</a> and ask who or what is missing.</p>
-  <div><label for="cannot">What can <span class="g">we</span><span class="s">I</span> not say with these captions?</label>
+  <div class="t"><label for="cannot">What can <span class="g">we</span><span class="s">I</span> not say with these captions?</label>
   <textarea id="cannot" rows="2" autocomplete="off"></textarea></div>
-  <h3><span class="g">Our</span><span class="s">My</span> page</h3>
-  <p class="small muted">The page adds your prompt, your versions, your answers and your checks by itself.</p>
+  <h3><span class="h"><span class="g">Our</span><span class="s">My</span> page</span><span class="d">For the end of your document</span></h3>
+  <p class="small muted"><span class="h">The page adds your prompt, your versions, your answers and your checks by itself.</span><span class="d">This is everything that the page has counted and saved. Copy it and paste it at the end of your document.</span></p>
   <pre class="spec" id="page"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="page">Copy the page</button><span role="status"></span></div>
 
@@ -265,7 +263,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li class="s">Read your page again on another day, as if somebody else had written it. Which sentence could you not check with what is on the page?</li>
     <li>Would the best prompt also work with captions from another book?</li>
   </ol>
-  <div><label for="next">Two or three things that I will do from now on when I use a chatbot</label>
+  <div class="s t"><label for="next">Two or three things that I will do from now on when I use a chatbot</label>
   <textarea id="next" rows="3" autocomplete="off"></textarea></div>
 
   <div class="box"><b>Why.</b> If you use a chatbot in your research, it becomes part of your method. Readers can therefore only judge your result if they see what you asked, what the chatbot decided and what you checked.</div>

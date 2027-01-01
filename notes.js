@@ -1,11 +1,12 @@
-/* Together or alone, and notes that stay in this browser. No account and no server.
+/* Together or alone, on the page or in a document, and notes that stay in this browser. No account and no server.
+   Classes: g together, s alone, t only text (hidden for those who write in a document), d only with a document, h only without.
    A page calls Notes.start({ unit, title, parts }) at the end.
    Fields with an id are saved, except those with data-nosave. */
 window.Notes = (() => {
   const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'interpret', 'ask', 'code', 'answer', 'project', 'own'];
   const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question' };
   const root = document.documentElement, make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-  let works = true, mode = 'together';
+  let works = true, mode = 'together', write = 'page';
   const get = k => { try { return localStorage.getItem(P + k); } catch (e) { works = false; return null; } };
   const put = (k, v) => { try { localStorage.setItem(P + k, v); return true; } catch (e) { works = false; return false; } };
   const drop = k => { try { localStorage.removeItem(P + k); } catch (e) { works = false; } };
@@ -14,6 +15,9 @@ window.Notes = (() => {
   const wanted = /[?&](alone|together)\b/.exec(location.search);
   mode = wanted ? wanted[1] : get('mode') === 'alone' ? 'alone' : 'together';
   root.classList.toggle('alone', mode === 'alone');
+  const where = /[?&](document|page)\b/.exec(location.search);
+  write = where ? where[1] : get('write') === 'document' ? 'document' : 'page';
+  root.classList.toggle('doc', write === 'document');
 
   /* One file for reading and for moving: a page with the notes, and the same notes as data at the end */
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -79,20 +83,29 @@ window.Notes = (() => {
     }
     /* What we found: opens after you have written something yourself */
     document.querySelectorAll('.ours').forEach(box => {
-      const own = document.getElementById(box.dataset.after), d = box.querySelector('details'), hint = make('p', box.dataset.hint || 'Write your own answer first. Then you can open what we found.', 'muted');
+      const own = document.getElementById(box.dataset.after), d = box.querySelector('details'), hint = make('p', '', 'muted'), here = box.dataset.hint || 'Write your own answer first. Then you can open what we found.';
       box.prepend(hint);
-      const check = () => { const ok = own.value.trim().length > 14; hint.hidden = ok; d.hidden = !ok; if (!ok) d.open = false; };
-      own.addEventListener('input', check); check();
+      /* The box is hidden for a group and in a document, so the page cannot know whether there is an answer */
+      const check = () => { const doc = write === 'document', free = doc || !seen(own), ok = free || own.value.trim().length > 14; hint.textContent = doc ? 'Write your own answer into your document first.' : here; hint.hidden = doc ? !seen(own) : ok; d.hidden = !ok; if (!ok) d.open = false; };
+      own.addEventListener('input', check); document.addEventListener('mode', check); check();
     });
     /* The switch */
-    const bar = make('div', '', 'mode noprint'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'How do you work?');
-    const a = make('button', 'Together'), b = make('button', 'Alone'), note = make('p'); a.type = b.type = 'button'; bar.append(make('b', 'I work'), a, b, note);
+    const bar = make('div', '', 'mode noprint'), pair = (q, label, ...xs) => { const e = make('div', '', 'pair'); e.setAttribute('role', 'group'); e.setAttribute('aria-label', q); xs.forEach(x => { x.type = 'button'; }); e.append(make('b', label), ...xs); return e; };
+    const a = make('button', 'Together'), b = make('button', 'Alone'), c = make('button', 'On this page'), e = make('button', 'In a document'), note = make('p'), sheet = make('a', 'Download the worksheet', 'try'), last = make('p'); last.append(sheet);
+    bar.append(pair('How do you work?', 'I work', a, b), pair('Where do you write?', 'I write', c, e), note, last);
     const show = () => {
       root.classList.toggle('alone', mode === 'alone'); a.setAttribute('aria-pressed', mode === 'together'); b.setAttribute('aria-pressed', mode === 'alone');
-      note.textContent = (mode === 'alone' ? 'The steps are now for one person. Stop when you like and come back later. ' : '') + (works ? 'The page saves what you write, but only in this browser.' : 'This browser does not save what you write.');
+      root.classList.toggle('doc', write === 'document'); c.setAttribute('aria-pressed', write === 'page'); e.setAttribute('aria-pressed', write === 'document');
+      const doc = write === 'document', wrote = fields.some(x => x.closest('.t, .lines') && x.value !== first[x.id]);
+      note.replaceChildren((mode === 'alone' ? 'The steps are now for one person. ' : '') + (doc
+        ? 'Write into the worksheet, which opens in Word and in Google Docs. ' + (fields.some(x => !x.closest('.t, .lines, .judge')) || document.querySelector('form') ? 'A few boxes stay here, because the page needs them for a prompt or to count. ' : '') + (mode === 'alone' ? '' : 'If you share the document, all of you can write in it. ')
+        : works ? 'The page saves what you write, but only in this browser. ' : 'This browser does not save what you write. '),
+        make('b', 'Choose page or document before you start, because they do not share your text.'), doc && wrote ? ' What you have already written here stays on this page.' : '');
+      last.hidden = !doc; sheet.href = 'worksheets/' + unit + (mode === 'alone' ? '-alone' : '') + '.docx'; sheet.setAttribute('download', '');
       document.dispatchEvent(new CustomEvent('mode', { detail: mode }));
     };
     const turn = m => { mode = m; put('mode', m); show(); later(); };
+    const put2 = w => { write = w; put('write', w); show(); }; c.addEventListener('click', () => put2('page')); e.addEventListener('click', () => put2('document'));
     a.addEventListener('click', () => turn('together')); b.addEventListener('click', () => turn('alone'));
     document.querySelector('[data-mode]').replaceWith(bar);
     /* The box at the end */
@@ -107,6 +120,6 @@ window.Notes = (() => {
     show(); ready = true; if (old) status.textContent = 'Your notes from ' + day(old.at) + ' are back.';
     return { save: later };
   };
-  const clear = () => [...UNITS, 'mode'].forEach(drop);
-  return { start, all, day, download, load, sure, clear, make, names: NAMES, alone: () => mode === 'alone', works: () => { get('mode'); return works; } };
+  const clear = () => [...UNITS, 'mode', 'write'].forEach(drop);
+  return { start, all, day, download, load, sure, clear, make, names: NAMES, alone: () => mode === 'alone', doc: () => write === 'document', works: () => { get('mode'); return works; } };
 })();

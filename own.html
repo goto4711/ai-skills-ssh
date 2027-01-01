@@ -136,7 +136,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div data-mode></div>
 
   <p class="lead">This is the second round of <a href="project.html">Bringing it all together</a>. The steps are the same, but now you choose the material and the question yourself.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and about 20 short items from your own field. Do the <a href="project.html">first round</a> first, because it is easier to learn the steps with our material.<span class="g"> Work in pairs again.</span> The page saves what you write, so you can stop after every step.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and about 20 short items from your own field. Do the <a href="project.html">first round</a> first, because it is easier to learn the steps with our material.<span class="g"> Work in pairs again.</span><span class="h"> The page saves what you write, so you can stop after every step.</span></p>
 
   <h2>1. Choose a question <span class="time">· 30 minutes</span></h2>
   <ol class="steps">
@@ -146,18 +146,20 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <div><label for="question"><span class="g">Our question</span><span class="s">My question</span></label>
   <textarea id="question" rows="2" autocomplete="off"></textarea></div>
-  <div><label for="items">What are the items, and where do they come from?</label>
+  <div class="t"><label for="items">What are the items, and where do they come from?</label>
   <textarea id="items" rows="2" autocomplete="off"></textarea></div>
   <div class="range"><label for="total">How many items do you have?</label> <input type="number" id="total" min="12" max="60" value="20"></div>
 
   <h2>2. May I use this? <span class="time">· 10 minutes</span></h2>
   <p>Answer this before you give anything to a chatbot. The unit <a href="answer.html">Answer for it</a> shows where to look.</p>
-  <div><label for="who">Who made the items, and are there people in them who never agreed to this use?</label>
-  <textarea id="who" rows="2" autocomplete="off"></textarea></div>
-  <div><label for="rules">What does the law, the licence or the archive allow, and where did you find this?</label>
-  <textarea id="rules" rows="2" autocomplete="off"></textarea></div>
-  <label for="dec"><span class="g">Our</span><span class="s">My</span> decision</label>
-  <select id="dec"><option value="">not decided yet</option><option>the items may go into UvA AI Chat</option><option>the items may only go into a model that runs on a local computer</option><option>somebody has to give permission first</option><option>the items should not go into any model</option></select>
+  <ul>
+    <li>Who made the items? Are there people in them who never agreed to this use?</li>
+    <li>What does the law, the licence or the archive allow, and where did you find this?</li>
+  </ul>
+  <div class="t"><label for="rules">What <span class="g">we</span><span class="s">I</span> found out, and where</label>
+  <textarea id="rules" rows="3" autocomplete="off"></textarea></div>
+  <div class="t"><label for="dec"><span class="g">Our</span><span class="s">My</span> decision</label>
+  <select id="dec"><option value="">not decided yet</option><option>the items may go into UvA AI Chat</option><option>the items may only go into a model that runs on a local computer</option><option>somebody has to give permission first</option><option>the items should not go into any model</option></select></div>
   <p>If the items may not go into UvA AI Chat, choose other items for this project.</p>
 
   <h2>3. By hand first <span class="time">· 30 minutes</span></h2>
@@ -168,7 +170,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Write down what each of your answers means, so that somebody else could give the same ones.</li>
   </ol>
   <div class="tablewrap"><table class="items one"><thead><tr><th scope="col">Item</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th></tr></thead><tbody id="first"></tbody></table></div>
-  <div><label for="myrules"><span class="g">Our</span><span class="s">My</span> answers, and what each of them means</label>
+  <div class="t"><label for="myrules"><span class="g">Our</span><span class="s">My</span> answers, and what each of them means</label>
   <textarea id="myrules" rows="3" autocomplete="off"></textarea></div>
 
   <h2>4. Write your own prompt <span class="time">· 50 minutes</span></h2>
@@ -188,12 +190,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="noprint"><button type="button" class="plain" id="keep">Keep this version</button> <span id="keptsay" role="status" class="small muted"></span></p>
   <h3>Make it better</h3>
   <ol class="steps">
-    <li>What made a prompt work well in the units? Write down what you remember. Then open the list.</li>
+    <li>What made a prompt work well in the units? <span class="g">Tell each other what you remember.</span><span class="s">Write down what you remember.</span> Then open the list.</li>
     <li>Choose <b>one</b> thing from the list, add it to your prompt and ask again in a new chat. Mark the answers, say what is new and keep the version. Do this at least <b>twice</b>.</li>
     <li>If the number goes down, press “Use again” next to the better version before you add the next thing. If you already accept all eight answers, take one thing out again and see whether you need it.</li>
     <li>Press “Use again” next to your best version and ask once more in a new chat, without any change. Mark the answers, choose “nothing, the same prompt again” and keep this version too. Does the number stay the same?</li>
   </ol>
-  <div><label for="remember">What I remember from the units, or what I would try</label>
+  <div class="s t"><label for="remember">What I remember from the units, or what I would try</label>
   <textarea id="remember" rows="2" autocomplete="off"></textarea></div>
   <div class="ours" data-after="remember" data-hint="Write down your own ideas first. Then you can open the list."><details><summary>Seven things to try</summary>
     <div class="tablewrap"><table>
@@ -216,36 +218,34 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p>As in <a href="code.html">Code</a>, a prompt should also work on items that it was not made for.</p>
   <ol class="steps">
     <li>Let the page choose a few of the other items. Answer these <b>by hand</b> now, before you see what the chatbot says.</li>
-    <li>Take the version of your prompt that worked best. If it is no longer in the box, press “Use again” next to it. In a new chat, give the chatbot <b>all</b> the items after the first eight, and paste its answers below. Did it answer for every item?</li>
+    <li>Take the version of your prompt that worked best. If it is no longer in the box, press “Use again” next to it. In a new chat, give the chatbot <b>all</b> the items after the first eight, and paste its answers <span class="h">below</span><span class="d">into your document</span>. Did it answer for every item?</li>
     <li>Compare its answers with yours for the items that the page has chosen.</li>
   </ol>
   <div class="range"><label for="some">Items to check</label> <input type="number" id="some" min="1" max="52" value="5" data-quiet> <button type="button" class="ghost" id="choose">Choose the items</button> <span id="chosay" role="status" class="small muted"></span></div>
   <div class="tablewrap"><table class="items" id="checks" hidden><thead><tr><th scope="col">Item</th><th scope="col"><span class="g">Our</span><span class="s">My</span> answer</th><th scope="col">The chatbot’s answer</th></tr></thead><tbody id="sample"></tbody></table></div>
   <div class="copyrow noprint"><button type="button" data-copy="b">Copy the prompt</button><span role="status"></span></div>
-  <div><label for="rest">All answers of the chatbot after item 8</label>
+  <div class="t"><label for="rest">All answers of the chatbot after item 8</label>
   <textarea id="rest" rows="5" autocomplete="off"></textarea></div>
-  <p class="small muted">The page saves this box in your browser. Leave out the names of people who did not agree to this.</p>
+  <p class="small muted"><span class="h">The page saves this box in your browser. </span><span class="d">Your document may be stored online. </span>Leave out the names of people who did not agree to this.</p>
   <div class="result" id="says" aria-live="polite"></div>
   <label for="then">What do you do now?</label>
   <select id="then"><option value="">not decided yet</option><option>use the answers of the chatbot as they are</option><option>read and correct all of them first</option><option>change the prompt and check other items</option><option>use only the items done by hand</option></select>
   <p class="small muted">If you change the prompt, test it with items 1 to 8 first. Then press “Choose the items” once more and do this step again. The page now takes items that you have not checked yet.</p>
 
   <h2>6. Write your page <span class="time">· 30 minutes</span></h2>
-  <p>The page is for somebody who was not there. Say for how many items your result is true, and give their numbers. The table with the three lines describes your method, as in the units.</p>
-  <div><label for="found">What did <span class="g">we</span><span class="s">I</span> find out?</label>
+  <p><span class="h">The page is for somebody who was not there.</span><span class="d">Write this part into your document, for somebody who was not there.</span> Say for how many items your result is true, and give their numbers. Name one item that shows your result and one that does not fit. The table with the three lines describes your method, as in the units.</p>
+  <div class="t"><label for="found">What did <span class="g">we</span><span class="s">I</span> find out?</label>
   <textarea id="found" rows="4" autocomplete="off"></textarea></div>
-  <div><label for="quote">One item that shows this, and one that does not fit</label>
-  <textarea id="quote" rows="2" autocomplete="off"></textarea></div>
   <table class="patterns lines">
     <tr><td>We asked</td><td>What you told the model to do, in one sentence. Name the model and the date.</td><td><textarea id="l1" rows="3" aria-label="We asked"></textarea></td></tr>
     <tr><td>It decided</td><td>What it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="3" aria-label="It decided"></textarea></td></tr>
     <tr><td>We checked</td><td>What you tested, how many items, and what came out.</td><td><textarea id="l3" rows="3" aria-label="We checked"></textarea></td></tr>
   </table>
   <p class="s">If you work alone, “we” simply means you.</p>
-  <div><label for="cannot">What can <span class="g">we</span><span class="s">I</span> not say with this material?</label>
+  <div class="t"><label for="cannot">What can <span class="g">we</span><span class="s">I</span> not say with this material?</label>
   <textarea id="cannot" rows="2" autocomplete="off"></textarea></div>
-  <h3><span class="g">Our</span><span class="s">My</span> page</h3>
-  <p class="small muted">The page adds your prompt, your versions, your answers and your checks by itself.</p>
+  <h3><span class="h"><span class="g">Our</span><span class="s">My</span> page</span><span class="d">For the end of your document</span></h3>
+  <p class="small muted"><span class="h">The page adds your prompt, your versions, your answers and your checks by itself.</span><span class="d">This is everything that the page has counted and saved. Copy it and paste it at the end of your document.</span></p>
   <pre class="spec" id="page"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="page">Copy the page</button><span role="status"></span></div>
 
@@ -255,7 +255,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li class="s">Read your page again on another day, as if somebody else had written it. Which sentence could you not check with what is on the page?</li>
     <li>Where did the chatbot save you time, and where did it cost you time?</li>
   </ol>
-  <div><label for="next">Suppose you had 2,000 items. What would you do differently?</label>
+  <div class="t"><label for="next">Suppose you had 2,000 items. What would you do differently?</label>
   <textarea id="next" rows="2" autocomplete="off"></textarea></div>
 
   <div class="box"><b>Why.</b> If you use a chatbot in your research, it becomes part of your method. Readers can therefore only judge your result if they see what you asked, what the chatbot decided and what you checked.</div>

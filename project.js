@@ -38,11 +38,11 @@ window.Project = { start: ({ unit, title, item, items, total: fixed, question, m
       : w ? 'You do not accept ' + w + ' of ' + n + ' answers. If the other ' + rest + ' are similar, about ' + Math.max(1, Math.round(w / n * rest)) + ' of them are not good enough either. With so few ' + items + ' this is only a rough guess.'
       : 'You accept all ' + n + ' answers. However, this does not show that the other ' + rest + ' are right, because a small check can easily miss mistakes.';
     $('newthing').hidden = !versions.length;
-    const me = Notes.alone(), I = me ? 'I' : 'We', part = (h, x) => h + '\n' + (x || 'not filled in yet'), lines = a => a.filter(Boolean).join('\n');
+    const me = Notes.alone(), I = me ? 'I' : 'We', part = (h, x) => x ? h + '\n' + x : Notes.doc() ? '' : h + '\nnot filled in yet', lines = a => a.filter(Boolean).join('\n');
     $('page').textContent = [
       part('Question', question || val('question')),
       part('Material', material || lines([val('items'), many(total()) + '.', val('dec') && 'Decision: ' + val('dec') + '.'])),
-      part(I + ' found', lines([val('found'), val('quote')])),
+      part(I + ' found', val('found')),
       part('How ' + (me ? 'I' : 'we') + ' worked with the chatbot', lines([[I + ' asked', 'l1'], ['It decided', 'l2'], [I + ' checked', 'l3']].filter(([, i]) => val(i)).map(([h, i]) => h + ': ' + val(i)))),
       part(I + ' cannot say', val('cannot')),
       part('The prompt', val('prompt')),
@@ -51,7 +51,7 @@ window.Project = { start: ({ unit, title, item, items, total: fixed, question, m
       part('Answers by hand', own(first())),
       part(items[0].toUpperCase() + items.slice(1) + ' checked by hand', lines([mine.old.length && own(mine.old) + '\nAfter a change of the prompt:', own(mine.sample)])),
       part('Answers of the chatbot', lines([val('then') && 'Decision: ' + val('then') + '.', val('rest')]))
-    ].join('\n\n');
+    ].filter(Boolean).join('\n\n');
   };
   const list = () => {
     $('versions').replaceChildren(...versions.map((v, i) => {

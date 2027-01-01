@@ -133,8 +133,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <div><label for="mine">Your two sentences</label>
   <textarea id="mine" rows="3" autocomplete="off"></textarea></div>
-  <label for="word">The word that matters most</label>
-  <input type="text" id="word" autocomplete="off">
+  <div class="t"><label for="word">The word that matters most</label>
+  <input type="text" id="word" autocomplete="off"></div>
 
   <h2>2. The same task with AI <span class="time">· 5 minutes<span class="g">, in pairs</span></span></h2>
   <ol class="steps">
@@ -150,22 +150,20 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
 
   <h2>3. Compare <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
-  <p>You now have <span class="g">four short versions, two by you and two by the chatbot</span><span class="s">three short versions, one by you and two by the chatbot</span>. Your own version is already in step 1. Paste the others here, and the page shows for each version the words that are <b>not in the post</b>.</p>
+  <p><span class="g">Read your own versions to each other first. </span>Your version is already in step 1. Paste the two versions of the chatbot here, and the page shows for each version the words that are <b>not in the post</b>.</p>
   <div><label for="chat1">First answer of the chatbot</label>
   <textarea id="chat1" rows="3" autocomplete="off"></textarea></div>
   <div><label for="chat2">Second answer of the chatbot</label>
   <textarea id="chat2" rows="3" autocomplete="off"></textarea></div>
-  <div class="g"><label for="other">Your neighbour’s two sentences</label>
-  <textarea id="other" rows="3" autocomplete="off"></textarea></div>
   <div id="checks" aria-live="polite"></div>
-  <p class="small muted">The page only compares the spelling of words and ignores small ones such as “the” and “of”. It therefore cannot tell whether a new word is a problem. The texts stay in your browser.</p>
+  <p class="small muted">The page only compares the spelling of words and ignores small ones such as “the” and “of”. It therefore cannot tell whether a new word is a problem. The texts stay in your browser.<span class="d"> When you are done, copy your own two sentences into your document, and the new words that matter to you.</span></p>
   <ol class="steps">
     <li>Look at each new word. Does it say the same as the post, or something else? Find the sentence in the post that it replaces.</li>
     <li>Does a version give a <b>cause</b> that is not in the post? Who added it, <span class="g">one of you</span><span class="s">you</span> or the chatbot?</li>
     <li>What is <b>missing</b>? Look also at the tone and at what the archive says about its own mistakes.</li>
     <li>Compare the two answers of the chatbot. What do they share that <span class="g">neither of you wrote</span><span class="s">you did not write</span>?</li>
   </ol>
-  <div><label for="added">What was added, and what was lost</label>
+  <div class="s t"><label for="added">What was added, and what was lost</label>
   <textarea id="added" rows="2" autocomplete="off"></textarea></div>
 
   <h2>4. Again, with your own text <span class="time">· 10 minutes<span class="g">, in pairs</span></span></h2>
@@ -174,7 +172,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Write a question about it that <b>contains a mistake</b>. For example, ask why the author regrets something that the author never regrets.</li>
     <li>Ask it in a new chat, together with the page. Does the chatbot point out the mistake, or does it answer as if nothing were wrong?</li>
   </ol>
-  <div><label for="mistake">Your question with a mistake, and what the chatbot did with it</label>
+  <div class="s t"><label for="mistake">Your question with a mistake, and what the chatbot did with it</label>
   <textarea id="mistake" rows="2" autocomplete="off"></textarea></div>
   <details>
     <summary>If you have time: a test with numbers</summary>
@@ -190,7 +188,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>to quote or criticise an author</li>
     <li>to describe a hundred texts that nobody has read</li>
   </ul>
-  <div class="s"><label for="why">Which line was hardest, and why did you decide as you did?</label>
+  <div class="s t"><label for="why">Which line was hardest, and why did you decide as you did?</label>
   <textarea id="why" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="mistake"><details><summary>What we found</summary>
     <p>We tried this on 31 December 2026 with Claude Sonnet 5.5 and GPT 6.1 Sol.</p>
@@ -229,7 +227,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     const p = $('post').value.trim();
     $('prompt').textContent = p ? base.replace('[the post appears here when you paste it above]', () => p) : base;
     $('checks').textContent = '';
-    const versions = [['mine', 'Your version'], ['other', 'Your neighbour’s version'], ['chat1', 'First answer of the chatbot'], ['chat2', 'Second answer of the chatbot']].filter(([i]) => $(i).value.trim() && !(i === 'other' && Notes.alone()));
+    const versions = [['mine', 'Your version'], ['chat1', 'First answer of the chatbot'], ['chat2', 'Second answer of the chatbot']].filter(([i]) => $(i).value.trim());
     if (!p || !versions.length) { const e = document.createElement('p'); e.className = 'result'; e.textContent = p ? 'Write or paste a version, and the page compares it with the post.' : 'Paste the post in step 2, and the page compares each version with it.'; $('checks').append(e); return; }
     const known = new Set();
     words(p).forEach(w => [w, ...w.split('-')].forEach(x => known.add(stem(x))));
@@ -248,7 +246,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     });
   };
   document.addEventListener('mode', fill);
-  ['post', 'mine', 'other', 'chat1', 'chat2'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
+  ['post', 'mine', 'chat1', 'chat2'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
   fill();
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
     const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };

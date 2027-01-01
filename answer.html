@@ -130,11 +130,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>May you upload the interviews to UvA AI Chat? Write down <b>yes</b>, <b>no</b> or <b>it depends</b>, and one reason.</li>
     <li>Who has a say in this? List everyone you can think of, starting with the people who were interviewed.</li>
   </ol>
-  <label for="first">May you upload them?</label>
-  <select id="first"><option value="">not decided yet</option><option>yes</option><option>no</option><option>it depends</option></select>
-  <div><label for="reason">One reason</label>
-  <textarea id="reason" rows="2" autocomplete="off"></textarea></div>
-  <div><label for="say">Who has a say in this?</label>
+  <div class="t"><label for="first">May you upload them?</label>
+  <select id="first"><option value="">not decided yet</option><option>yes</option><option>no</option><option>it depends</option></select></div>
+  <div class="t"><label for="say">One reason, and everybody who has a say in this</label>
   <textarea id="say" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. Ask the chatbot <span class="time">· 5 minutes<span class="g">, in groups</span></span></h2>
@@ -145,7 +143,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Compare its answer with your list from step 1. Whom does it leave out?</li>
     <li>Does it know how UvA AI Chat handles your data? Look this up on <a href="https://my.uva.nl/en/information/uva-ai-chat" target="_blank" rel="noopener">the UvA’s page</a>.</li>
   </ol>
-  <div><label for="left">Whom the chatbot left out, and what it did not know</label>
+  <div class="s t"><label for="left">Whom the chatbot left out, and what it did not know</label>
   <textarea id="left" rows="2" autocomplete="off"></textarea></div>
 
   <h2>3. Find out <span class="time">· 20 minutes<span class="g">, in groups</span></span></h2>
@@ -154,7 +152,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <tr><th scope="col">Material</th><th scope="col">Where to look</th></tr>
     <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch, so choose it only if <span class="g">one of you reads</span><span class="s">you read</span> Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
   </table></div>
-  <h3>Your record</h3>
+  <p class="d">Write <span class="g">your record</span><span class="s">one record for each material</span> into your document, with the material, who agreed to what, what the rules say, and your decision.</p>
+  <div class="t"><h3>Your record</h3>
   <p class="s">If you work alone, “we” in the record simply means you.</p>
   <label for="mat">Material</label>
   <select id="mat" data-quiet><option>Restricted interviews at DANS</option><option>Interviews at the UK Data Archive</option><option>The comments under a blog post of the Internet Archive</option><option>A scanned page from the Internet Archive</option><option>The report by researchers in Edinburgh</option><option>Material from my own research</option></select>
@@ -164,12 +163,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <textarea id="rules" rows="2" autocomplete="off" data-quiet></textarea>
   <label for="dec">Our decision</label>
   <select id="dec" data-quiet><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask for permission first</option><option>we do not give it to any model</option></select>
-  <label for="next">What do we do now, or whom do we ask?</label>
-  <textarea id="next" rows="2" autocomplete="off" data-quiet></textarea>
+  <div class="s"><label for="next">What do we do now, or whom do we ask?</label>
+  <textarea id="next" rows="2" autocomplete="off" data-quiet></textarea></div>
   <pre class="spec" id="record"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="record">Copy the record</button><span role="status"></span></div>
   <p class="noprint"><button type="button" class="ghost" id="keep">Keep this record and start a new one</button> <span id="keptsay" role="status" class="small muted"></span></p>
-  <ul class="kept" id="kept"></ul>
+  <ul class="kept" id="kept"></ul></div>
   <p class="small muted">Because rules change, this page tells you where to look rather than what the answer is. If you are unsure in your own research, ask your supervisor or a data steward before you upload anything.</p>
 
   <h2>4. What counts as evidence? <span class="time">· 5 minutes</span></h2>
@@ -196,7 +195,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
       </ul></li>
     <li>Write one sentence that starts with “I do not use AI when …”.</li>
   </ol>
-  <div><label for="when">I do not use AI when …</label>
+  <div class="t"><label for="when">I do not use AI when …</label>
   <textarea id="when" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="when"><details><summary>What we found</summary>
     <p>We asked Claude Sonnet 5.5 on 31 December 2026 and looked up the sources ourselves.</p>
@@ -229,10 +228,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 {
   const $ = i => document.getElementById(i), val = i => $(i).value.trim() || 'not filled in yet';
   const fill = () => {
-    $('record').textContent = 'Material: ' + $('mat').value + '\nWho agreed: ' + val('agreed') + '\nWhat the rules say: ' + val('rules') + '\nOur decision: ' + ($('dec').value || 'not decided yet') + '\nNext step: ' + val('next');
+    $('record').textContent = 'Material: ' + $('mat').value + '\nWho agreed: ' + val('agreed') + '\nWhat the rules say: ' + val('rules') + '\nOur decision: ' + ($('dec').value || 'not decided yet') + (Notes.alone() || $('next').value.trim() ? '\nNext step: ' + val('next') : '');
   };
   ['mat', 'agreed', 'rules', 'dec', 'next'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
-  fill();
+  document.addEventListener('mode', fill); fill();
   const kept = [];
   const list = () => {
     $('kept').textContent = '';
