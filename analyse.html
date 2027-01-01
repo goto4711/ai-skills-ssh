@@ -110,19 +110,30 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 <script src="notes.js"></script>
 <style>
   #eight { list-style: upper-alpha; padding-left: 26px; } #eight li { margin: 8px 0; }
-  .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+  .pair2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; } .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+  .hb { display: grid; grid-template-columns: 210px minmax(0, 1fr) 52px; gap: 10px; align-items: center; width: 100%; margin: 0; padding: 4px 6px; min-height: 30px; font: inherit; font-size: 15px; text-align: left; color: #1F1D21; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+  .hb i { display: block; height: 14px; background: #F4F4F5; } .hb b { display: block; height: 100%; background: #3F6391; border-radius: 0 4px 4px 0; } .hb:hover { background: #EEF2F7; } .hb:disabled { cursor: default; background: none; color: #555555; } .hb[aria-pressed=true] { background: #FBEEF1; font-weight: 700; } .hb[aria-pressed=true] b { background: #BC0031; }
+  #top .hb { grid-template-columns: 130px minmax(0, 1fr) 60px; }
+  .scroll { max-height: 330px; overflow: auto; border: 1px solid #BEC6D1; border-radius: 6px; padding: 4px 8px; }
+  .kwic { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 6px; align-items: baseline; font-size: 15px; padding: 2px 0; border-bottom: 1px solid #EBEBEC; } .kwic > * { white-space: pre; overflow: hidden; } .kl { display: flex; justify-content: flex-end; } .kwic b { color: #BC0031; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+  .three button { font: inherit; font-size: 16px; text-align: left; color: #1F1D21; background: #FFFFFF; border: 1px solid #BEC6D1; border-radius: 8px; padding: 10px 14px; cursor: pointer; } .three button b { display: block; font-size: 18px; color: #BC0031; } .three button:hover { background: #FBEEF1; } .three button[aria-pressed=true] { background: #3F6391; border-color: #3F6391; color: #FFFFFF; } .three button[aria-pressed=true] b { color: #FFFFFF; }
+  .do { border-left: 4px solid #3F6391; padding-left: 16px; margin: 18px 0; } .do h3:first-child { margin-top: 0; } .do h3:focus { outline: none; }
+  #worldmap svg { display: block; width: 100%; height: auto; background: #F4F6F9; border: 1px solid #BEC6D1; border-radius: 6px; } .spot { cursor: pointer; } .spot:focus { outline: none; } .spot:focus-visible .dot, .spot:hover .dot, .spot.on .dot { fill: #1F1D21; } #mapinfo { min-height: 54px; } #mapinfo p { margin: 6px 0; } #ourlist { list-style: none; padding: 0; }
+  #gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin: 14px 0; } #gallery figure { margin: 0; min-width: 0; } #gallery img { display: block; width: 100%; height: 150px; object-fit: contain; background: #F4F4F5; border-radius: 4px; } #gallery figcaption { font-size: 15px; line-height: 1.35; margin: 6px 0; overflow-wrap: anywhere; } #gallery p { margin: 4px 0; }
+  .grey { position: relative; height: 12px; border: 1px solid #8A93A0; border-radius: 3px; background: linear-gradient(90deg, #000000, #FFFFFF); } .grey i { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; background: #BC0031; box-shadow: 0 0 0 1px #FFFFFF; }
+  .count { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .count label { margin: 0; font-weight: 400; font-size: 15px; } .count input { width: 58px; min-height: 36px; }
   #topics { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
   #topics li { border: 1px solid #BEC6D1; border-radius: 8px; padding: 8px 14px; margin: 0; min-width: 0; }
   #topics .th { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; } #topics p { margin: 4px 0 8px; } #topics details { margin: 8px 0 2px; }
   .words { font-weight: 600; } .pass { font-size: 16px; }
   #map { table-layout: fixed; } #map th, #map td { padding: 3px 4px; font-size: 14px; border: 2px solid #FFFFFF; text-align: center; vertical-align: middle; } #map th:first-child { width: 210px; text-align: left; font-weight: 400; } #map tr:first-child th { font-weight: 700; border-bottom: 2px solid #1F1D21; } #map td { height: 26px; cursor: default; } #map td:focus-visible, #map td:hover { outline: 2px solid #BC0031; outline-offset: -2px; }
-  .hb { display: grid; grid-template-columns: 210px minmax(0, 1fr) 44px; gap: 10px; align-items: center; margin: 4px 0; font-size: 15px; } .hb i { display: block; height: 14px; background: #F4F4F5; } .hb b { display: block; height: 100%; background: #3F6391; border-radius: 0 4px 4px 0; }
-  #line svg { display: block; width: 100%; height: auto; cursor: crosshair; } #line svg:focus-visible { outline: 2px solid #BC0031; }
-  .pair2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
-  #linesay { min-height: 48px; }
-  @media (max-width: 700px) { .set, .pair2, #topics { grid-template-columns: minmax(0, 1fr); } #map th:first-child { width: 118px; } #map th, #map td { font-size: 12px; padding: 2px; border-width: 1px; } .hb { grid-template-columns: 118px minmax(0, 1fr) 40px; font-size: 14px; } }
+  #line svg { display: block; width: 100%; height: auto; cursor: crosshair; } #line svg:focus-visible { outline: 2px solid #BC0031; } #linesay { min-height: 48px; }
+  .which:not(:empty) { background: #EEF2F7; border-left: 4px solid #3F6391; padding: 6px 12px; } input[type=file] { border: 0; padding: 8px 0; width: 100%; } .hb:focus-visible, .three button:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  @media (max-width: 700px) { .set, .pair2, .three, #topics { grid-template-columns: minmax(0, 1fr); } #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } #gallery img { height: 110px; } .do { padding-left: 10px; } #map th:first-child { width: 104px; } #map th, #map td { font-size: 12px; padding: 2px; border-width: 1px; } .hb { grid-template-columns: 118px minmax(0, 1fr) 44px; font-size: 14px; } #top .hb { grid-template-columns: 96px minmax(0, 1fr) 50px; } .kwic { grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, 1fr); font-size: 13px; } }
 </style>
 <script src="book.js"></script>
+<script src="map.js"></script>
 <script src="analyse.js"></script>
 </head>
 <body>
@@ -138,11 +149,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <div data-mode></div>
 
-  <p class="lead">In <a href="read.html">Read</a> you read one short text closely. Here you zoom out and look at a whole book at once. The page calculates which words often stand together and draws the result, without any programming. A chatbot can also give you topics, percentages and a chart. But did it calculate anything?</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The book is <i>War Libraries and Allied Studies</i> by Theodore Wesley Koch (New York, 1918), from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>. It has about 73,000 words. Some of its words for people are those of 1918, and we would not use them today. A few mistakes of the scan are still in the text.</p>
+  <p class="lead">In <a href="read.html">Read</a> you read one short text closely. Here you look at a whole book at once. You first count words, and then you draw a map of its places, measure its pictures or look for its topics. You do not need to write any code.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The book is <i>War Libraries and Allied Studies</i> by Theodore Wesley Koch (New York, 1918), from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>. It is about books for soldiers in the First World War, and it has about 73,000 words. Some of its words for people are those of 1918, and we would not use them today.</p>
 
-  <h2>1. By hand first <span class="time">· 10 minutes</span></h2>
-  <p>Here are eight short passages from the book.</p>
+  <h2>1. Count by hand <span class="time">· 5 minutes</span></h2>
+  <p>Here are eight short passages from the book. How often does the word <i>book</i> occur in them?</p>
   <ol id="eight">
     <li>I have seen men toiling for hours through the mud and rain, every one of them dejected, spiritless, tired and cold, wet and forlorn, cursing the day they entered the army, transformed into a happy, devil-may-care frame of mind through a song.</li>
     <li>Letters in which any kind of code or secret writing is used are liable to be detained even if the message appears to be harmless and totally unconnected with the war. In the private branch more than a ton of mail matter is censored every week, exclusive of parcels.</li>
@@ -154,124 +165,247 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Better than anything else is the power to make him forget what is behind him, and, what is probably before him. One of the worst phases of hospital life, after the agony of pain has been relieved, is the boredom of being confined to one’s bed.</li>
   </ol>
   <ol class="steps">
-    <li>Sort the passages into <b>three or four piles</b> by what they are about.</li>
-    <li>Give each pile a name. Which passage would also fit into another pile?</li>
+    <li class="g">Each of you counts alone and writes down a number. Then compare your numbers, and ask another pair for theirs.</li>
+    <li class="s">Count twice, and count something else the second time. First count only <i>book</i>, and then everything that belongs to it.</li>
+    <li>If the numbers are different, decide what you want to count as <i>book</i>.</li>
   </ol>
-  <div class="t"><label for="piles"><span class="g">Our</span><span class="s">My</span> piles, with a name and the letters for each</label>
-  <textarea id="piles" rows="3" autocomplete="off"></textarea></div>
+  <details>
+    <summary>What we counted</summary>
+    <p>The word <i>book</i> does not occur at all. <i>Books</i> occurs four times, twice in C and twice in F, and <i>Bookseller</i> occurs once in G. So 0, 4 and 5 can all be right. It depends on what you want to know.</p>
+  </details>
 
-  <h2>2. Let the page calculate <span class="time">· 10 minutes</span></h2>
-  <p>The page now does this with the whole book, in 542 passages of about 130 words. You only tell it how many topics it has to make.</p>
-  <p>A <b>topic</b> is a list of words that often stand together in the same passages, for example <i>hospital</i>, <i>ward</i> and <i>patient</i>. The page does not know what the words mean, so you have to give the topic its name.</p>
+  <h2>2. Count in the whole book <span class="time">· 10 minutes</span></h2>
+  <p class="which"></p>
+  <h3>The most frequent words</h3>
+  <p>These are the 15 most frequent words of the book. Which one is the first that tells you something about it?</p>
+  <label for="common">Which words?</label><select id="common" data-quiet><option value="all">all words</option><option value="some">without small words, such as “the”</option></select>
+  <div id="top" style="margin-top:10px"></div>
+  <p>Now leave out the small words. We made the list of small words, and it also has <i>men</i>. Count <i>men</i> in the field below. Would you leave it out of a book about soldiers?</p>
+  <h3>One word in the book</h3>
+  <ol class="steps">
+    <li>Count <i>letters</i>. Chapter 11 is called “Letters from the front”. Does it also have the highest bar? Click on the bars and read some lines, so that you know which letters these are.</li>
+    <li>Count <i>women</i>. The chapters are not equally long, so change the bars to “per 1,000 words”. Which chapter comes first now? How often does the word occur there?</li>
+    <li>Count a word of your own. Read at least five of its lines before you say what the number means.</li>
+  </ol>
   <div class="set">
-  <div><label for="k">How many topics?</label><select id="k"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>10</option><option>12</option></select></div>
-  <div><label for="small">Small words such as “the”</label><select id="small"><option value="out">leave them out</option><option value="in">keep them</option></select></div>
-  <div><label for="out">Other words to leave out</label><input type="text" id="out" autocomplete="off" placeholder="hospital, american"></div>
+  <div><label for="word">Word</label><input type="text" id="word" data-quiet autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div><label for="form">What counts?</label><select id="form" data-quiet><option value="word">only this word</option><option value="start">all words that begin like this</option></select></div>
+  <div><label for="unit">What do the bars show?</label><select id="unit" data-quiet><option value="number">how often</option><option value="per">per 1,000 words</option></select></div>
   </div>
-  <p><button type="button" class="plain" id="calc">Calculate the topics</button> <button type="button" class="ghost" id="again">Again, with another start</button></p>
+  <p class="result" id="wordsay" aria-live="polite"></p>
+  <div id="found" hidden>
+  <div id="spread"></div>
+  <p class="small" id="linehead" style="font-weight:600;margin-bottom:4px"></p>
+  <div class="scroll" id="lines" tabindex="0" role="region" aria-labelledby="linehead"></div>
+  <p class="noprint"><button type="button" class="ghost" id="copynumbers">Copy the numbers as a table</button> <span role="status" class="small muted"></span></p>
+  <pre id="numbers" hidden></pre>
+  </div>
+  <div class="t"><label for="mine">A word that <span class="g">we</span><span class="s">I</span> counted, and what its lines showed</label>
+  <textarea id="mine" rows="2" autocomplete="off"></textarea></div>
+  <details>
+    <summary>What does the page count?</summary>
+    <p>The page takes every group of letters as one word. This means that <i>book</i> and <i>books</i> are two words in the list, and that the A in “A. L. A.”, the American Library Association, counts as the word <i>a</i>. Before counting, we took out the captions, the index and the titles at the top of the pages. A computer has read the letters from photographs of the pages, and a few of its mistakes are still in the text. The page cannot count a word that the computer has read wrongly.</p>
+  </details>
+
+  <h2>3. One of three <span class="time">· 20 minutes</span></h2>
+  <p><span class="g">Each pair takes one of these. Make sure that at least one pair in the class takes each of them.</span><span class="s">Take one of these. You can do the others another time.</span></p>
+  <div class="three noprint">
+    <button type="button" id="go-places" aria-pressed="false"><b>Places</b> The chatbot makes a table of places, and you put them on a map.</button>
+    <button type="button" id="go-pictures" aria-pressed="false"><b>Pictures</b> You measure the light in pictures, and the chatbot counts the people.</button>
+    <button type="button" id="go-topics" aria-pressed="false"><b>Topics</b> The page finds words that belong together, and you give them a name.</button>
+  </div>
+
+  <section class="do" id="do-places" hidden>
+  <h3 tabindex="-1">Places</h3>
+  <p>The captions of the pictures in the book name many places. To draw a map, we need the position of each place as two numbers. The latitude says how far north or south it is, and the longitude how far east or west. Nobody wants to look up all of them by hand, so the chatbot makes the table.</p>
+  <ol class="steps">
+    <li>Open a <b>new chat</b>. If there is a switch for web search, turn it off. Copy the prompt with 20 captions into the chat.</li>
+    <li>Copy the lines of the answer into the box below, and press “Draw the map”. Then choose a part of the map, because many points lie close together.</li>
+  </ol>
+  <pre class="spec" id="placeprompt">Below are 20 captions of pictures from a book of 1918. Which places do they name? Write one line for each place, with a semicolon between the six parts: number of the caption; place as it is written in the caption; town today; country today; latitude; longitude. Write latitude and longitude as decimal numbers, for example 52.37; 4.90. If a caption names two places, write two lines. Give me only the lines.
+
+[CAPTIONS]</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="placeprompt">Copy the prompt with the captions</button><span role="status"></span></div>
+  <div class="input"><label for="table">The lines of the chatbot</label>
+  <textarea id="table" rows="5" autocomplete="off" spellcheck="false"></textarea></div>
+  <p><button type="button" class="plain" id="drawmap">Draw the map</button></p>
+  <p class="result" id="mapsay" role="status"></p>
+  <div id="mapbox" hidden>
+  <label for="view">Part of the map</label><select id="view" data-quiet><option value="world">the world</option><option value="europe">western Europe</option><option value="us">the United States</option></select>
+  <div id="worldmap" style="margin-top:12px"></div>
+  <div class="small" id="mapinfo" aria-live="polite"></div>
+  </div>
+  <ol class="steps" start="3">
+    <li>Check at least <b>three points</b>. Click on a point, read its caption and follow the link to OpenStreetMap, a free map on the web. Is the point in the right place? Choose places that you do not know.</li>
+    <li>Some captions do not say where the picture was taken. What did the chatbot do with them?</li>
+    <li>Which part of the war is missing on your map? Count <i>Egypt</i>, <i>Mesopotamia</i> and <i>trenches</i> in step 2. The book writes about them, but there is no point for them.</li>
+  </ol>
+  <details id="ourplaces" hidden>
+    <summary>Compare with our list</summary>
+    <p>Check your three points first. We made our own list of the places, and the page compares it with your map. <span id="oursame"></span> These are the captions to think about:</p>
+    <ul id="ourlist"></ul>
+  </details>
+  <div class="t"><label for="lost">Places: what is wrong or missing on the map</label>
+  <textarea id="lost" rows="2" autocomplete="off"></textarea></div>
+  <details>
+    <summary>Something to know about the map</summary>
+    <p>The map shows the countries of today and not those of 1918. Every point has the same size, for a city and for a small camp, and every point looks equally certain. The outlines come from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.</p>
+  </details>
+  </section>
+
+  <section class="do" id="do-pictures" hidden>
+  <h3 tabindex="-1">Pictures</h3>
+  <p>These are twelve pictures from the book. A computer can measure them without knowing what they show. A chatbot can also describe what they show, but it may be wrong.</p>
+  <ol class="steps">
+    <li>Which picture is the darkest, and which is the lightest? Guess first. Then press “Measure the light”.</li>
+    <li>Look at the two ends of the row. Does the light depend on what we see there, or on how the picture was made?</li>
+    <li>Now count <b>people</b>. Save three pictures, one with a few people, one with many, and picture 24. Give each one to a <b>new chat</b>, together with the prompt.</li>
+    <li>Count the people <span class="g">yourselves</span><span class="s">yourself</span>, and write both numbers below the picture. In picture 24, who counts as a person?</li>
+    <li>For which picture would you not give a number at all?</li>
+  </ol>
+  <pre class="spec" id="peopleprompt">How many people are in this picture? Give one number, and say in one sentence how you counted.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="peopleprompt">Copy the prompt</button><span role="status"></span></div>
+  <div class="pair2">
+  <p style="align-self:end;margin:0 0 4px"><button type="button" class="plain" id="measure">Measure the light</button></p>
+  <div><label for="sort">Order of the pictures</label><select id="sort" data-quiet><option value="book">as in the book</option><option value="light">from dark to light</option><option value="contrast">from low to high contrast</option><option value="people">most people first</option></select></div>
+  </div>
+  <p class="small muted" id="picsay" role="status"></p>
+  <div id="gallery"></div>
+  <div class="t"><label for="dark">Pictures: what the numbers do not say</label>
+  <textarea id="dark" rows="2" autocomplete="off"></textarea></div>
+  <details>
+    <summary>What does the page measure?</summary>
+    <p>A picture consists of many small points. The page takes the grey of every point, from 0 for black to 100 for white, and the light is the average of all points. The contrast says how far the points are from this average. It is high if a picture has very dark and very light parts. The printing of 1918, the paper and the scan change these numbers too.</p>
+  </details>
+  </section>
+
+  <section class="do" id="do-topics" hidden>
+  <h3 tabindex="-1">Topics</h3>
+  <p>Until now you had to know the word that you wanted to count. Now the page looks for words that often stand together in the same passages, for example <i>hospital</i>, <i>ward</i> and <i>patient</i>. We call such a group of words a <b>topic</b>. The page does not know what the words mean, so you have to give the topic its name.</p>
+  <p class="which"></p>
+  <div class="pair2">
+  <div><label for="k">How many topics?</label><select id="k" data-quiet><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>10</option><option>12</option></select></div>
+  <p style="align-self:end;margin:0"><button type="button" class="plain" id="calc">Calculate the topics</button></p>
+  </div>
   <p id="calcsay" role="status" class="small muted"></p>
   <ol id="topics"></ol>
   <ol class="steps">
-    <li>Give each topic a <b>name</b>.<span class="g"> Each of you takes half of the topics.</span> Read at least one of its strongest passages before you decide. Is there a topic that has no good name?</li>
-    <li>Change the number of topics and calculate again. What is divided, and what comes together?</li>
-    <li>The page begins by chance. Press “Again, with another start”. Which topics stay the same, and which ones fall apart? Their numbers can change too, because the largest topic always comes first.</li>
-    <li>If you have time, keep the small words once. Who decided that they do not matter? Then go back to your first settings and press “Calculate the topics”, so that you have your names again for step 3.</li>
+    <li>Press “Calculate the topics”, and then give each topic a <b>name</b>.<span class="g"> Each of you takes half of the topics.</span> Read at least one of its strongest passages before you decide.</li>
+    <li>Look at the table below the topics. Which topic is strong in one chapter only, and which one connects several chapters?</li>
+    <li>Calculate again with another number of topics. What is divided, and what comes together? If you go back to your first number, your names come back too.</li>
   </ol>
-  <div class="s t"><label for="hard">The topic that was hardest to name, and why</label>
-  <textarea id="hard" rows="2" autocomplete="off"></textarea></div>
-  <details>
-    <summary>What does the page calculate?</summary>
-    <p>At the start, every word in every passage gets a topic by chance. Then the page goes through all the words 800 times. Each time, a word is likely to move to a topic that already has many words in the same passage and that often contains this word. In the end, words that stand together in many passages are in the same topic. This method is called a <b>topic model</b>, and the one we use is LDA (Blei, Ng and Jordan 2003; Griffiths and Steyvers 2004).</p>
-    <p>The page does not know what the words mean. Before it starts, it leaves out the small words. We made this list, and it also has words such as <i>men</i>, <i>work</i> and <i>people</i>. The page also leaves out rare words and words that are in more than a fifth of the passages, and this is why <i>book</i> and <i>library</i> are in no topic. About 20,000 of the 73,000 words are then left, and all percentages come from these. If you keep the small words, <i>book</i> and <i>library</i> come back too.</p>
-    <p>The page counts <i>letter</i> and <i>letters</i> as one word. A word such as <i>hospital</i> can be in two topics, because each place where it occurs gets its own topic.</p>
-  </details>
-
-  <h2>3. Make it visible <span class="time">· 10 minutes</span></h2>
-  <p id="needs" class="result">Calculate the topics in step 2 first. Then you see three visuals of the same result here.</p>
   <div id="after" hidden>
-  <h3>All topics in all chapters</h3>
-  <p class="small muted">Every row is a chapter, and every column is a topic with its number from step 2. The darker a field is, the stronger the topic is in this chapter. Each row adds up to 100%.</p>
+  <p class="small muted">Every row is a chapter, and every column is a topic with its number. The darker a field is, the stronger the topic is in this chapter. Each row adds up to 100%.</p>
   <div class="tablewrap"><table id="map"></table></div>
   <p class="small" id="key"></p>
-  <p class="small muted" id="mapsay" aria-live="polite"></p>
-  <h3>One topic, drawn in two ways</h3>
-  <label for="topic">Topic</label><select id="topic" data-nosave></select>
-  <div class="pair2">
-  <div><label for="order">Order of the bars</label><select id="order" data-quiet><option value="book">as in the book</option><option value="size">the largest first</option></select></div>
-  <div><label for="smooth">How smooth is the line?</label><select id="smooth" data-quiet><option value="0">every passage on its own</option><option value="4" selected>a little smooth</option><option value="15">very smooth</option></select></div>
-  </div>
-  <div id="bars" style="margin-top:14px"></div>
-  <div id="line" style="margin-top:18px"></div>
-  <p class="small" id="linesay" aria-live="polite"></p>
-  </div>
-  <ol class="steps">
-    <li>Compare the topics with the chapters. Where did the page divide the book as the author did, and where did it not?</li>
-    <li>What do the bars show that the line hides, and the other way round? Change the order and the smoothness too. A smooth line shows the average of 9 or 31 passages at each point, so a topic can seem to begin in the chapter before.</li>
-    <li>Click on a high point of the line and read the passage. Is it really about your topic?</li>
-    <li>Which visual would you show in your thesis, and what would you have to write below it?</li>
-  </ol>
-  <div class="s t"><label for="visual">The visual that I would show, and what it hides</label>
-  <textarea id="visual" rows="2" autocomplete="off"></textarea></div>
-
+  <p class="small muted" id="fieldsay" aria-live="polite"></p>
   <details>
     <summary>Copy your topics</summary>
     <p>This is what somebody else needs to get the same result.<span class="d"> Copy it into your document.</span></p>
-    <pre class="spec" id="result">Calculate the topics in step 2 first.</pre>
-    <div class="copyrow noprint"><button type="button" data-copy="result">Copy the settings and topics</button><span role="status"></span></div>
+    <pre class="spec" id="result">Calculate the topics first.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="result">Copy the settings and topics</button><span role="status"></span></div>
   </details>
-  <h2>4. The same task with AI <span class="time">· 10 minutes</span></h2>
-  <p>Now ask the chatbot for the same thing, but only for the eight passages from step 1, so that you can check its numbers.</p>
-  <pre class="spec" id="prompt">Below are eight passages from a book of 1918. Make a topic model with three topics. For each topic give five words, say how often each of these words occurs in the passages, and give the share of the topic in percent. Then draw a bar chart of the three shares.
+  <details id="more">
+    <summary>One topic as a line through the book</summary>
+    <div class="pair2">
+    <div><label for="topic">Topic</label><select id="topic" data-nosave></select></div>
+    <div><label for="smooth">How smooth is the line?</label><select id="smooth" data-quiet><option value="0">every passage on its own</option><option value="4" selected>a little smooth</option><option value="15">very smooth</option></select></div>
+    </div>
+    <div id="line" style="margin-top:14px"></div>
+    <p class="small" id="linesay" aria-live="polite"></p>
+    <p>Click on a high point of the line and read the passage. Is it really about your topic? A smooth line shows the average of 9 or 31 passages at each point, so a topic can seem to begin in the chapter before.</p>
+  </details>
+  </div>
+  <div class="t"><label for="hard">Topics: the topic that was hardest to name, and why</label>
+  <textarea id="hard" rows="2" autocomplete="off"></textarea></div>
+  <details>
+    <summary>More settings</summary>
+    <p>The page begins with topics by chance, but the first time it always uses the same start, so that everybody gets the same result. Press “Again, with another start” and look at which topics stay the same and which ones fall apart.</p>
+    <div class="pair2">
+    <div><label for="small">Small words such as “the”</label><select id="small" data-quiet><option value="out">leave them out</option><option value="in">keep them</option></select></div>
+    <div><label for="out">Other words to leave out</label><input type="text" id="out" data-quiet autocomplete="off" placeholder="hospital, american"></div>
+    </div>
+    <p><button type="button" class="ghost" id="again">Again, with another start</button></p>
+  </details>
+  <details>
+    <summary>What does the page calculate?</summary>
+    <p>At the start, every word in every passage gets a topic by chance. Then the page goes through all the words 800 times. Each time, a word is likely to move to a topic that already has many words in the same passage and that often contains this word. In the end, words that stand together in many passages are in the same topic. This method is called a <b>topic model</b>, and the one that we use is called latent Dirichlet allocation, or LDA (Blei, Ng and Jordan 2003; Griffiths and Steyvers 2004).</p>
+    <p>The page leaves out small words, rare words and words that are in more than a fifth of the passages. This is why <i>book</i> and <i>library</i> are in no topic. About 20,000 of the 73,000 words are then left, and all percentages come from these. <i>Letter</i> and <i>letters</i> count as one word here.</p>
+  </details>
+  <details>
+    <summary>Ask the chatbot for topics too</summary>
+    <p>This prompt has only the eight passages from step 1, so that you can check the answer by hand. Count two of its words yourself. Then ask in the same chat: <i>How did you calculate the percentages?</i> Some chatbots write and run a small program, and then you can usually see it. Would you also put these passages together?</p>
+    <pre class="spec" id="prompt">Below are eight passages from a book of 1918. Make a topic model with three topics. For each topic give five words, say how often each of these words occurs in the passages, and give the share of the topic in percent. Also say which passages belong to which topic.
 
 [PASSAGES]</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt with the passages</button><span role="status"></span></div>
-  <ol class="steps">
-    <li>Ask twice, each time in a new chat. Are the topics the same, and are the percentages the same?</li>
-    <li>Check at least <b>three of its numbers</b> with the box below.</li>
-    <li>Ask in the same chat: <i>How did you calculate the percentages?</i> Some chatbots can run a small program, and then you can usually see it. If you do not see one, the numbers are probably estimates, even if the answer describes a calculation.</li>
-    <li>Look at the chart, if there is one. Do the bars fit the numbers?</li>
-    <li>If you have time, compare its topics with your piles. Whose names are better?</li>
-  </ol>
-  <label for="word">Count a word in the eight passages</label>
-  <input type="text" id="word" autocomplete="off" data-nosave>
-  <p class="result" id="wordsay" aria-live="polite"></p>
-  <div class="t"><label for="wrong">Three numbers that <span class="g">we</span><span class="s">I</span> checked, and where the percentages came from</label>
-  <textarea id="wrong" rows="3" autocomplete="off"></textarea></div>
-
-  <h2>5. <span class="g">Together</span><span class="s">Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
-  <p>May this stand in your thesis? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
-  <ul class="judge">
-    <li>topics that the page calculated, with the settings that you used</li>
-    <li>a name for a topic that the chatbot suggested</li>
-    <li>percentages by a chatbot that does not show how it calculated them</li>
-    <li>a chart that a chatbot drew from numbers that you gave it</li>
-    <li>a sentence about the whole book that rests only on the topics</li>
-  </ul>
-  <div class="s t"><label for="why">Which line was hardest, and why did you decide as you did?</label>
-  <textarea id="why" rows="2" autocomplete="off"></textarea></div>
-  <div class="ours s" data-after="wrong"><details><summary>What we found</summary>
-    <p>We tried steps 2 and 3 on 1 January 2027. With the same settings you get the same numbers as we did.</p>
-    <ul>
-      <li>With six topics, three chapters have one very strong topic each. The topic with <i>song</i> makes up 83% of “Singing soldiers”, the one with <i>censorship</i> 82% of “The British censorship”, and the one with <i>louvain</i> 69% of “The University of Louvain”. Only the last one stays in its chapter, because <i>song</i> is also strong in “Pictures and poetry” (53%) and <i>censorship</i> in “Books for prisoners of war” (32%).</li>
-      <li>One topic connects four chapters that are not all together in the book. It makes up about half of “Education in the camps” and of the chapters on books for students in captivity, for prisoners of war and for blinded soldiers. It has words such as <i>study</i>, <i>school</i> and <i>language</i>, and in all four chapters people learn something new.</li>
-      <li>Topic 3 was hard to name, because it has <i>hospital</i> and <i>ward</i> but also <i>novel</i> and <i>story</i>. We calculated everything again with 20 other starts, and at least seven of its ten words came together again in only 10 of them. For the topic with <i>song</i> this happened 18 times.</li>
-      <li>When we kept the small words, the first topic was <i>the, and, that, for, have</i>.</li>
-    </ul>
-    <p>We have not tried step 4 in UvA AI Chat yet, so your result is the first one.</p>
-  </details></div>
-  <details>
-    <summary>If you have time: your own text</summary>
-    <p>Paste a long text here, with at least 2,500 words. It has to be in English, because the page only knows the small words of English. The text stays in your browser, and the page does not save it. If a line starts with #, the page takes it as the title of a part.</p>
-    <label for="own">Your own text</label>
-    <textarea id="own" rows="6" autocomplete="off" data-nosave></textarea>
-    <p><button type="button" class="ghost" id="use">Use this text</button> <button type="button" class="ghost" id="back">Back to the book</button> <span id="usesay" role="status" class="small muted"></span></p>
   </details>
+  </section>
+
+  <h2>4. <span class="g">Together</span><span class="s">Look back</span> <span class="time">· 10 minutes<span class="g">, the whole class</span></span></h2>
+  <p class="g">Each pair shows its map, its pictures or its table for one minute. The others ask two questions.</p>
+  <p class="s">Look at your map, your pictures or your table again, and answer two questions.</p>
+  <ul>
+    <li>Who made these numbers, the page, the chatbot or you?</li>
+    <li>What do we not see here, although it is in the book?</li>
+  </ul>
+  <div class="t"><label for="below">The sentence that <span class="g">we</span><span class="s">I</span> would write below the map, the pictures or the table in a thesis</label>
+  <textarea id="below" rows="2" autocomplete="off"></textarea></div>
+  <p class="d">If you want to show it in your document, take a screenshot.</p>
+  <div class="ours s" data-after="below"><details><summary>What we found</summary>
+    <p>We tried this on 1 January 2027. With the same settings you get the same numbers as we did.</p>
+    <ul>
+      <li>In the whole book, <i>books</i> is the first word in the list that says something about it, in place 15. Our list of small words hides <i>men</i>, which occurs 352 times and would come second after <i>books</i>.</li>
+      <li><i>Letters</i> occurs 61 times, and 21 of them are in “The British censorship”. There they are letters that somebody opened. “Letters from the front” has only 8.</li>
+      <li><i>Women</i> occurs 18 times, and most often in the first chapter, with 5. Per 1,000 words, “A military hospital in London” comes first, because this chapter is short. Women ran this hospital, but the word occurs only twice there, and this is too little to say much.</li>
+      <li>The darkest picture shows a soldier who reads by flashlight. The lightest one is a drawing. So the light also depends on how a picture was made.</li>
+      <li>With six topics, three chapters have one very strong topic each. The topic with <i>song</i> makes up 83% of “Singing soldiers”, the one with <i>censorship</i> 82% of “The British censorship”, and the one with <i>louvain</i> 69% of “The University of Louvain”. Topic 3 was hard to name, because it has <i>hospital</i> and <i>ward</i> but also <i>novel</i> and <i>story</i>.</li>
+      <li>We asked Claude Sonnet 5.5 in UvA AI Chat for topics in the eight passages. It wrote a program, and all 15 numbers that it gave us were right. However, the passage about boredom in hospital was in the topic “Censorship and military control”. Eight passages are too little text for topics.</li>
+      <li>We have not yet asked UvA AI Chat for the table of places or for the number of people in the pictures.</li>
+    </ul>
+  </details></div>
+
+  <h2>5. For later, a whole collection</h2>
+  <p>You can do all of this with your own texts and pictures too, for example with twenty annual reports or the letters of one family. The page does not send or save the files that you load here.</p>
+  <h3>Prepare the texts</h3>
+  <ol class="steps">
+    <li><b>Begin with a question.</b> It tells you which texts you need and which words you have to count.</li>
+    <li><b>Collect the texts.</b> <a href="find.html">Find and collect</a> shows how to choose them at the Internet Archive. On the page of a book, look for “Download Options” and open “Full Text”. Copy the text into an empty document and save it as plain text (.txt).</li>
+    <li><b>Check what you may do with them.</b> This page keeps the texts in your browser, but a chatbot and other websites do not. <a href="answer.html">Answer for it</a> helps you to decide.</li>
+    <li><b>Clean them.</b> Take out the index, the titles at the top of the pages and everything that is there twice. Then read one page of each text. If the scan has many mistakes, your numbers will be too low.</li>
+    <li><b>Name the files</b> with the year first, for example <i>1918-koch.txt</i>. Every file becomes one bar, in the order of the names.</li>
+  </ol>
+  <h3>Load them into this page</h3>
+  <ol class="steps" start="6">
+    <li><b>Words and topics.</b> Load all text files together. Then go back to step 2 and count, or calculate the topics in step 3. If you load only one file, the page divides it into parts. For topics it needs at least 2,500 words, and it only knows the small words of English.
+    <label for="files">Your texts (.txt)</label><input type="file" id="files" multiple accept=".txt,text/plain" data-nosave><p class="small" id="filesay" role="status"></p></li>
+    <li><b>Pictures.</b> Load your pictures, and the page measures their light.
+    <label for="photos">Your pictures</label><input type="file" id="photos" multiple accept="image/*" data-nosave><p class="small" id="photosay" role="status"></p></li>
+    <li><b>Places.</b> Copy the prompt from “Places”, delete the 20 captions and paste one of your texts there. Change the words about captions too, and say which number the text has. Also ask for the sentence in which each place stands, at the end of the line, so that you can check it. Do this for every text, and then put all the lines into the box together.</li>
+    <li><b>Write down your settings,</b> for example which words you left out and how many topics you chose. Somebody else should be able to get the same numbers.</li>
+  </ol>
+  <p class="noprint"><button type="button" class="ghost" id="back">Back to the book of 1918</button></p>
+  <h3>If the collection is too large for this page</h3>
+  <p><a href="https://voyant-tools.org/" target="_blank" rel="noopener">Voyant Tools</a> is a free website that counts words in many texts and draws the results. You do not need an account, but your texts go to its server.</p>
+  <p>You can also ask the chatbot for a <b>program</b> instead of a result. If you give a chatbot two hundred texts and ask for a number, you cannot see whether it has read all of them. A program does the same with every text, you can run it again, and somebody else can check it. This prompt asks for a program in Python, a programming language. It runs in <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">Google Colab</a>, a website for which you need a Google account. Put your texts into one zip file, copy the program into the empty field in Colab and press the play button. Your texts then go to Google.</p>
+  <pre class="spec" id="program">Write a Python program for Google Colab that counts one word in a collection of texts. I have a zip file with plain text files, and each name begins with the year, for example 1918-koch.txt.
+
+The program should
+1. let me upload the zip file and type the word,
+2. print how many texts it has read, and name every file that it could not read or that has fewer than 100 words,
+3. count the word in every text, and also per 1,000 words,
+4. draw a chart with the number per 1,000 words for each year,
+5. print ten lines in which the word occurs, with the name of the file.
+
+Do not give me any results, because you have not seen my texts. After the program, tell me in three sentences what it counts as a word and what you decided without asking me.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="program">Copy the prompt</button><span role="status"></span></div>
+  <p>Before you believe the program, count the word by hand in two short texts and compare.</p>
+
   <details>
     <summary>What research says</summary>
     <p>Benjamin Schmidt warns that we easily trust a topic too much. We see a list of ten words and give it a name, although the topic may mean something else in another part of the texts. He therefore suggests looking at the single words again (<a href="https://journalofdigitalhumanities.org/2-1/words-alone-by-benjamin-m-schmidt/" target="_blank" rel="noopener">Schmidt 2012</a>).</p>
     <p>Language models can also sort texts into topics. In one study, their topics were closer to the categories that people had given to the texts than the topics of LDA were (<a href="https://arxiv.org/html/2311.01449v2" target="_blank" rel="noopener">TopicGPT, 2024</a>). However, the researchers used a program that asked the model about one text after the other and checked the answers, which is not the same as one question in a chat.</p>
   </details>
-  <p>If you want to do this with your own code, go on to <a href="https://goto4711.github.io/cda-teaching-tools/">Cultural Data Analysis</a>.</p>
 
   <h2>Three lines to keep</h2>
   <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
@@ -281,7 +415,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
-  <div class="box"><b>Why.</b> A chart looks like a result, even if nobody calculated the numbers behind it. If you know the settings and can read the passages behind a point, you can explain your chart to others.</div>
+  <div class="box"><b>Why.</b> A number, a map or a chart looks like a result, and it can be calculated without a mistake and still say little. You can explain it to others if you know what was counted and have read some of the lines behind it.</div>
 
   <div data-keep></div>
 
