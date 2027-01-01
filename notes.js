@@ -3,8 +3,8 @@
    A page calls Notes.start({ unit, title, parts }) at the end.
    Fields with an id are saved, except those with data-nosave. */
 window.Notes = (() => {
-  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'interpret', 'ask', 'code', 'answer', 'project', 'own'];
-  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question' };
+  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'analyse', 'interpret', 'ask', 'code', 'answer', 'project', 'own'];
+  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', analyse: 'Analyse', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question' };
   const root = document.documentElement, make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   let works = true, mode = 'together', write = 'page';
   const get = k => { try { return localStorage.getItem(P + k); } catch (e) { works = false; return null; } };
