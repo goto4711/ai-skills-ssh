@@ -106,60 +106,75 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; All units</a></p>
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>May I upload this?</h1>
-  <p class="sub">AI skills for the humanities and social sciences &middot; Answer for it &middot; about 45 minutes</p>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Answer for it &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/answer.svg" width="360" height="200" alt="A locked folder and a robot, with a question mark between them">
   </div>
 
-  <p class="lead">You have found the perfect interviews at DANS, the Dutch data archive. Access to them is restricted, but you have permission to use them for your thesis. May you also give them to a chatbot?</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Start alone and then work in groups of three or four.</p>
+  <div data-mode></div>
 
-  <h2>1. Decide first <span class="time">· 5 minutes, alone</span></h2>
+  <p class="lead">You have found the perfect interviews at DANS, the Dutch data archive. Access to them is restricted, but you have permission to use them for your thesis. May you also give them to a chatbot?</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser.<span class="g"> Start alone and then work in groups of three or four.</span></p>
+
+  <h2>1. Decide first <span class="time">· 5 minutes<span class="g">, alone</span></span></h2>
   <ol class="steps">
     <li>May you upload the interviews to UvA AI Chat? Write down <b>yes</b>, <b>no</b> or <b>it depends</b>, and one reason.</li>
     <li>Who has a say in this? List everyone you can think of, starting with the people who were interviewed.</li>
   </ol>
+  <label for="first">May you upload them?</label>
+  <select id="first"><option value="">not decided yet</option><option>yes</option><option>no</option><option>it depends</option></select>
+  <div><label for="reason">One reason</label>
+  <textarea id="reason" rows="2" autocomplete="off"></textarea></div>
+  <div><label for="say">Who has a say in this?</label>
+  <textarea id="say" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. Ask the chatbot <span class="time">· 5 minutes, in groups</span></h2>
+  <h2>2. Ask the chatbot <span class="time">· 5 minutes<span class="g">, in groups</span></span></h2>
   <pre class="spec" id="prompt">I have permission to use restricted interviews from DANS, the Dutch data archive, for my thesis. May I upload them to UvA AI Chat to help me analyse them?</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the question</button><span role="status"></span></div>
   <ol class="steps">
     <li>Does it decide for you, or does it tell you what to check?</li>
     <li>Compare its answer with your list from step 1. Whom does it leave out?</li>
-    <li>Does it know how UvA AI Chat handles your data? Look for yourselves on <a href="https://my.uva.nl/en/information/uva-ai-chat" target="_blank" rel="noopener">the UvA’s page</a>.</li>
+    <li>Does it know how UvA AI Chat handles your data? Look this up on <a href="https://my.uva.nl/en/information/uva-ai-chat" target="_blank" rel="noopener">the UvA’s page</a>.</li>
   </ol>
+  <div><label for="left">Whom the chatbot left out, and what it did not know</label>
+  <textarea id="left" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>3. Find out <span class="time">· 20 minutes, in groups</span></h2>
-  <p>Each group takes <b>one</b> of these. If two groups have the same one, compare your decisions at the end. Go to the source and do not ask the chatbot.</p>
+  <h2>3. Find out <span class="time">· 20 minutes<span class="g">, in groups</span></span></h2>
+  <p><span class="g">Each group takes <b>one</b> of these. If two groups have the same one, compare your decisions at the end.</span><span class="s">Take <b>two</b> of these, and choose two that you expect to differ.</span> Go to the source and do not ask the chatbot.</p>
   <div class="tablewrap"><table>
     <tr><th scope="col">Material</th><th scope="col">Where to look</th></tr>
-    <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch, so choose it only if one of you reads Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
+    <tr><td>Restricted interviews at DANS</td><td>the <a href="https://dans.knaw.nl/wp-content/uploads/2022/01/DANS_Licentie_NL.pdf" target="_blank" rel="noopener">DANS licence</a> (in Dutch, so choose it only if <span class="g">one of you reads</span><span class="s">you read</span> Dutch), and <a href="https://odissei-data.nl/?p=2749" target="_blank" rel="noopener">what DANS staff write about it</a>. Check whether there is a newer rule</td></tr><tr><td>Interviews at the UK Data Archive</td><td>the <a href="https://ukdataservice.ac.uk/cd171-researchdatahandling/" target="_blank" rel="noopener">data handling guide</a> of the UK Data Service, section 4.5</td></tr><tr><td>The comments under a blog post of the Internet Archive</td><td><a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">the comments themselves</a>, and what their writers could expect</td></tr><tr><td>A scanned page from the Internet Archive</td><td>the archive’s <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener">page on rights</a>, and the entry for the item</td></tr><tr><td>The report by researchers in Edinburgh</td><td>the licence at the end of <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">the report</a></td></tr>
   </table></div>
   <h3>Your record</h3>
+  <p class="s">If you work alone, “we” in the record simply means you.</p>
   <label for="mat">Material</label>
-  <select id="mat"><option>Restricted interviews at DANS</option><option>Interviews at the UK Data Archive</option><option>The comments under a blog post of the Internet Archive</option><option>A scanned page from the Internet Archive</option><option>The report by researchers in Edinburgh</option><option>Material from my own research</option></select>
+  <select id="mat" data-quiet><option>Restricted interviews at DANS</option><option>Interviews at the UK Data Archive</option><option>The comments under a blog post of the Internet Archive</option><option>A scanned page from the Internet Archive</option><option>The report by researchers in Edinburgh</option><option>Material from my own research</option></select>
   <label for="agreed">Who agreed to what? Who was never asked?</label>
-  <textarea id="agreed" rows="2" autocomplete="off"></textarea>
+  <textarea id="agreed" rows="2" autocomplete="off" data-quiet></textarea>
   <label for="rules">What do the rules say, and where did you find this?</label>
-  <textarea id="rules" rows="2" autocomplete="off"></textarea>
+  <textarea id="rules" rows="2" autocomplete="off" data-quiet></textarea>
   <label for="dec">Our decision</label>
-  <select id="dec"><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask for permission first</option><option>we do not give it to any model</option></select>
+  <select id="dec" data-quiet><option value="">not decided yet</option><option>we may use it in UvA AI Chat</option><option>we may use it, but only with a model that runs on our own computer</option><option>we ask for permission first</option><option>we do not give it to any model</option></select>
   <label for="next">What do we do now, or whom do we ask?</label>
-  <textarea id="next" rows="2" autocomplete="off"></textarea>
+  <textarea id="next" rows="2" autocomplete="off" data-quiet></textarea>
   <pre class="spec" id="record"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="record">Copy the record</button><span role="status"></span></div>
+  <p class="noprint"><button type="button" class="ghost" id="keep">Keep this record and start a new one</button> <span id="keptsay" role="status" class="small muted"></span></p>
+  <ul class="kept" id="kept"></ul>
   <p class="small muted">Because rules change, this page tells you where to look rather than what the answer is. If you are unsure in your own research, ask your supervisor or a data steward before you upload anything.</p>
 
   <h2>4. What counts as evidence? <span class="time">· 5 minutes</span></h2>
   <p>May this stand as evidence in your thesis? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
-  <ul>
+  <ul class="judge">
     <li>a sentence from an interview that you read yourself</li>
     <li>a sentence that the chatbot found and that you checked in the interview</li>
     <li>the chatbot’s summary of 20 interviews that nobody has checked</li>
@@ -167,9 +182,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>the chatbot’s answer, in a thesis about chatbots</li>
   </ul>
 
-  <h2>5. When do I not use AI? <span class="time">· 10 minutes, the whole class</span></h2>
+  <h2>5. When do I not use AI? <span class="time g">· 10 minutes, the whole class</span></h2>
   <ol class="steps">
-    <li>Each group reports its decision in one minute. Did somebody have a similar case and decide differently?</li>
+    <li class="g">Each group reports its decision in one minute. Did somebody have a similar case and decide differently?</li>
+    <li class="s">Put your two records next to each other. If you decided differently, was it because of the rules, the people or the tool?</li>
     <li>Suppose all the rules allowed it. Would you still do one of these yourself?
       <ul>
         <li>transcribe an interview about an illness</li>
@@ -180,18 +196,34 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
       </ul></li>
     <li>Write one sentence that starts with “I do not use AI when …”.</li>
   </ol>
+  <div><label for="when">I do not use AI when …</label>
+  <textarea id="when" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="when"><details><summary>What we found</summary>
+    <p>We asked Claude Sonnet 5.5 on 31 December 2026 and looked up the sources ourselves.</p>
+    <ul>
+      <li>The chatbot did not simply say yes. It listed what to check, but it left out the depositor, who gave the interviews to the archive.</li>
+      <li><b>DANS:</b> the data may not be passed on without permission from the depositor. We found no rule about chatbots, so the careful answer is to ask first.</li>
+      <li><b>UK Data Archive:</b> licensed data needs written permission before it goes into any online tool. A model that runs fully on your own computer is allowed.</li>
+      <li><b>The comments:</b> everybody can read them, but nobody asked the writers.</li>
+      <li><b>The scanned page:</b> it depends on the item, because the archive does not guarantee the copyright status.</li>
+      <li><b>The Edinburgh report:</b> it has an open licence and may be used with credit.</li>
+    </ul>
+    <p>We found this at the end of 2026, and it is not legal advice. Because rules change, look at the sources again.</p>
+  </details></div>
 
   <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.</p>
-  <table class="patterns">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
-    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
   <div class="box"><b>Why.</b> A chatbot can tell you which questions to ask. However, it cannot answer for you, because you have made a promise to the people in your material and the chatbot has not.</div>
 
-  <p class="small muted">Draft, December 2026.</p>
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
 </div>
 <script>
 {
@@ -201,11 +233,26 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   };
   ['mat', 'agreed', 'rules', 'dec', 'next'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
   fill();
+  const kept = [];
+  const list = () => {
+    $('kept').textContent = '';
+    kept.forEach((r, i) => {
+      const li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('button');
+      d.textContent = r; b.type = 'button'; b.className = 'x'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove record ' + (i + 1));
+      b.addEventListener('click', () => { kept.splice(i, 1); list(); document.dispatchEvent(new Event('change')); }); li.append(d, b); $('kept').append(li);
+    });
+  };
+  $('keep').addEventListener('click', () => {
+    if (!['agreed', 'rules', 'next'].some(i => $(i).value.trim()) && !$('dec').value) { $('keptsay').textContent = 'Fill in the record first.'; return; }
+    kept.push($('record').textContent); ['agreed', 'rules', 'dec', 'next'].forEach(i => { $(i).value = ''; });
+    const m = $('mat'); m.selectedIndex = (m.selectedIndex + 1) % m.options.length; fill(); list(); $('keptsay').textContent = 'Kept. Choose the next material.'; document.dispatchEvent(new Event('change'));
+  });
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
     const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
+  Notes.start({ unit: 'answer', title: 'Answer for it', parts: { kept: { at: $('kept'), get: () => kept, set: d => { kept.splice(0, kept.length, ...d); list(); }, lines: () => [...kept, ...(['agreed', 'rules', 'next'].some(i => $(i).value.trim()) || $('dec').value ? [$('record').textContent] : [])].map((r, i) => ['Record ' + (i + 1), r]) } } });
 }
 </script>
 </body>

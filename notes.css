@@ -1,0 +1,39 @@
+/* In class or alone, and the saved notes */
+.s, html.alone .g { display: none !important; }
+html.alone .s { display: revert !important; }
+.mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 14px 0; padding: 8px 14px; background: #EEF2F7; border: 1px solid #BEC6D1; border-radius: 8px; }
+.mode b { margin-right: 2px; }
+.mode button, .ghost { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #BC0031; background: #FFFFFF; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+.mode button:hover, .ghost:hover { background: #FBEEF1; }
+.mode button[aria-pressed=true] { color: #FFFFFF; background: #3F6391; border-color: #3F6391; }
+.mode button:focus-visible, .ghost:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+.mode p { flex-basis: 100%; margin: 0; font-size: 15px; color: #555555; }
+.keep { margin: 28px 0 12px; padding: 12px 16px; background: #EEF2F7; border: 1px solid #BEC6D1; border-radius: 8px; }
+.keep p { margin: 4px 0 10px; }
+.keep .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.keep .row span { font-size: 15px; color: #555555; }
+.judge { list-style: none; padding: 0; margin: 8px 0 14px; }
+.judge li { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid #EBEBEC; }
+table.fill td { vertical-align: middle; }
+table.fill textarea { min-width: 130px; }
+table.patterns.lines td { vertical-align: middle; }
+table.patterns.lines td:last-child { width: 46%; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.people fieldset { border: 1px solid #BEC6D1; border-radius: 8px; padding: 4px 12px 12px; margin: 0; min-width: 0; }
+.people legend { font-weight: 700; padding: 0 6px; }
+.people label { font-size: 15px; margin-top: 8px; }
+.ours { border: 1px solid #BEC6D1; border-left: 4px solid #3F6391; border-radius: 6px; padding: 8px 14px; margin: 14px 0; }
+.ours > p:first-child { margin: 4px 0; }
+.kept { list-style: none; padding: 0; margin: 8px 0; }
+.kept li { display: flex; gap: 8px; align-items: flex-start; border-top: 1px solid #EBEBEC; padding: 6px 0; }
+.kept li > div { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .people { grid-template-columns: minmax(0, 1fr); } table.patterns.lines tr { display: block; padding: 6px 0; } table.patterns.lines td { display: block; border: 0; } table.patterns.lines td:last-child { width: auto; } }
+@media (max-width: 480px) { .judge li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* Also for the Ask page, which did not have boxes to write in */
+textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+.plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+.plain:hover { background: #7E0021; }
+.ours table td, .ours table th { padding: 5px 6px; }
+@media (max-width: 700px) { table.fill tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; border-bottom: 1px solid #EBEBEC; padding-bottom: 8px; } table.fill td { border: 0; padding: 4px 0; } table.fill td:first-child { grid-column: 1 / -1; font-weight: 600; } table.fill th:first-child { display: none; } table.fill th { padding: 4px 0; } table.fill textarea { min-width: 0; } }

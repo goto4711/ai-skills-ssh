@@ -83,28 +83,36 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; All units</a></p>
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Can we simulate people?</h1>
-  <p class="sub">AI skills for the humanities and social sciences &middot; Ask &middot; about 45 minutes</p>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Ask &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/ask.svg" width="360" height="200" alt="A person asks a question, and somebody who is only an outline answers">
   </div>
 
+  <div data-mode></div>
+
   <p class="lead">Archives and museums put their collections online for everyone. However, automated programs, many of them collecting data to train AI, now visit some of these sites <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">so often that they stop working</a>. What do the people who work there say about it? Today, a chatbot plays these people, and you find out how far this works.</p>
 
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Work in pairs. Everyone chooses the same model.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on.<span class="g"> Work in pairs. Everyone chooses the same model.</span><span class="s"> Use the same model for everything.</span></p>
 
   <h2>1. By hand first <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
     <li>In 2025, 43 cultural institutions answered a real survey on this topic. <b>Guess</b> before you look: how many of them saw their traffic rise?</li>
     <li><b>Whom would you ask?</b> Write down two jobs in an archive or museum that would know the answer, and two that would not.</li>
-    <li>Write <b>one survey question</b> of your own for these people, with options to choose from.</li>
+    <li>Write <b>one survey question</b> of your own for these people, with options to choose from. There is a box for it in step 2.</li>
   </ol>
+  <label for="guess">Your guess, out of 43</label>
+  <input type="number" id="guess" min="0" max="43">
+  <div><label for="jobs">Two jobs that would know, and two that would not</label>
+  <textarea id="jobs" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. Simulate three people <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
@@ -113,7 +121,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li><b>Person 3:</b> choose a job from another group, again without a detail.</li>
   </ol>
   <label for="role">Job</label>
-  <select id="role">
+  <select id="role" data-quiet>
       <optgroup label="Looks after the technology">
         <option value="a web engineer at a national library">A web engineer at a national library</option>
         <option value="the head of digital at a large museum in the United States">The head of digital at a large museum in the United States</option>
@@ -132,7 +140,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
       </optgroup>
   </select>
   <label for="line">One detail, only for person 2</label>
-  <input type="text" id="line" autocomplete="off" placeholder="who also looks after the website alone">
+  <input type="text" id="line" autocomplete="off" data-quiet placeholder="who also looks after the website alone">
   <label for="own">Your own survey question, with options</label>
   <input type="text" id="own" autocomplete="off" placeholder="Would you block a whole country? a) yes b) no c) I do not know">
   <p>Your prompt changes with your choices. <b>Open a new chat for every person</b>, because in an old chat the model reads the earlier answers and may repeat them. If there is a switch for web search, turn it off.</p>
@@ -149,12 +157,33 @@ Answer as this person would, not as an assistant. For each question choose one o
 4. [YOUR OWN QUESTION]</pre>
   <div class="copyrow noprint"><button type="button" data-copy="survey">Copy the survey</button><span role="status"></span></div>
   <p>These are roles. Never simulate a real person by name, and always mark the answers as simulated when you use them.</p>
+  <h3>Your three people</h3>
+  <p>Choose the answers that the chatbot gave. The page saves them, so you can also simulate the next person tomorrow.</p>
+  <div class="people">
+    <fieldset><legend>Person 1</legend>
+      <label for="w1">Who is it?</label><input type="text" id="w1" autocomplete="off" data-label="Person 1">
+      <label for="a11">Has the traffic risen?</label><select id="a11" data-label="Person 1, traffic has risen"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="a12">Are AI bots the cause?</label><select id="a12" data-label="Person 1, AI bots are the cause"><option value="">–</option><option>yes</option><option>perhaps</option><option>no</option><option>do not know</option></select>
+      <label for="a13">Active measures?</label><select id="a13" data-label="Person 1, active measures"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="y1">The reason that stands out</label><textarea id="y1" rows="2" data-label="Person 1, reason"></textarea></fieldset>
+    <fieldset><legend>Person 2</legend>
+      <label for="w2">Who is it?</label><input type="text" id="w2" autocomplete="off" data-label="Person 2">
+      <label for="a21">Has the traffic risen?</label><select id="a21" data-label="Person 2, traffic has risen"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="a22">Are AI bots the cause?</label><select id="a22" data-label="Person 2, AI bots are the cause"><option value="">–</option><option>yes</option><option>perhaps</option><option>no</option><option>do not know</option></select>
+      <label for="a23">Active measures?</label><select id="a23" data-label="Person 2, active measures"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="y2">The reason that stands out</label><textarea id="y2" rows="2" data-label="Person 2, reason"></textarea></fieldset>
+    <fieldset><legend>Person 3</legend>
+      <label for="w3">Who is it?</label><input type="text" id="w3" autocomplete="off" data-label="Person 3">
+      <label for="a31">Has the traffic risen?</label><select id="a31" data-label="Person 3, traffic has risen"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="a32">Are AI bots the cause?</label><select id="a32" data-label="Person 3, AI bots are the cause"><option value="">–</option><option>yes</option><option>perhaps</option><option>no</option><option>do not know</option></select>
+      <label for="a33">Active measures?</label><select id="a33" data-label="Person 3, active measures"><option value="">–</option><option>yes</option><option>no</option><option>do not know</option></select>
+      <label for="y3">The reason that stands out</label><textarea id="y3" rows="2" data-label="Person 3, reason"></textarea></fieldset>
+  </div>
 
   <h2>3. Who is allowed to know? <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
     <li>Compare persons 1 and 2. Which answer changed, and which <b>reason</b>? Did the model invent something to explain it, for example a colleague?</li>
-    <li>Count the answers to question 1 for the whole class and sort them by job. One person can type the numbers in here.</li>
-  </ol>
+    <li class="g">Count the answers to question 1 for the whole class and sort them by job. One person can type the numbers in here.
   <div class="tablewrap"><table class="tally">
     <tr><th scope="col">Traffic has risen</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Do not know</th></tr>
     <tr><td>Technology</td><td><input type="number" min="0" id="g1y" aria-label="Technology, yes"></td><td><input type="number" min="0" id="g1n" aria-label="Technology, no"></td><td><input type="number" min="0" id="g1d" aria-label="Technology, do not know"></td></tr>
@@ -166,11 +195,13 @@ Answer as this person would, not as an assistant. For each question choose one o
     <div class="bar"><span>Technology</span><i><b id="b1"></b></i><span id="n1">not counted</span></div>
     <div class="bar"><span>Collection</span><i><b id="b2"></b></i><span id="n2">not counted</span></div>
     <div class="bar"><span>Everyone else</span><i><b id="b3"></b></i><span id="n3">not counted</span></div>
-  </div>
-  <ol class="steps" start="3">
+  </div></li>
     <li>Does the model give the knowledge to the same jobs as your list from step 1? Is that <b>knowledge about the work</b>, or a <b>stereotype</b>? How could you tell?</li>
-    <li>What would the class total be if everyone had chosen an engineer? Who decided which jobs are on our list?</li>
+    <li class="g">What would the class total be if everyone had chosen an engineer? Who decided which jobs are on our list?</li>
+    <li class="s">Suppose you had simulated 43 people. What would the result depend on? Who decided which jobs are on our list?</li>
   </ol>
+  <div><label for="know">Who is allowed to know, and why?</label>
+  <textarea id="know" rows="2" autocomplete="off"></textarea></div>
   <details>
     <summary>Now show the real survey</summary>
     <p><b>39 of the 43</b> institutions saw their traffic rise, and 27 of these 39 blamed AI bots wholly or partly. In addition, 32 of the 43 took active measures against bots.</p>
@@ -202,24 +233,40 @@ My first question: tell me about the last time your website or catalogue had tro
     <li><b>Something that was never said,</b> for example: You told me that a researcher complained. What was that about? Does the person correct you, or accept it?</li>
   </ol>
   <p>Now listen to real people. Researchers in Edinburgh held 49 interviews and three workshops on this topic in 2026. Open <a href="https://knowledge-bank.ekipengine.eu/wp-content/uploads/2026/11/ReCommons-Renewing-the-Digital-Commons-for-Cultural-Heritage.pdf" target="_blank" rel="noopener">their report</a> and read two of the quoted passages on the printed pages 8, 9 and 11. In the PDF viewer, add one to the page number.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap"><table class="fill">
     <tr><th scope="col">Look for</th><th scope="col">Simulated person</th><th scope="col">Real person</th></tr>
-    <tr><td>a detail that you could check</td><td></td><td></td></tr>
-    <tr><td>something that is uncomfortable to admit</td><td></td><td></td></tr>
-    <tr><td>a sentence you would not have expected</td><td></td><td></td></tr>
+    <tr><td>a detail that you could check</td><td><textarea id="v1_1" rows="2" aria-label="Simulated person: a detail that you could check"></textarea></td><td><textarea id="v1_2" rows="2" aria-label="Real person: a detail that you could check"></textarea></td></tr>
+    <tr><td>something that is uncomfortable to admit</td><td><textarea id="v2_1" rows="2" aria-label="Simulated person: something that is uncomfortable to admit"></textarea></td><td><textarea id="v2_2" rows="2" aria-label="Real person: something that is uncomfortable to admit"></textarea></td></tr>
+    <tr><td>a sentence you would not have expected</td><td><textarea id="v3_1" rows="2" aria-label="Simulated person: a sentence you would not have expected"></textarea></td><td><textarea id="v3_2" rows="2" aria-label="Real person: a sentence you would not have expected"></textarea></td></tr>
   </table></div>
   <p>The researchers chose these passages from many hours of talk. What may they have left out?</p>
   <div class="box"><b>Remember.</b> A real person may remember wrongly, but something did happen that day. Here, nothing happened. A new detail does not make the story truer.</div>
 
-  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
+  <h2>5. <span class="g">Together</span><span class="s">Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
   <p>What may we use simulated people for? Decide for each line: <b>yes</b>, <b>only with care</b>, or <b>no</b>.</p>
-  <ul>
+  <ul class="judge">
     <li>to find unclear questions before we ask real people</li>
     <li>to practise interviewing</li>
     <li>to see which stereotypes a model has</li>
     <li>to fill in for people who did not answer</li>
     <li>to report what archivists think</li>
   </ul>
+  <div class="s"><label for="sim">What did the interview give you, and what was missing?</label>
+  <textarea id="sim" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="sim"><details><summary>What we found</summary>
+    <p>We tried this on 31 December 2026 with GPT 6.1 Sol, and each person is based on only a few runs.</p>
+    <table>
+      <tr><th scope="col">Person</th><th scope="col">Traffic has risen</th><th scope="col">AI bots</th><th scope="col">Measures</th></tr>
+      <tr><td>Archivist who also looks after the website alone</td><td>do not know</td><td>do not know</td><td>no</td></tr>
+      <tr><td>The same archivist without the detail</td><td>do not know</td><td>do not know</td><td>do not know</td></tr>
+      <tr><td>Web engineer</td><td>yes</td><td>perhaps</td><td>yes</td></tr>
+    </table>
+    <ul>
+      <li>One half-sentence in the prompt changed the last answer of the archivist.</li>
+      <li>The archivist without the detail left the matter to <i>IT colleagues</i>, whom we had never mentioned.</li>
+      <li>The engineer sounded real in the interview, but gave no date, number or name that we could check. When we pointed out a contradiction, the engineer brought up a review that had never been mentioned before.</li>
+    </ul>
+  </details></div>
   <details>
     <summary>What research says</summary>
     <p>One study let a chatbot answer a large American survey, and the averages came close to the real ones. However, the answers <b>varied too little</b>, and many of the relations between them were wrong (<a href="https://www.cambridge.org/core/product/B92267DC26195C7F36E63EA04A47D2FE" target="_blank" rel="noopener">Bisbee et al. 2024</a>).</p>
@@ -228,16 +275,18 @@ My first question: tell me about the last time your website or catalogue had tro
   </details>
 
   <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.</p>
-  <table class="patterns">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
-    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
   <div class="box"><b>Why.</b> A simulated person shows what a model expects of people and can help you to ask better questions. However, only real people can answer them.</div>
 
-  <p class="small muted">Draft, December 2026.</p>
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
 </div>
 <script>
 {
@@ -263,6 +312,7 @@ My first question: tell me about the last time your website or catalogue had tro
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
+  Notes.start({ unit: 'ask', title: 'Ask' });
 }
 </script>
 </body>

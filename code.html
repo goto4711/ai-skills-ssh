@@ -106,20 +106,24 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; All units</a></p>
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Does a model code as I would?</h1>
-  <p class="sub">AI skills for the humanities and social sciences &middot; Code &middot; about 45 minutes</p>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Code &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/code.svg" width="360" height="200" alt="Speech bubbles sorted into three boxes of different colours">
   </div>
 
+  <div data-mode></div>
+
   <p class="lead">Researchers often sort texts, interviews or comments with a codebook, and a chatbot can do this very quickly. But does it understand your codes as you do, and do the two of you agree with each other?</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). Work in pairs. Here, “code” means labelling material with a codebook rather than programming.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> Here, “code” means labelling material with a codebook rather than programming.</p>
 
   <h2>1. By hand first <span class="time">· 15 minutes</span></h2>
   <p>The Internet Archive wrote about <a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">trouble with the Wayback Machine</a>, and readers wrote comments below the post. Our question is <b>whom or what does the writer blame?</b></p>
@@ -130,21 +134,25 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </table>
   <ol class="steps">
     <li>Open the page once and leave it open, because the archive has enough traffic already. Read the <b>first 12 comments</b> from the top, and count a reply as a comment too.</li>
-    <li>Code them <b>alone</b>, one code for each comment. Do not talk yet. One of you is coder A and the other is coder B.</li>
-    <li>Fill in your codes in the table in step 3 and look at your agreement. Then talk about one comment on which you disagree. If there is none, take the one that was hardest.</li>
+    <li class="g">Code them <b>alone</b>, one code for each comment. Do not talk yet. One of you is coder A and the other is coder B.</li>
+    <li class="g">Fill in your codes in the table in step 3 and look at your agreement. Then talk about one comment on which you disagree. If there is none, take the one that was hardest.</li>
+    <li class="s">Give each comment one code and fill in the column “Me” in the table in step 3. Do this before you ask the chatbot.</li>
+    <li class="s">Which comment was hardest? Write down which other code you could have given it.</li>
     <li>Write <b>one extra rule</b> that would have settled it, and keep it for the chatbot.</li>
   </ol>
+  <div><label for="hard">The hardest comment, by its number, and why</label>
+  <textarea id="hard" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. The same task with AI <span class="time">· 5 minutes</span></h2>
   <ol class="steps">
     <li>Copy all the comments from the blog and paste them here. The page gives each comment a number and takes out the names, dates and e-mail addresses, because real people wrote the comments for the archive and not for a chatbot.</li>
     <li>Read the prompt before you copy it. <b>If there is still a name inside a comment</b>, delete it in the box above. Then copy the prompt into a new chat.</li>
   </ol>
-  <label for="rule">Our extra rule</label>
+  <label for="rule"><span class="g">Our</span><span class="s">My</span> extra rule</label>
   <input type="text" id="rule" autocomplete="off" placeholder="If a comment names two causes, use the one it names first.">
-  <label for="comments">The comments, as copied from the blog</label>
-  <textarea id="comments" rows="6" autocomplete="off"></textarea>
-  <div class="range"><label for="from">From comment</label> <input type="number" id="from" min="1" value="1"> <label for="to">to</label> <input type="number" id="to" min="1" value="12"></div>
+  <label for="comments">The comments, as copied from the blog <span class="time">· never saved, because real people wrote them</span></label>
+  <textarea id="comments" rows="6" autocomplete="off" data-nosave></textarea>
+  <div class="range"><label for="from">From comment</label> <input type="number" id="from" min="1" value="1" data-quiet> <label for="to">to</label> <input type="number" id="to" min="1" value="12" data-quiet></div>
   <p class="small muted" id="found" aria-live="polite">The text stays in your browser until you copy the prompt.</p>
   <pre class="spec" id="prompt">Below are [N] numbered comments by readers of a blog of the Internet Archive. Give each comment exactly one code.
 
@@ -163,45 +171,74 @@ Comments:
 
   <h2>3. Compare <span class="time">· 10 minutes</span></h2>
   <div class="tablewrap"><table class="codes">
-    <tr><th scope="col">No.</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Chatbot</th></tr>
-    <tr id="r1"><td>1</td><td><select id="a1" aria-label="Comment 1, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b1" aria-label="Comment 1, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m1" aria-label="Comment 1, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r2"><td>2</td><td><select id="a2" aria-label="Comment 2, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b2" aria-label="Comment 2, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m2" aria-label="Comment 2, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r3"><td>3</td><td><select id="a3" aria-label="Comment 3, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b3" aria-label="Comment 3, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m3" aria-label="Comment 3, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r4"><td>4</td><td><select id="a4" aria-label="Comment 4, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b4" aria-label="Comment 4, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m4" aria-label="Comment 4, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r5"><td>5</td><td><select id="a5" aria-label="Comment 5, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b5" aria-label="Comment 5, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m5" aria-label="Comment 5, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r6"><td>6</td><td><select id="a6" aria-label="Comment 6, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b6" aria-label="Comment 6, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m6" aria-label="Comment 6, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r7"><td>7</td><td><select id="a7" aria-label="Comment 7, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b7" aria-label="Comment 7, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m7" aria-label="Comment 7, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r8"><td>8</td><td><select id="a8" aria-label="Comment 8, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b8" aria-label="Comment 8, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m8" aria-label="Comment 8, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r9"><td>9</td><td><select id="a9" aria-label="Comment 9, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b9" aria-label="Comment 9, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m9" aria-label="Comment 9, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r10"><td>10</td><td><select id="a10" aria-label="Comment 10, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b10" aria-label="Comment 10, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m10" aria-label="Comment 10, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r11"><td>11</td><td><select id="a11" aria-label="Comment 11, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b11" aria-label="Comment 11, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m11" aria-label="Comment 11, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr><tr id="r12"><td>12</td><td><select id="a12" aria-label="Comment 12, coder A"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="b12" aria-label="Comment 12, coder B"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td><td><select id="m12" aria-label="Comment 12, chatbot"><option value="">–</option><option value="AI">AI</option><option value="other">other</option><option value="nobody">nobody</option></select></td></tr>
+    <thead><tr><th scope="col">No.</th><th scope="col"><span class="g">A</span><span class="s">Me</span></th><th scope="col"><span class="g">B</span><span class="s">Me, later</span></th><th scope="col">Chatbot</th></tr></thead>
+    <tbody id="rows"></tbody>
   </table></div>
+  <p class="small muted">The table shows the comments that you chose below the box in step 2.</p>
   <div class="result" id="sum" aria-live="polite">Fill in the codes of two coders to see how often they agree.</div>
+  <p class="noprint"><button type="button" class="ghost" id="round">Keep this round</button> <span class="small muted">before you change the rule</span></p>
+  <ul class="kept" id="rounds"></ul>
   <ol class="steps">
-    <li>Do you agree more with each other or with the chatbot?</li>
+    <li class="g">Do you agree more with each other or with the chatbot?</li>
+    <li class="s">On which comments does the chatbot differ from you? Is one of them the comment that was hardest for you?</li>
     <li>Look at each comment where the chatbot differs from you. Which words does it give as its reason? Is it wrong, or did your codebook allow it?</li>
     <li>The box also shows how much agreement you get by giving every comment the same code. Is your agreement much better than that? Researchers often report a number that takes this into account, for example Cohen’s kappa.</li>
   </ol>
 
   <h2>4. Change the rule, not the codes <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
-    <li>Rewrite your extra rule so that it settles one of the disagreements. Ask again in a new chat and fill in the new codes.</li>
+    <li>Press “Keep this round” in step 3. Then rewrite your extra rule so that it settles one of the disagreements, ask again in a new chat and fill in the new codes.</li>
     <li>Did the agreement go up? Did a code change that you did not expect?</li>
-    <li>Test the rule on comments that you have not used yet, for example 13 to 17. To do this, change the numbers below the box. A rule should also work on comments that it was not made for.</li>
+    <li>Test the rule on comments that you have not used yet, for example 13 to 17. To do this, change the numbers below the box in step 2, and code these comments by hand first. A rule should also work on comments that it was not made for.</li>
   </ol>
 
-  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
+  <div class="s">
+  <h2>5. Do you agree with yourself? <span class="time">· on another day</span></h2>
+  <ol class="steps">
+    <li>Press the button below before you stop today. It hides your codes and those of the chatbot, here and in your notes.</li>
+    <li>Come back on another day and code the same comments again in the column “Me, later”. If you changed the numbers in step 2, set them back first. You can open the post again from step 1.</li>
+    <li>Show all codes. How often do you agree with yourself? Did you change a code because the chatbot had another one?</li>
+  </ol>
+  <p><button type="button" class="ghost" id="hide">Hide the first codes</button> <span id="hid" role="status" class="small muted"></span></p>
+  </div>
+
+  <h2><span class="g">5. Together</span><span class="s">6. Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
   <ul>
     <li>Suppose there were 3,000 comments. How many would you code by hand before you trust the chatbot with the rest?</li>
     <li>If you and the chatbot agree on all 12, does this mean that the codes are right?</li>
     <li>What did a comment say that fits none of the three codes?</li>
   </ul>
+  <div><label for="back">What did you learn about your codebook?</label>
+  <textarea id="back" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="back"><details><summary>What we found</summary>
+    <p>One of us coded all 34 comments, and so did Claude Sonnet 5.5 in UvA AI Chat on 31 December 2026.</p>
+    <ul>
+      <li>We agreed with the chatbot on 8 of the first 12 comments and on 27 of all 34. Somebody who always writes “nobody” would already agree with us on 6 of the first 12 and on 22 of all 34.</li>
+      <li>In the first 12 we differed on 1, 4, 6 and 8. Comment 1 names two possible causes, and comment 4 only asks a question.</li>
+      <li>In comment 8 the chatbot followed the codebook more closely than we did, because “other” includes criticism of the archive.</li>
+      <li>We added the rule <i>Somebody who only explains a cause, for example their own settings, does not blame anybody.</i> After this, exactly two codes changed, those of comments 20 and 31. We had written the rule for these two, so this does not show that it works for other comments.</li>
+    </ul>
+    <p>Our codes come from one person on one day, so please do not take them as the right answers.</p>
+  </details></div>
 
   <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.</p>
-  <table class="patterns">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
-    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
   <div class="box"><b>Why.</b> Codes look like facts once they are in a table, although somebody first had to decide what counts as blame. If a model does the coding, you still have to show that it decided as you would.</div>
 
-  <p class="small muted">Draft, December 2026.</p>
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
 </div>
 <script>
 {
-  const $ = i => document.getElementById(i), N = 12;
+  const $ = i => document.getElementById(i), codes = { a: {}, b: {}, m: {} }, rounds = [], changed = () => document.dispatchEvent(new Event('change'));
+  let hidden = '';
   const base = $('prompt').textContent;
   // A comment on the blog is a line with the name, a line with the date, and then the text
   const split = raw => {
@@ -224,12 +261,36 @@ Comments:
     $('prompt').textContent = base.replace(/\[RULE\]\n|\[COMMENTS\]|\[N\]/g, k => k === '[N]' ? n : k === '[COMMENTS]' ? c || k : r ? '\nExtra rule: ' + r + '\n\n' : '\n');
   };
   ['rule', 'comments', 'from', 'to'].forEach(i => { $(i).addEventListener('input', fill); $(i).addEventListener('change', fill); });
-  const nums = [...Array(N).keys()].map(i => i + 1), v = (w, i) => $(w + i).value;
+  const span = () => { const lo = Math.max(1, parseInt($('from').value, 10) || 1), hi = Math.min(lo + 59, Math.max(lo, parseInt($('to').value, 10) || lo)); return [...Array(hi - lo + 1).keys()].map(i => i + lo); };
+  let nums = span();
+  const v = (w, i) => codes[w][i] || '', off = w => hidden && w !== 'b' && Notes.alone();
+  const rows = () => {
+    nums = span(); $('rows').textContent = '';
+    nums.forEach(i => {
+      const tr = document.createElement('tr'), no = document.createElement('td'); tr.id = 'r' + i; no.textContent = i; tr.append(no);
+      ['a', 'b', 'm'].forEach(w => {
+        const td = document.createElement('td'); tr.append(td);
+        if (off(w)) { td.textContent = v(w, i) ? 'hidden' : '–'; td.className = 'muted'; return; }
+        const s = document.createElement('select'); s.id = w + i; s.dataset.nosave = '';
+        s.setAttribute('aria-label', 'Comment ' + i + ', ' + { a: Notes.alone() ? 'me' : 'coder A', b: Notes.alone() ? 'me, later' : 'coder B', m: 'chatbot' }[w]);
+        ['', 'AI', 'other', 'nobody'].forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k || '–'; s.append(o); });
+        s.value = v(w, i);
+        const set = () => { if (s.value) codes[w][i] = s.value; else delete codes[w][i]; count(); };
+        s.addEventListener('input', set); s.addEventListener('change', set); td.append(s);
+      });
+      $('rows').append(tr);
+    });
+    $('hide').textContent = hidden ? 'Show all codes' : 'Hide the first codes';
+    $('hid').textContent = hidden ? 'Hidden since ' + hidden + '.' : '';
+    count();
+  };
   const count = () => {
     const out = $('sum'); out.textContent = '';
     const say = (tag, t) => { const e = document.createElement(tag); e.textContent = t; out.append(e); };
     let any = false;
-    [['a', 'b', 'A and B'], ['a', 'm', 'A and the chatbot'], ['b', 'm', 'B and the chatbot']].forEach(([x, y, name]) => {
+    const me = Notes.alone();
+    if (me && hidden) { const n = nums.filter(i => v('b', i)).length; out.textContent = 'The first codes are hidden. You have coded ' + n + ' of ' + nums.length + ' comments again.'; nums.forEach(i => $('r' + i).classList.remove('differ')); return; }
+    (me ? [['a', 'm', 'You and the chatbot'], ['a', 'b', 'Your first and your later codes']] : [['a', 'b', 'A and B'], ['a', 'm', 'A and the chatbot'], ['b', 'm', 'B and the chatbot']]).forEach(([x, y, name]) => {
       const both = nums.filter(i => v(x, i) && v(y, i));
       if (!both.length) return;
       any = true;
@@ -237,23 +298,45 @@ Comments:
       say('p', name + ' agree on ' + (both.length - diff.length) + ' of ' + both.length + (diff.length ? '. They differ on ' + diff.join(', ') : '') + '.');
     });
     const seen = nums.filter(i => v('a', i) && v('m', i) && !(v('a', i) === 'nobody' && v('m', i) === 'nobody')), same = seen.filter(i => v('a', i) === v('m', i));
-    if (seen.length) say('p', 'Leave out the comments that A and the chatbot both code as “nobody”. On the rest they agree on ' + same.length + ' of ' + seen.length + '.');
+    if (seen.length) say('p', (me ? 'Leave out the comments that you and the chatbot both code as “nobody”. On the rest you agree on ' : 'Leave out the comments that A and the chatbot both code as “nobody”. On the rest they agree on ') + same.length + ' of ' + seen.length + '.');
     const mine = nums.map(i => v('a', i)).filter(Boolean);
     if (any && mine.length) {
       const c = {}; mine.forEach(k => { c[k] = (c[k] || 0) + 1; });
       const [k, n] = Object.entries(c).sort((p, q) => q[1] - p[1])[0];
-      say('p', 'Somebody who gives every comment the code “' + k + '” without reading agrees with A on ' + n + ' of ' + mine.length + '.');
+      say('p', 'Somebody who gives every comment the code “' + k + '” without reading agrees with ' + (me ? 'you' : 'A') + ' on ' + n + ' of ' + mine.length + '.');
     }
-    if (!any) out.textContent = 'Fill in the codes of two coders to see how often they agree.';
+    if (!any) out.textContent = me ? 'Fill in your codes and those of the chatbot to see how often you agree.' : 'Fill in the codes of two coders to see how often they agree.';
     nums.forEach(i => { const s = new Set(['a', 'b', 'm'].map(w => v(w, i)).filter(Boolean)); $('r' + i).classList.toggle('differ', s.size > 1); });
   };
-  document.querySelectorAll('.codes select').forEach(e => { e.addEventListener('change', count); e.addEventListener('input', count); });
-  fill(); count();
+  /* A round is the rule, the chatbot's codes and the agreement at that moment */
+  const list = () => {
+    $('rounds').textContent = '';
+    if (off('m')) { if (rounds.length) { const li = document.createElement('li'); li.textContent = 'Your rounds are hidden too.'; $('rounds').append(li); } return; }
+    rounds.forEach((r, i) => {
+      const li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('button');
+      d.textContent = 'Round ' + (i + 1) + '. ' + r; b.type = 'button'; b.className = 'x'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove round ' + (i + 1));
+      b.addEventListener('click', () => { rounds.splice(i, 1); list(); changed(); }); li.append(d, b); $('rounds').append(li);
+    });
+  };
+  $('round').addEventListener('click', () => {
+    const both = nums.filter(i => v('a', i) && v('m', i)), diff = both.filter(i => v('a', i) !== v('m', i)), rule = $('rule').value.trim();
+    if (!both.length || off('m')) { $('round').nextElementSibling.textContent = off('m') ? 'Show all codes first.' : 'Fill in your codes and those of the chatbot first.'; return; }
+    rounds.push((rule ? 'Rule: ' + rule : 'No extra rule.') + '\nComments ' + nums[0] + ' to ' + nums[nums.length - 1] + ': ' + (Notes.alone() ? 'you' : 'A') + ' and the chatbot agree on ' + (both.length - diff.length) + ' of ' + both.length + (diff.length ? ' and differ on ' + diff.join(', ') : '') + '.\nThe chatbot’s codes: ' + both.map(i => i + ' ' + v('m', i)).join(', '));
+    $('round').nextElementSibling.textContent = 'Kept. Now change the rule.'; list(); changed();
+  });
+  $('hide').addEventListener('click', () => {
+    if (!hidden && !Object.keys(codes.a).length) { $('hid').textContent = 'Fill in your codes first.'; return; }
+    hidden = hidden ? '' : Notes.day(Date.now()); rows(); list(); changed();
+  });
+  ['from', 'to'].forEach(i => $(i).addEventListener('change', rows));
+  document.addEventListener('mode', () => { rows(); list(); });
+  fill(); rows();
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
     const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
+  Notes.start({ unit: 'code', title: 'Code', parts: { codes: { at: $('rows'), get: () => Object.values(codes).some(c => Object.keys(c).length) ? codes : [], set: d => { Object.keys(codes).forEach(k => { codes[k] = d[k] || {}; }); rows(); }, lines: () => { if (off('m')) return [['My first codes and those of the chatbot', 'hidden since ' + hidden], ...(Object.keys(codes.b).length ? [['My codes, later', Object.entries(codes.b).sort((p, q) => p[0] - q[0]).map(([i, v]) => i + ' ' + v).join(', ')]] : [])]; const w = Notes.alone() ? { a: 'My codes', b: 'My codes, later', m: 'The chatbot’s codes' } : { a: 'Codes of A', b: 'Codes of B', m: 'The chatbot’s codes' }; return Object.entries(codes).filter(([, c]) => Object.keys(c).length).map(([k, c]) => [w[k], Object.entries(c).sort((p, q) => p[0] - q[0]).map(([i, v]) => i + ' ' + v).join(', ')]); } }, hide: { get: () => hidden ? [hidden] : [], set: d => { hidden = d[0] || ''; rows(); } }, rounds: { at: $('rounds'), get: () => rounds, set: d => { rounds.splice(0, rounds.length, ...d); list(); }, lines: () => off('m') ? [] : rounds.map((r, i) => ['Round ' + (i + 1), r]) } } });
 }
 </script>
 </body>

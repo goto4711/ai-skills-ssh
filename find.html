@@ -106,20 +106,24 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; All units</a></p>
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>What is missing from my collection?</h1>
-  <p class="sub">AI skills for the humanities and social sciences &middot; Find and collect &middot; about 45 minutes</p>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Find and collect &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/find.svg" width="360" height="200" alt="A shelf with one book missing under a magnifying glass">
   </div>
 
+  <div data-mode></div>
+
   <p class="lead">A chatbot can collect sources for you in a minute, but a good collection is more than a list of links that work. You also need to know who speaks in it, who is missing and which sources only repeat each other.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser. Work in pairs.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and a browser.<span class="g"> Work in pairs.</span></p>
 
   <h2>1. By hand first <span class="time">· 15 minutes</span></h2>
   <p>This is our question:</p>
@@ -140,18 +144,20 @@ For each source give the title, the author or organisation, the date and a link.
     <li>Look at how it searched. UvA AI Chat shows the text that it sends to its search. Compare this text with your question. What was changed, added or lost?</li>
     <li>Count the sources. Did you get what you asked for?</li>
   </ol>
+  <div><label for="searched">The text that it sent to its search, and what was changed</label>
+  <textarea id="searched" rows="2" autocomplete="off"></textarea></div>
 
   <h2>3. Compare <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
     <li><b>Open every link.</b> Does the source exist, and does it say what the chatbot says?</li>
     <li>Add five of the chatbot’s sources to your collection. If it gave you more, who decides which five?</li>
   </ol>
-  <h3>Our collection</h3>
+  <h3><span class="g">Our</span><span class="s">My</span> collection</h3>
   <form id="add">
     <label for="title">Title</label>
     <input type="text" id="title" autocomplete="off" required>
     <label for="by">Found by</label>
-    <select id="by"><option value="us">us, by hand</option><option value="chatbot">the chatbot</option></select>
+    <select id="by"><option value="us">by hand</option><option value="chatbot">the chatbot</option></select>
     <label for="who">Who speaks?</label>
     <select id="who">
       <option>an archive, library or museum</option><option>a news medium</option><option>a researcher</option><option>a technology or AI company</option><option>a news publisher that blocks crawlers</option><option>a government or a lawyer</option><option>a reader or user</option>
@@ -170,33 +176,49 @@ For each source give the title, the author or organisation, the date and a link.
   <div class="result" id="sum" aria-live="polite">Your collection is empty.</div>
   <pre class="spec" id="export" hidden></pre>
   <div id="exrow" hidden><div class="copyrow noprint"><button type="button" data-copy="export">Copy the collection</button><span role="status"></span></div></div>
-  <p class="small muted">The page only counts what you type in. Copy your list, because it is gone when you close or reload the page.</p>
+  <p class="small muted">The page only counts what you type in, and it saves the list in this browser.</p>
 
   <h2>4. Find what is missing <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
     <li>Choose one voice that is missing from your collection. Think of countries and languages too.</li>
-    <li>One of you looks for it by hand, while the other asks the chatbot in a new chat and names the missing voice.</li>
-    <li>Who found something, and why was it not in the first list?</li>
+    <li class="g">One of you looks for it by hand, while the other asks the chatbot in a new chat and names the missing voice.</li>
+    <li class="s">Look for it by hand for five minutes. Only then ask the chatbot in a new chat and name the missing voice.</li>
+    <li><span class="g">Who found something</span><span class="s">Which way found something</span>, and why was it not in the first list?</li>
   </ol>
+  <div><label for="voice">The missing voice, and what you found</label>
+  <textarea id="voice" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
+  <h2>5. <span class="g">Together</span><span class="s">Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
   <ul>
     <li>Which sources repeat each other? How many independent sources do you really have?</li>
     <li>What did you find that the chatbot could not, and vice versa?</li>
     <li>What would you write in a method section about how this collection was made?</li>
   </ul>
+  <div><label for="method">How this collection was made, in two or three sentences</label>
+  <textarea id="method" rows="3" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="method"><details><summary>What we found</summary>
+    <p>We tried the prompt once, on 31 December 2026 with Claude Sonnet 5.5 in UvA AI Chat.</p>
+    <ul>
+      <li>We asked for five sources and got ten. In the text that UvA AI Chat sent to its search, the word <i>five</i> was missing.</li>
+      <li>All ten sources were real and open access. One of them was about archives and AI, but not about bots.</li>
+      <li>We also looked at four sources that we had found ourselves. Nobody in them spoke for a technology company, a news publisher, a government or a reader.</li>
+    </ul>
+    <p>Your result can be different. Which of these points would you have noticed without your own list?</p>
+  </details></div>
 
   <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.</p>
-  <table class="patterns">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
-    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
   <div class="box"><b>Why.</b> A collection is an argument about what matters. While a chatbot can suggest sources, it does not tell you whom it left out.</div>
 
-  <p class="small muted">Draft, December 2026.</p>
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
 </div>
 <script>
 {
@@ -211,14 +233,14 @@ For each source give the title, the author or organisation, the date and a link.
     if (!rows.length) { sum.textContent = 'Your collection is empty.'; return; }
     rows.forEach((r, i) => {
       const tr = document.createElement('tr');
-      [r.title, r.by, r.who].forEach(t => line(tr, 'td', t));
+      [r.title, r.by === 'us' ? 'by hand' : 'chatbot', r.who].forEach(t => line(tr, 'td', t));
       const b = line(line(tr, 'td', ''), 'button', '×');
       b.type = 'button'; b.className = 'x'; b.setAttribute('aria-label', 'Remove ' + r.title);
-      b.addEventListener('click', () => { rows.splice(i, 1); draw(); });
+      b.addEventListener('click', () => { rows.splice(i, 1); draw(); document.dispatchEvent(new Event('change')); });
       body.append(tr);
     });
     const n = f => rows.filter(f).length;
-    line(sum, 'b', 'By you: ' + n(r => r.by === 'us') + '. By the chatbot: ' + n(r => r.by !== 'us') + '.');
+    line(sum, 'b', 'By hand: ' + n(r => r.by === 'us') + '. By the chatbot: ' + n(r => r.by !== 'us') + '.');
     ['us', 'chatbot'].forEach(w => {
       const mine = rows.filter(r => r.by === w);
       if (!mine.length) return;
@@ -233,14 +255,14 @@ For each source give the title, the author or organisation, the date and a link.
     const g = {};
     rows.forEach(r => { const k = r.rests.toLowerCase().replace(/^(the|a|an|its own)\s+/, '').trim(); if (k) (g[k] = g[k] || []).push(r); });
     Object.values(g).filter(a => a.length > 1).forEach(a => line(sum, 'p', a.length + ' sources rest on “' + a[0].rests + '”: ' + a.map(r => r.title).join('; ') + '.'));
-    $('export').textContent = rows.map((r, i) => (i + 1) + '. ' + r.title + '\n   found by: ' + r.by + '; who speaks: ' + r.who + '; facts from: ' + (r.rests || 'not noted') + (r.place ? '; ' + r.place : '')).join('\n');
+    $('export').textContent = rows.map((r, i) => (i + 1) + '. ' + r.title + '\n   found ' + (r.by === 'us' ? 'by hand' : 'by the chatbot') + '; who speaks: ' + r.who + '; facts from: ' + (r.rests || 'not noted') + (r.place ? '; ' + r.place : '')).join('\n');
   };
   $('add').addEventListener('submit', e => {
     e.preventDefault();
     const t = $('title').value.trim();
     if (!t) { $('said').textContent = 'Write a title first.'; return; }
     rows.push({ title: t, by: $('by').value, who: $('who').value, rests: $('rests').value.trim(), place: $('place').value.trim() });
-    $('title').value = $('rests').value = $('place').value = ''; $('said').textContent = 'Added.'; $('title').focus(); draw();
+    $('title').value = $('rests').value = $('place').value = ''; $('said').textContent = 'Added.'; $('title').focus(); draw(); document.dispatchEvent(new Event('change'));
   });
   draw();
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
@@ -248,6 +270,7 @@ For each source give the title, the author or organisation, the date and a link.
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
+  Notes.start({ unit: 'find', title: 'Find and collect', parts: { list: { at: $('sum'), get: () => rows, set: d => { rows.splice(0, rows.length, ...d); draw(); }, lines: () => rows.length ? [['The collection', $('export').textContent]] : [] } } });
 }
 </script>
 </body>

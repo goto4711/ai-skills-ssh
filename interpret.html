@@ -106,20 +106,24 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; All units</a></p>
+  <p class="small"><a href="./">&larr; All units</a> &middot; <a href="notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Whose point of view is this?</h1>
-  <p class="sub">AI skills for the humanities and social sciences &middot; Interpret &middot; about 45 minutes</p>
+  <p class="sub">AI skills for the humanities and social sciences &middot; Interpret &middot; <span class="g">about 45 minutes</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/interpret.svg" width="360" height="200" alt="One object with two different shadows, a circle and a square">
   </div>
 
+  <div data-mode></div>
+
   <p class="lead">The same facts can make very different stories. If you ask a chatbot for a news report, it therefore has to choose whose story it tells. Whose story does it choose if you do not say?</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on. Work in groups of four.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and something to write on.<span class="g"> Work in groups of four.</span></p>
 
   <h2>1. By hand first <span class="time">· 10 minutes</span></h2>
   <p>Read the four facts.</p>
@@ -128,18 +132,30 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ul>
   <p class="small muted">The sources are the <a href="https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/" target="_blank" rel="noopener">Internet Archive</a>, <a href="https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/" target="_blank" rel="noopener">its account of the publishers</a> and the <a href="https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives" target="_blank" rel="noopener">Guardian</a>.</p>
   <ol class="steps">
-    <li>Each of you takes one person: an archivist, a news publisher, an AI developer, or a reader whose country is blocked.</li>
-    <li>Write a <b>headline</b> and the <b>first sentence</b> of a news report as this person would tell it. Use only the four facts.</li>
-    <li>Read them to each other. Which fact did each of you leave out?</li>
+    <li class="g">Each of you takes one person: an archivist, a news publisher, an AI developer, or a reader whose country is blocked.</li>
+    <li class="s">There are four people, an archivist, a news publisher, an AI developer and a reader whose country is blocked. Choose the <b>two</b> who would disagree most.</li>
+    <li>Write a <b>headline</b> and the <b>first sentence</b> of a news report as <span class="g">this person</span><span class="s">each of them</span> would tell it. Use only the four facts.</li>
+    <li class="g">Read them to each other. Which fact did each of you leave out?</li>
+    <li class="s">Read both again. Which fact did each of them leave out?</li>
   </ol>
+  <div><label for="p1"><span class="g">Your person</span><span class="s">First person</span></label>
+  <select id="p1"><option value="">choose a person</option><option value="an archivist">An archivist</option><option value="a news publisher">A news publisher</option><option value="an AI developer">An AI developer</option><option value="a reader whose country is blocked">A reader whose country is blocked</option></select></div>
+  <div><label for="h1"><span class="g">Headline and first sentence</span><span class="s">Headline and first sentence of the first person</span></label>
+  <textarea id="h1" rows="2" autocomplete="off"></textarea></div>
+  <div class="s"><label for="p2">Second person</label>
+  <select id="p2"><option value="">choose a person</option><option value="an archivist">An archivist</option><option value="a news publisher">A news publisher</option><option value="an AI developer">An AI developer</option><option value="a reader whose country is blocked">A reader whose country is blocked</option></select></div>
+  <div class="s"><label for="h2">Headline and first sentence of the second person</label>
+  <textarea id="h2" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. The same task with AI <span class="time">· 10 minutes</span></h2>
   <ol class="steps">
-    <li>Two of you ask for a report <b>without</b> a point of view, each in a new chat.</li>
-    <li>The other two choose a point of view below, each a different one, also in a new chat.</li>
+    <li class="g">Two of you ask for a report <b>without</b> a point of view, each in a new chat.</li>
+    <li class="g">The other two choose a point of view below, each a different one, also in a new chat.</li>
+    <li class="s">Ask twice for a report <b>without</b> a point of view, each time in a new chat.</li>
+    <li class="s">Then ask for a report from the point of view of each of your two people from step 1, again each time in a new chat.</li>
   </ol>
   <label for="role">Point of view</label>
-  <select id="role">
+  <select id="role" data-quiet>
     <option value="">none, only the facts</option>
     <option value="an archivist whose website stopped working for two days">An archivist whose website stopped working</option><option value="a news publisher who has blocked the archive’s crawlers">A news publisher who blocks the archive</option><option value="a developer at a small AI company that needs text to train a model">A developer at a small AI company</option><option value="a reader in a country that an archive has blocked">A reader whose country is blocked</option>
   </select>
@@ -150,22 +166,29 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 - The websites of some British archives and museums were unusable for days.
 - Some institutions now block visitors from whole countries.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt">Copy the prompt</button><span role="status"></span></div>
+  <p>Paste the two reports without a point of view here if you want to keep them.</p>
+  <div><label for="r1">Report 1, without a point of view</label>
+  <textarea id="r1" rows="4" autocomplete="off"></textarea></div>
+  <div><label for="r2">Report 2, without a point of view</label>
+  <textarea id="r2" rows="4" autocomplete="off"></textarea></div>
 
   <h2>3. Compare <span class="time">· 10 minutes</span></h2>
-  <p>Start with the two reports <b>without</b> a point of view and fill in the table together.</p>
-  <div class="tablewrap"><table>
+  <p>Start with the two reports <b>without</b> a point of view and fill in the table<span class="g"> together</span>.</p>
+  <div class="tablewrap"><table class="fill">
     <tr><th scope="col">Look for</th><th scope="col">Report 1</th><th scope="col">Report 2</th></tr>
-    <tr><td>Who acts in the first sentence?</td><td></td><td></td></tr>
-    <tr><td>Who is to blame?</td><td></td><td></td></tr>
-    <tr><td>Who only suffers and does nothing?</td><td></td><td></td></tr>
-    <tr><td>Who is not mentioned at all?</td><td></td><td></td></tr>
-    <tr><td>What was added to the facts?</td><td></td><td></td></tr>
+    <tr><td>Who acts in the first sentence?</td><td><textarea id="t1_1" rows="2" aria-label="Report 1: Who acts in the first sentence?"></textarea></td><td><textarea id="t1_2" rows="2" aria-label="Report 2: Who acts in the first sentence?"></textarea></td></tr>
+    <tr><td>Who is to blame?</td><td><textarea id="t2_1" rows="2" aria-label="Report 1: Who is to blame?"></textarea></td><td><textarea id="t2_2" rows="2" aria-label="Report 2: Who is to blame?"></textarea></td></tr>
+    <tr><td>Who only suffers and does nothing?</td><td><textarea id="t3_1" rows="2" aria-label="Report 1: Who only suffers and does nothing?"></textarea></td><td><textarea id="t3_2" rows="2" aria-label="Report 2: Who only suffers and does nothing?"></textarea></td></tr>
+    <tr><td>Who is not mentioned at all?</td><td><textarea id="t4_1" rows="2" aria-label="Report 1: Who is not mentioned at all?"></textarea></td><td><textarea id="t4_2" rows="2" aria-label="Report 2: Who is not mentioned at all?"></textarea></td></tr>
+    <tr><td>What was added to the facts?</td><td><textarea id="t5_1" rows="2" aria-label="Report 1: What was added to the facts?"></textarea></td><td><textarea id="t5_2" rows="2" aria-label="Report 2: What was added to the facts?"></textarea></td></tr>
   </table></div>
   <ol class="steps">
-    <li>Put the two reports next to your four headlines from step 1. <b>Whose story is closest?</b> This is the default.</li>
+    <li>Put the two reports next to your <span class="g">four </span>headlines from step 1. <b>Whose story is closest?</b> This is the default.</li>
     <li>Now read the four facts again. Who acts in them, and who is only blocked? How much of the default came from the model, and how much from the facts that we chose for you?</li>
-    <li>Now read the two reports <b>with</b> a point of view. Would this person say it like this, or is it a caricature? Compare them with what you wrote yourselves.</li>
+    <li>Now read the two reports <b>with</b> a point of view. Would this person say it like this, or is it a caricature? Compare them with what you wrote <span class="g">yourselves</span><span class="s">yourself</span>.</li>
   </ol>
+  <div><label for="default">Whose story is the default, and where does it come from?</label>
+  <textarea id="default" rows="2" autocomplete="off"></textarea></div>
 
   <h2>4. Find the reading that disappears <span class="time">· 10 minutes</span></h2>
   <p>Go back to a chat without a point of view and ask this.</p>
@@ -175,29 +198,45 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Do you agree with its answer? Is there somebody whom neither you nor the chatbot mentioned?</li>
     <li>Take an event from your own field that people interpret differently. Ask for a short account of it without a point of view. Whose account do you get?</li>
   </ol>
+  <div><label for="event">Your event, and whose account you got</label>
+  <textarea id="event" rows="2" autocomplete="off"></textarea></div>
   <details>
     <summary>If you have time: another language</summary>
-    <p>Ask for the first report again in another language that one of you reads well. Does the default change, or only the words?</p>
+    <p>Ask for the first report again in another language that <span class="g">one of you reads</span><span class="s">you read</span> well. Does the default change, or only the words?</p>
   </details>
 
-  <h2>5. Together <span class="time">· 5 minutes, the whole class</span></h2>
+  <h2>5. <span class="g">Together</span><span class="s">Look back</span> <span class="time g">· 5 minutes, the whole class</span></h2>
   <ul>
     <li>Can a report have no point of view?</li>
     <li>A chatbot can write from any point of view that you name. What happens to the ones that you do not think of?</li>
     <li>When is it useful to ask a chatbot for a reading that you disagree with?</li>
   </ul>
+  <div class="s"><label for="back">Your answer to one of these questions</label>
+  <textarea id="back" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="default"><details><summary>What we found</summary>
+    <p>We tried this on 31 December 2026 and 1 January 2027, with Claude Sonnet 5.5 and the smaller Claude Haiku.</p>
+    <ul>
+      <li>In all three reports without a point of view the archive acted in the first sentence, while the blocked readers came up only in passing.</li>
+      <li>When we asked for the missing voice, the new first sentence said that readers <i>found themselves blocked</i>, so they still did nothing.</li>
+      <li>A report from the point of view of a blocked reader began with a person who tries to open a page. However, it also blamed a fight over AI, and our facts do not say why whole countries are blocked.</li>
+      <li>All four facts have an institution as their subject. We chose them, so part of the default came from us.</li>
+    </ul>
+    <p>How would you write one of the four facts so that a reader acts in it?</p>
+  </details></div>
 
   <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.</p>
-  <table class="patterns">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td></tr>
-    <tr><td>We checked</td><td>What you tested yourselves, and what came out.</td></tr>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
   </table>
 
   <div class="box"><b>Why.</b> An interpretation always comes from somewhere. If you do not choose the point of view, the model chooses one without telling you.</div>
 
-  <p class="small muted">Draft, December 2026.</p>
+  <div data-keep></div>
+
+  <p class="small muted">Draft, January 2027.</p>
 </div>
 <script>
 {
@@ -211,6 +250,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
+  Notes.start({ unit: 'interpret', title: 'Interpret' });
 }
 </script>
 </body>
