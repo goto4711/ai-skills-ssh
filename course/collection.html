@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Who was invited to speak?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-collection.svg" width="360" height="200" alt="A table with speakers, and one place at the witness table is empty">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course.html">&larr; The course</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-words.html">2. Words over time &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="./">&larr; The course</a></span><span><a href="./">All seven sessions</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">Every analysis begins with a collection, and somebody has made it. In this session you get to know a table with seventy years of talk about computers in the Congress of the United States. You count who speaks in it, and you ask who is missing.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> You do not need to write any code.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> You do not need to write any code.</p>
 
   <h2>1. By hand, ten guests <span class="time">&middot; 20 minutes</span></h2>
   <p>In the last seventy years, the Congress of the United States has often asked people to come and speak about computers. Such a meeting is called a <b>hearing</b>. Members of Congress ask questions, and <b>witnesses</b> answer them. Witnesses are the guests, for example the head of a company or a professor. We made a table from 20 of these hearings, from 1955 to 2023.</p>
@@ -191,7 +191,7 @@ Use every row, and do not correct anything in the table. At the end, tell me in 
   <ol class="steps">
     <li>Send the prompt in the same chat. Then make the same change with the fields below the prompt, and compare.</li>
     <li>Now choose “no group” again and change only what counts, from every turn to every person. All the numbers become smaller. Does the order of the groups change too?</li>
-    <li>Which group would you divide into two? Think of the group “company”, for example.</li>
+    <li>Which group would you divide into two? For example, “company” has telephone companies, makers of robots and Facebook.</li>
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Count again with the same table, but with one change. Put the group “union” into the group “civil society”. Change nothing else.
 
@@ -227,7 +227,7 @@ Show me the new table with one line for each year and a last line with the sum o
   <textarea id="no" rows="2" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <ul>
-      <li>The table has 1,129 rows by 306 speakers. Members of Congress and their staff speak in 492 rows and companies in 269. All unions together have 12 rows, in 1955, 1983 and 1993, and the press has 6.</li>
+      <li>The table has 1,129 rows by 306 speakers. Members of Congress and their staff speak in 492 rows and companies in 269. All unions together have 12 rows, in 1955, 1983 and 1993, and the press has 6. One of the rows of Congress is by a witness, Abner Mikva in 1974, whom we put into this group.</li>
       <li>In 1993 we count 41 rows, with Congress 15, company 11, civil society 5, press 4, union 3 and other 3.</li>
       <li>The year with two hearings is 1983. Together they have 118 rows, 58 and 60.</li>
       <li>If the unions become a part of civil society, this group has 37 rows, and we no longer see that no union speaks after 1993.</li>
@@ -273,11 +273,11 @@ Show me the new table with one line for each year and a last line with the sum o
     <summary>Something to know about your table</summary>
     <p>The column <i>text</i> is needed, because the chatbot and our pages count in it. The column <i>year</i> is useful for everything that changes over time. You can add columns of your own, such as <i>group</i>, in a spreadsheet.</p>
     <p>Excel cuts the text in a cell after 32,767 characters and does not always warn you. Shorter passages avoid this problem.</p>
-    <p>Your files stay in your browser, and the page does not send them anywhere. A chatbot does receive what you attach. <a href="answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
+    <p>Your files stay in your browser, and the page does not send them anywhere. A chatbot does receive what you attach. <a href="../answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
   </details>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course.html">&larr; The course</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-words.html">2. Words over time &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="./">&larr; The course</a></span><span><a href="./">All seven sessions</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

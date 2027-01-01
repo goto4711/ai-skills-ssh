@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>What do we call people?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-words.svg" width="360" height="200" alt="A line of words goes up and down above a row of years">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-collection.html">&larr; 1. The collection</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-topics.html">3. Topics, critically &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All seven sessions</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">Words for people change, and with them the idea of what a person may do. In this session you follow three words through almost seventy years. You make a chart, and then you try to find out why the chart could be wrong.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The table is the same as in session 1, but you can also begin here.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in session 1, but you can also begin here.</p>
 
   <h2>1. By hand, eight passages <span class="time">&middot; 20 minutes</span></h2>
   <p>When people talk about computers, they also say who is affected. Sometimes they speak of <i>workers</i>, sometimes of <i>citizens</i> and sometimes of <i>consumers</i>, which means people who buy or use something. These words may stand for the same person. We follow them through 20 hearings of the US Congress, which are meetings in which Congress asks guests about a subject.</p>
@@ -176,7 +176,7 @@ Give me one table with the year, the number of all words, and for each pair how 
   <div class="scroll" id="lines" tabindex="0" role="region" aria-labelledby="linehead"></div>
   </div>
   <ol class="steps">
-    <li>Choose “how often” above, and compare the numbers of the chatbot for three years with ours. The numbers per 1,000 words can differ a little, because “well-known” is one word for some programs and two for our page. A small difference often comes from a word such as <i>consumer-friendly</i>, which the page counts as <i>consumer</i>.</li>
+    <li>Choose “how often” above, and compare the numbers of the chatbot for three years with ours. The numbers per 1,000 words can differ a little, because our page takes “well-known” as two words, and some programs take it as one. A small difference often comes from a word such as <i>consumer-friendly</i>, which the page counts as <i>consumer</i>.</li>
     <li>Click on the highest bar for <i>consumer</i>. Who says the word, and is it one person or many?</li>
     <li>Read ten of these lines. In how many of them is <i>consumer</i> only a part of a name, such as the name of an office or a law?</li>
   </ol>
@@ -228,13 +228,13 @@ Give me one table with the year, the number of all words, and for each pair how 
   <div class="box"><b>Why.</b> A line that goes up looks like history. It can also show that somebody chose a hearing with the word in its title. You can only see the difference if you read the lines behind the numbers.</div>
 
   <h2>For your own collection</h2>
-  <p>The page can also count in your own table. It needs a CSV file with a column <i>text</i>, and with a column <i>year</i> for the bars. <a href="course-collection.html">Session 1</a> has a tool that makes such a table. The file stays in your browser.</p>
+  <p>The page can also count in your own table. It needs a CSV file with a column <i>text</i>, and with a column <i>year</i> for the bars. <a href="collection.html">Session 1</a> has a tool that makes such a table. The file stays in your browser.</p>
   <label for="mytable">Your table (.csv)</label><input type="file" id="mytable" accept=".csv,text/csv" data-nosave>
   <p class="small" id="mysay" role="status"></p>
   <p><button type="button" class="ghost" id="hearingsback" hidden>Back to the hearings</button></p>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-collection.html">&larr; 1. The collection</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-topics.html">3. Topics, critically &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All seven sessions</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

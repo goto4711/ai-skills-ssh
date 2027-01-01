@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>What is a topic, and who made it?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-topics.svg" width="360" height="200" alt="Loose words are sorted into three groups">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-words.html">&larr; 2. Words over time</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-names.html">4. People and places &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="words.html">&larr; 2. Words over time</a></span><span><a href="./">All seven sessions</a></span><span><a href="names.html">4. People and places &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">A topic model promises to tell us what a large collection is about. In this session you sort some passages by hand, ask the chatbot for topics and find out why the first ones are poor. Then you change one setting and look at what happens.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The book is the one from the unit <a href="analyse.html">Analyse</a>, from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>, but you do not need to know it.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The book is the one from the unit <a href="../analyse.html">Analyse</a>, from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>, but you do not need to know it.</p>
 
   <h2>1. By hand, twelve passages <span class="time">&middot; 20 minutes</span></h2>
   <p>The book <i>War Libraries and Allied Studies</i> by Theodore Wesley Koch (New York, 1918) is about books for soldiers in the First World War. Here are twelve short passages from it.</p>
@@ -220,7 +220,7 @@ For each topic, give me the ten strongest words, and then a table with the share
       <li>We ran the same program on our own computer with one setting changed. With 200 rounds instead of 10, 48 of the 60 words were still in the same topic. <i>Censorship</i> came in, but the large topic with <i>books, men, camp, library</i> stayed. More rounds did not help much here, because the frequent words were still in the table.</li>
       <li>Without the words in more than a fifth of the passages, the topics were these. <ol><li>university, louvain, volumes, service, france, hospitals, life, great, new, said</li><li>great, soldiers, new, british, did, like, soldier, american, letter, magazines</li><li>french, american, english, said, sent, hospital, prisoners, mr, libraries, volumes</li><li>home, soldiers, letters, german, little, said, good, old, singing, great</li><li>man, new, old, given, camps, service, librarian, asked, good, soldiers</li><li>soldier, magazines, hospital, british, sent, asked, mails, camps, said, librarian</li></ol> The first one is strongest in the chapter about the University of Louvain, with 50%. Words such as <i>said</i> and <i>new</i> still make other topics hard to name.</li>
       <li>With start 2 and everything else as before, the strongest words of the first topic were <i>books, library, war, camp, men</i>. The number of a topic means nothing, and topic 1 is another one after each start.</li>
-      <li>The page of the unit <a href="analyse.html">Analyse</a> finds clearer topics in the same book. It leaves out rare words and frequent words, counts <i>letter</i> and <i>letters</i> as one word, and does 800 rounds. But its list of small words also hides the word <i>men</i>, in a book about soldiers.</li>
+      <li>The page of the unit <a href="../analyse.html">Analyse</a> finds clearer topics in the same book. It leaves out rare words and frequent words, counts <i>letter</i> and <i>letters</i> as one word, and does 800 rounds. But its list of small words also hides the word <i>men</i>, in a book about soldiers.</li>
     </ul>
   </details></div>
 
@@ -254,7 +254,7 @@ For each topic, give me the ten strongest words, and then a table with the share
   </details>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-words.html">&larr; 2. Words over time</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-names.html">4. People and places &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="words.html">&larr; 2. Words over time</a></span><span><a href="./">All seven sessions</a></span><span><a href="names.html">4. People and places &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

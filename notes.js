@@ -110,7 +110,7 @@ window.Notes = (() => {
     document.querySelector('[data-mode]').replaceWith(bar);
     /* The box at the end */
     const keep = make('div', '', 'keep noprint'), row = make('div', '', 'row'), dl = make('button', 'Download my notes', 'plain'), link = make('a', 'See all my notes', 'try'), del = make('button', 'Delete the notes of this unit', 'ghost');
-    dl.type = del.type = 'button'; link.href = 'notes.html';
+    dl.type = del.type = 'button'; link.href = (unit.startsWith('course-') ? '../' : '') + 'notes.html';
     const p = make('p'); p.append(make('b', 'Your notes. '), 'They stay in this browser on this computer and are not sent to us. If other people use the computer too, download your notes and then delete them here.');
     row.append(dl, link, del, status); keep.append(p, row); document.querySelector('[data-keep]').replaceWith(keep);
     dl.addEventListener('click', () => { save(); download(t => { status.textContent = t; }); });

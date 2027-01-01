@@ -107,13 +107,13 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Analyse a collection</h1>
@@ -125,7 +125,17 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">A chatbot can count, sort and draw a large collection in a few minutes. This course is about the decisions in between. Who made the collection, what counts as a word, a name or a topic, and what does the result not say?</p>
 
   <h2 id="who">Who it is for</h2>
-  <p>The course is for students of the humanities and social sciences who have never written a program. You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID), a browser and some paper. It helps if you know the unit <a href="analyse.html">Analyse</a>, but every session also works on its own. Like the units, it works together or alone, and on the page or in a document.</p>
+  <p>The course is for students of the humanities and social sciences who have never written a program. You need a chatbot, a browser and some paper. It helps if you know the unit <a href="../analyse.html">Analyse</a>, but every session also works on its own. Like the units, it works together or alone, and on the page or in a document.</p>
+
+  <h2 id="chatbot">Which chatbot?</h2>
+  <p>At the University of Amsterdam, use <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). If you study or work somewhere else, use the chatbot of your own university. Many have <b>Copilot</b>, which you can use too. Where a page says “UvA AI Chat”, read it as your own chatbot. It has to do three things.</p>
+  <ul>
+    <li><b>Run a program on a table.</b> In sessions 1, 2, 3 and 5 and for the word list in session 6, it writes a program and runs it. In sessions 1, 2 and 3 you attach a CSV file.</li>
+    <li><b>Read a long text in one message.</b> You need this in sessions 4 and 6.</li>
+    <li><b>Look at pictures.</b> You need this in session 7.</li>
+  </ul>
+  <p>If yours cannot do one of them, leave out that session. Our tests were with Claude Sonnet 5.5 in UvA AI Chat, so your answers will differ from ours. This is a good thing to talk about.</p>
+  <p>If you would like to have all files and prompts in one folder on your computer, for Copilot or a similar program, see <a href="folder.html">Work in a folder on your own computer</a>.</p>
 
   <h2 id="collection">The collection</h2>
   <p>In a <b>hearing</b>, members of the Congress of the United States ask guests about a subject. We collected 20 hearings about computers, from a hearing on automation in 1955 to one on artificial intelligence in 2023. The table has 1,129 rows, and each row is a part of what one person said, with the year, the name, the role and the group of the speaker.</p>
@@ -149,52 +159,52 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <h3>1. The collection</h3>
     <p><b>Who was invited to speak, and who is missing?</b></p>
     <p>Sort ten speakers into groups, let the chatbot count all of them, and ask who made the table.</p>
-    <p><a class="try primary" href="course-collection.html" aria-label="Open session 1, The collection">Open session 1</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="collection.html" aria-label="Open session 1, The collection">Open session 1</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-words.svg" width="360" height="200" alt="" loading="lazy">
     <h3>2. Words over time</h3>
     <p><b>What do we call people when we talk about computers?</b></p>
     <p>Follow three words, worker, citizen and consumer, through the hearings of almost seventy years.</p>
-    <p><a class="try primary" href="course-words.html" aria-label="Open session 2, Words over time">Open session 2</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="words.html" aria-label="Open session 2, Words over time">Open session 2</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-topics.svg" width="360" height="200" alt="" loading="lazy">
     <h3>3. Topics, critically</h3>
     <p><b>What does a topic model find, and who decided how it looks?</b></p>
     <p>Ask for the topics of a book of 1918, and find out why the first result is poor.</p>
-    <p><a class="try primary" href="course-topics.html" aria-label="Open session 3, Topics, critically">Open session 3</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="topics.html" aria-label="Open session 3, Topics, critically">Open session 3</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-names.svg" width="360" height="200" alt="" loading="lazy">
     <h3>4. People and places</h3>
     <p><b>Who gets a name, and who stays “the consumer”?</b></p>
     <p>Let the chatbot read four hearings and write down every name.</p>
-    <p><a class="try primary" href="course-names.html" aria-label="Open session 4, People and places">Open session 4</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="names.html" aria-label="Open session 4, People and places">Open session 4</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-networks.svg" width="360" height="200" alt="" loading="lazy">
     <h3>5. Networks</h3>
     <p><b>What does a line between two names mean?</b></p>
     <p>Draw a network on paper, let the chatbot draw a larger one, and then change the rule.</p>
-    <p><a class="try primary" href="course-networks.html" aria-label="Open session 5, Networks">Open session 5</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="networks.html" aria-label="Open session 5, Networks">Open session 5</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-tone.svg" width="360" height="200" alt="" loading="lazy">
     <h3>6. Tone</h3>
     <p><b>Is this hope or fear, and who decides?</b></p>
     <p>Compare three readers of the same ten passages, a word list, a chatbot and yourself.</p>
-    <p><a class="try primary" href="course-tone.html" aria-label="Open session 6, Tone">Open session 6</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="tone.html" aria-label="Open session 6, Tone">Open session 6</a> <span class="small muted">90 minutes</span></p>
   </div>
   <div class="card">
     <img class="art" src="img/course-pictures.svg" width="360" height="200" alt="" loading="lazy">
     <h3>7. Pictures</h3>
     <p><b>How do people picture a thinking machine, and who stands next to it?</b></p>
     <p>Describe pictures from 1789 to 2024 before you read their titles.</p>
-    <p><a class="try primary" href="course-pictures.html" aria-label="Open session 7, Pictures">Open session 7</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="pictures.html" aria-label="Open session 7, Pictures">Open session 7</a> <span class="small muted">90 minutes</span></p>
   </div>
   </div>
-  <p>When you have finished, you can work on your own collection with <a href="own.html">a question of your own</a>.</p>
+  <p>When you have finished, you can work on your own collection with <a href="../own.html">a question of your own</a>.</p>
 
   <h2 id="lecturers">For lecturers</h2>
   <p><b>Order.</b> The sessions build on each other a little, but none of them needs another one. Session 5 can use the list of names from session 4, and it also has a list of its own. If you have less time, take sessions 1, 2 and 3. They show how a collection is made, how a chart can mislead and how much a method decides.</p>

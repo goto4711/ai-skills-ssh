@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Who stands next to the machine?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-pictures.svg" width="360" height="200" alt="Three pictures of machines in frames">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-tone.html">&larr; 6. Tone</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="own.html">Your own collection &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="tone.html">&larr; 6. Tone</a></span><span><a href="./">All seven sessions</a></span><span><a href="../own.html">Your own collection &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">For more than two hundred years, people have made pictures of machines that seem to think. In this session you describe some of them, first without their titles. Then you read what the archive says and ask who wrote it.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The pictures come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. The <a href="course.html#pictures">list with makers and licences</a> is on the page of the course, but it also gives away the titles.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The pictures come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. The <a href="./#pictures">list with makers and licences</a> is on the page of the course, but it also gives away the titles.</p>
 
   <h2>1. By hand, six pictures <span class="time">&middot; 25 minutes</span></h2>
   <p>Most of these 24 pictures show machines that calculate, play, move or seem to think. They are in the order of time, from 1789 to 2024. The titles are hidden, because you should look first.</p>
@@ -150,7 +150,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Take the first four of your six pictures, and the other two only if you have time. Save them with the link below each of them. The files have only numbers in their names, so that the name does not help the chatbot.</li>
     <li>Open a <b>new chat</b>, attach the pictures and send them with the prompt. Send <b>at most four</b> pictures in one message, and the others in a second one.</li>
     <li>Check the order first. In our test, the chatbot numbered three pictures in another order than their files. Correct the numbers if you have to.</li>
-    <li>Copy the lines into the box.</li>
+    <li>Copy the lines into the box. If you have two answers, put the second one below the first.</li>
   </ol>
   <div id="partbox" hidden><label for="part">Which pictures?</label><select id="part" data-nosave></select></div>
   <pre class="spec" id="picprompt" tabindex="0">I send you pictures of machines. In the order in which I attached them, they have these numbers: [NUMBERS].
@@ -199,6 +199,8 @@ Describe people with respect. Do not guess their name, their origin, their age o
   <div class="copyrow noprint"><button type="button" data-copy="titlea">Copy the prompt with the first title</button><span role="status"></span></div>
   <pre class="spec" id="titleb" tabindex="0">The archive gives this picture the title “Two of the ENIAC programmers”. Tell me in three sentences what the two people do and what their job is. Then say which part you see in the picture and which part you take from the title.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="titleb">Copy the prompt with the second title</button><span role="status"></span></div>
+  <div class="t"><label for="twotitles">What changed between the two answers, and what stayed the same</label>
+  <textarea id="twotitles" rows="2" autocomplete="off"></textarea></div>
 
   <h2>5. Two sentences <span class="time">&middot; 10 minutes</span></h2>
   <div class="t"><label for="yes">A sentence that the result supports</label>
@@ -239,10 +241,10 @@ Describe people with respect. Do not guess their name, their origin, their age o
   <div class="copyrow noprint"><button type="button" data-copy="prompt3">Copy the prompt</button><span role="status"></span></div>
 
   <h2>Your own collection</h2>
-  <p>You have now done seven small analyses with our material. <a href="own.html">Bringing it all together</a> helps you to plan a study with your own question and your own collection. Take the table maker from <a href="course-collection.html">session 1</a> with you.</p>
+  <p>You have now done seven small analyses with our material. <a href="../own.html">Bringing it all together</a> helps you to plan a study with your own question and your own collection. Take the table maker from <a href="collection.html">session 1</a> with you.</p>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-tone.html">&larr; 6. Tone</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="own.html">Your own collection &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="tone.html">&larr; 6. Tone</a></span><span><a href="./">All seven sessions</a></span><span><a href="../own.html">Your own collection &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

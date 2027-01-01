@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>Hope or fear?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-tone.svg" width="360" height="200" alt="Three readers look at the same page">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-networks.html">&larr; 5. Networks</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-pictures.html">7. Pictures &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="networks.html">&larr; 5. Networks</a></span><span><a href="./">All seven sessions</a></span><span><a href="pictures.html">7. Pictures &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">A text can sound full of hope or full of fear, and programs promise to measure this. In this session you decide first yourself. Then you meet two other readers, a list of words and a chatbot, and you ask why you do not agree.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) and paper.<span class="g"> Work in pairs.</span></p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and paper.<span class="g"> Work in pairs.</span></p>
 
   <h2>1. By hand, ten passages <span class="time">&middot; 20 minutes</span></h2>
   <p>People have spoken about computers with hope and with fear. Here are ten passages from hearings of the US Congress, which are meetings in which Congress asks guests about a subject. Does the speaker show <b>hope</b>, <b>fear</b> or <b>neither</b>, about computers or AI?</p>
@@ -155,7 +155,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h2>2. Ask two other readers <span class="time">&middot; 15 minutes</span></h2>
   <p>The second reader is a <b>word list</b>. It counts words of hope and words of fear, and the larger number wins. The third reader is the chatbot. Our prompt asks it to do both, first to count with a program and then to read.</p>
   <ol class="steps">
-    <li>Open a <b>new chat</b>. Copy the prompt and then the text, and put both into <b>one message</b>, the prompt first.</li>
+    <li>Open a <b>new chat</b>. Copy the prompt and paste it into the chat. Then copy the text and paste it below it. Send both as <b>one message</b>.</li>
     <li>Press “Show the word list and the three readers” below, and choose in the table what the chatbot decided in its own reading.</li>
   </ol>
   <pre class="spec" id="toneprompt" tabindex="0">Below are ten passages from hearings of the US Congress about computers, from 1966 to 2016. Every passage begins with its number.
@@ -232,7 +232,7 @@ Give me one table with the number, the two counts, the result of the word list, 
       <li>In passage 4 the words <i>bright</i> and <i>hope</i> are about the future of a young man who had entered the computers of others, and not about computers.</li>
       <li>In passage 5 both say hope. But the senator praises IBM because the company decided <b>not</b> to use something, and not to advertise on some websites. So his hope is about a company that sets itself a limit. Both readers give the label “hope”, and the label does not show this.</li>
       <li>The chatbot found passage 8 the hardest, because the speaker reports the fears of others and ends with a joke about a film.</li>
-      <li>Without <i>great</i> and <i>good</i>, the list changes its decision on passage 1, and it agrees with the chatbot on 6 of 10.</li>
+      <li>Without <i>great</i> and <i>good</i>, the list changes its decision on passage 1, and it agrees with the chatbot on 6 of 10. But passage 1 is then “neither” and still not “fear”, because the warning in it has no word from our list.</li>
     </ul>
   </details></div>
 
@@ -255,7 +255,7 @@ Give me one table with the number, the two counts, the result of the word list, 
   <div class="box"><b>Why.</b> A label for the tone of a text is a reading and not a measurement. If you compare several readers, you learn most from the passages on which they disagree, and something from those on which they agree for different reasons.</div>
 
   <h2>For your own collection</h2>
-  <p>Hope and fear are only one pair of words. For letters it may be trust and mistrust, and for theatre reviews comic and serious. Decide on ten passages yourself first. Then write your words into the brackets of this prompt and put your passages below it. <a href="answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
+  <p>Hope and fear are only one pair of words. For letters it may be trust and mistrust, and for theatre reviews comic and serious. Decide on ten passages yourself first. Then write your words into the brackets of this prompt and put your passages below it. <a href="../answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
   <pre class="spec" id="prompt2" tabindex="0">Below are passages from [WHAT YOUR TEXTS ARE]. Every passage begins with its number.
 
 Read every passage and decide whether its tone is [FIRST WORD, for example trust], [SECOND WORD, for example mistrust], both or neither. Do not use a program.
@@ -264,7 +264,7 @@ Give me one table with the number, your decision, the words in the passage that 
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-networks.html">&larr; 5. Networks</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-pictures.html">7. Pictures &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="networks.html">&larr; 5. Networks</a></span><span><a href="./">All seven sessions</a></span><span><a href="pictures.html">7. Pictures &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

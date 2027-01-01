@@ -107,14 +107,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .top h1 { font-size: 36px; }
   @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
 </style>
-<link rel="stylesheet" href="notes.css">
-<script src="notes.js"></script>
+<link rel="stylesheet" href="../notes.css">
+<script src="../notes.js"></script>
 <link rel="stylesheet" href="course.css">
 <script src="course.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Analyse a collection</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
   <h1>What does a line mean?</h1>
@@ -122,12 +122,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <img class="art" src="img/course-networks.svg" width="360" height="200" alt="Points that are connected by lines">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-names.html">&larr; 4. People and places</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-tone.html">6. Tone &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="names.html">&larr; 4. People and places</a></span><span><a href="./">All seven sessions</a></span><span><a href="tone.html">6. Tone &rarr;</a></span></nav>
 
   <div data-mode></div>
 
   <p class="lead">A network shows at once who stands in the middle and who stands at the edge. But somebody has decided when two names get a line. In this session you draw a small network by hand, let the chatbot draw a larger one, and then change the rule.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID), paper and a pen.<span class="g"> Work in pairs.</span> You can use your list of names from session 4 or take ours.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot, paper and a pen.<span class="g"> Work in pairs.</span> You can use your list of names from session 4 or take ours.</p>
 
   <h2>1. By hand, eight names <span class="time">&middot; 20 minutes</span></h2>
   <p>A <b>network</b> consists of points and lines. Here every point is a name, and a line connects two names that stand in the same turn of speech. A turn is what one person says before the next person speaks. These are three turns from a hearing of the US Congress about artificial intelligence, in 2016.</p>
@@ -140,14 +140,14 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Count the lines. Which name has the most?</li>
     <li><span class="g">Put your two drawings next to each other. They look different, but are they different networks?</span><span class="s">Draw the same network again and put the points in other places. Is it still the same network?</span></li>
   </ol>
-  <details><summary>What we counted</summary><p>There are 8 names and 9 lines. Elon Musk has 4 lines, because he is in two turns. He was not in the room. Two speakers mentioned him.</p></details>
+  <details><summary>What we counted</summary><p>There are 8 names and 9 lines. Elon Musk has 4 lines, because he is in two turns. He did not speak at the hearing himself. Two speakers only mentioned him.</p></details>
   <div class="t"><label for="expect">What does a line between two names tell us here, and what does it not tell us?</label>
   <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
   <h2>2. Ask for a network <span class="time">&middot; 10 minutes</span></h2>
   <ol class="steps">
-    <li>Put a list into the box. You can take our list of the hearing of 2016, with 36 lines, or your own list from <a href="course-names.html">session 4</a>.</li>
-    <li>Open a <b>new chat</b>. Copy the prompt, then copy the lines, and put both into <b>one message</b>, the prompt first.</li>
+    <li>Put a list into the box. You can take our list of the hearing of 2016, with 36 lines, or your own list from <a href="names.html">session 4</a>. If you have saved lines there, a second button appears below.</li>
+    <li>Open a <b>new chat</b>. Copy the prompt and paste it into the chat. Then copy the lines and paste them below it. Send both as <b>one message</b>.</li>
   </ol>
   <p><button type="button" class="ghost" id="ours">Take our list of 2016</button> <button type="button" class="ghost" id="mine" hidden>Take my list from session 4</button></p>
   <div class="input"><label for="lines">Lines with number; name; kind</label>
@@ -225,7 +225,7 @@ Draw the network with readable names. Then give me the number of names, the numb
   <div class="box"><b>Why.</b> The middle of a network looks like power. It may only show who was greeted, or how long a turn was. If you can say in one sentence what a line means, you can also say what the middle means.</div>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-names.html">&larr; 4. People and places</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-tone.html">6. Tone &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="names.html">&larr; 4. People and places</a></span><span><a href="./">All seven sessions</a></span><span><a href="tone.html">6. Tone &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>
