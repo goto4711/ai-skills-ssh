@@ -152,11 +152,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p><button type="button" class="ghost" id="ours">Take our list of 2016</button> <button type="button" class="ghost" id="mine" hidden>Take my list from session 4</button></p>
   <div class="input"><label for="lines">Lines with number; name; kind</label>
   <textarea id="lines" rows="6" autocomplete="off" spellcheck="false" data-quiet></textarea></div>
-  <pre class="spec" id="netprompt" tabindex="0">Below are lines from a hearing of the US Congress in 2016. Each line has the number of a turn of speech, a name and the kind of the name, with semicolons between them.
+  <pre class="spec" id="netprompt" tabindex="0">Below are lines from a hearing of the US Congress. Each line has the number of a turn of speech, a name and the kind of the name, with semicolons between them.
 
 Write and run a program that makes a network. Every name is one point. Two names have a line between them if they occur in the same turn. Two names have at most one line, even if they share several turns.
 
-Draw the network with readable names. Then give me the number of names, the number of lines, the five names with the most lines, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.</pre>
+Draw the network with readable names. Then give me the number of names, the number of lines, a table with the number of lines for each name, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="netprompt">1. Copy the prompt</button><button type="button" data-copy="copylines">2. Copy the lines</button><span role="status"></span></div>
   <pre id="copylines" hidden></pre>
 
@@ -183,9 +183,9 @@ Draw the network with readable names. Then give me the number of names, the numb
   <h2>4. Change the rule <span class="time">&middot; 20 minutes</span></h2>
   <p>The rule “in the same turn” was our decision. Change it with the fields above the drawing, one change at a time.</p>
   <ol class="steps">
-    <li><b>The next turn too.</b> Somebody answers in the next turn, so names there may belong together as well. How many lines are there now? Can you still read the drawing?</li>
+    <li><b>The next turn too.</b> Somebody answers in the next turn, so names there may belong together as well. Our text has only some of the turns, so this “next turn” is often not the next one in the room. How many lines are there now? Can you still read the drawing?</li>
     <li><b>The same speaker.</b> Now two names have a line if the same person says both, at any time. What does a line mean now?</li>
-    <li><b>The greetings.</b> Go back to the first rule. Two witnesses begin with “Chairman Cruz, Ranking Member Peters”. This is politeness. Leave these greetings out. What happens to Cruz and Peters?</li>
+    <li><b>The greetings.</b> Go back to the first rule. Two witnesses begin with “Chairman Cruz, Ranking Member Peters”. The ranking member is the leading member of the other party in the committee. These words are a polite greeting. Leave them out. What happens to Cruz and Peters?</li>
   </ol>
   <div class="t"><label for="change">Which change made the largest difference, and would we have seen it in the drawing of the chatbot?</label>
   <textarea id="change" rows="2" autocomplete="off"></textarea></div>
@@ -199,8 +199,8 @@ Draw the network with readable names. Then give me the number of names, the numb
     <ul>
       <li>Our list gives 25 names and 33 lines. The names with the most lines are JPL 7, Cruz 6, NASA 6, Peters 6. Without a line are Brockman, Carnegie Mellon, Chien, Daines and Henry Ford.</li>
       <li>In our test on 1 January 2027, the chatbot had the same numbers. It also explained well what a line does not mean.</li>
-      <li>With the next turn too, there are 78 lines. Every second turn of the hearing is missing in our text, so the “next turn” is not really the next one in the room.</li>
-      <li>With the same speaker, there are 64 lines, and Cruz and Peters come first, with 10 each. Ted Cruz chaired the hearing, and Gary Peters was the leading member of the other party. But this is not why they are in the middle. They are there because others greeted them.</li>
+      <li>With the next turn too, there are 78 lines. Our table has only a part of the turns of the hearing, and our text takes only every second row of it. So the “next turn” is often not the next one in the room.</li>
+      <li>With the same speaker, there are 64 lines, and Cruz and Peters come first, with 10 each. Ted Cruz chaired the hearing, and Gary Peters was the leading member of the other party. They have so many lines because two witnesses greeted them in turns with many other names. In these turns nobody says anything else about them.</li>
       <li>Without the greetings, Cruz and Peters are not in the network at all. 23 names and 22 lines remain, and the names with the most lines are JPL 5, OSTP 5.</li>
       <li>One sentence that the result supports: “In these turns, JPL is mentioned together with more names than any other.” One that it does not support: “JPL has the most influence in the field.”</li>
     </ul>

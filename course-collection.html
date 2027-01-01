@@ -131,7 +131,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <h2>1. By hand, ten guests <span class="time">&middot; 20 minutes</span></h2>
   <p>In the last seventy years, the Congress of the United States has often asked people to come and speak about computers. Such a meeting is called a <b>hearing</b>. Members of Congress ask questions, and <b>witnesses</b> answer them. Witnesses are the guests, for example the head of a company or a professor. We made a table from 20 of these hearings, from 1955 to 2023.</p>
-  <p>Here are ten of the guests. Which group would you put them in?</p>
+  <p>Here are ten of the guests. Which group would you put them in? “Civil society” means associations and other groups of citizens that are not a part of the government and do not work for profit.</p>
   <ol class="steps">
     <li><span class="g">Each of you chooses a group for five people. Then look at all ten together, and agree on one group for each person.</span><span class="s">Choose a group for each person. Note for whom a second group would also be right.</span></li>
     <li>Press the button to see what we chose.</li>
@@ -172,7 +172,7 @@ Use every row, and do not correct anything in the table. At the end, tell me in 
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
 
   <h2>3. Test it <span class="time">&middot; 20 minutes</span></h2>
-  <p>We cannot check all the numbers, but we can check a few for which we know the right answer. Two tests are enough here.</p>
+  <p>We cannot check all the numbers, but we can check a few for which we know the right answer. Two tests are enough here, and then there is one question.</p>
   <ol class="steps">
     <li><b>The number of rows.</b> The table has 1,129 rows, without the line with the names of the columns. Did the chatbot find the same number?</li>
     <li><b>One hearing, counted by hand.</b> Open the hearing of 1993 below and count how often each group speaks.<span class="g"> One of you reads, and the other one makes the marks.</span><span class="s"> Make a mark on paper for each row.</span> Compare your numbers with the line for 1993 in the table of the chatbot.</li>
@@ -190,12 +190,12 @@ Use every row, and do not correct anything in the table. At the end, tell me in 
   <p>The groups are not in the minutes of the hearings. We made them, and another person would make others. What happens to the result if we change only one of them?</p>
   <ol class="steps">
     <li>Send the prompt in the same chat. Then make the same change with the fields below the prompt, and compare.</li>
-    <li>Now go back and change only what counts, from every turn to every person. Which group becomes smaller?</li>
+    <li>Now choose “no group” again and change only what counts, from every turn to every person. All the numbers become smaller. Does the order of the groups change too?</li>
     <li>Which group would you divide into two? Think of the group “company”, for example.</li>
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Count again with the same table, but with one change. Put the group “union” into the group “civil society”. Change nothing else.
 
-Show me the new table with one line for each year, and tell me in one sentence what I can no longer see in it.</pre>
+Show me the new table with one line for each year and a last line with the sum of all years, and tell me in one sentence what I can no longer see in it.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <p data-open><button type="button" class="plain">Open the table</button> <span class="small muted" role="status"></span></p>
   <div id="groupbox" hidden>
@@ -208,9 +208,9 @@ Show me the new table with one line for each year, and tell me in one sentence w
   <h3>Who decided?</h3>
   <p>Before anybody counted, we had already decided a lot.</p>
   <ul>
-    <li><b>The hearings.</b> We chose 20 out of thousands. All of them are about computers, data or AI, and we could find their text on the web.</li>
+    <li><b>The hearings.</b> We chose 20 out of thousands. Nearly all of them are about computers, robots, data or AI. The one of 1975 is about surveillance, for example listening to telephone calls. We could find the text of all of them on the web.</li>
     <li><b>The rows.</b> We kept only turns of speech with about 30 words or more, and we cut long ones after about 170 words. A short “No, sir” is therefore missing.</li>
-    <li><b>The choice.</b> From each hearing we took about 60 turns at equal distances, so most of what was said is not in the table.</li>
+    <li><b>The choice.</b> From most hearings we took about 60 turns at equal distances. Three hearings, of 1993, 2007 and 2016, have fewer than 50 rows. Most of what was said is not in the table.</li>
     <li><b>The paper.</b> Witnesses often hand in a printed statement. We left these statements out, because nobody spoke them.</li>
     <li><b>The groups.</b> We gave every speaker one group, and nobody can have two.</li>
   </ul>
