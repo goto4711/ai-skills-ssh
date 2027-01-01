@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics, critically: What is a topic, and who made it?</title>
+<meta name="description" content="What does a topic model find, and who decided how it looks?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<link rel="stylesheet" href="course.css">
+<script src="course.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>What is a topic, and who made it?</h1>
+  <p class="sub">Analyse a collection &middot; Session 3, Topics, critically &middot; <span class="g">90 minutes</span><span class="s">for one person</span></p>
+  </div>
+  <img class="art" src="img/course-topics.svg" width="360" height="200" alt="Loose words are sorted into three groups">
+  </div>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-words.html">&larr; 2. Words over time</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-names.html">4. People and places &rarr;</a></span></nav>
+
+  <div data-mode></div>
+
+  <p class="lead">A topic model promises to tell us what a large collection is about. In this session you sort some passages by hand, ask the chatbot for topics and find out why the first ones are poor. Then you change one setting and look at what happens.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The book is the one from the unit <a href="analyse.html">Analyse</a>, from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>, but you do not need to know it.</p>
+
+  <h2>1. By hand, twelve passages <span class="time">&middot; 20 minutes</span></h2>
+  <p>The book <i>War Libraries and Allied Studies</i> by Theodore Wesley Koch (New York, 1918) is about books for soldiers in the First World War. Here are twelve short passages from it.</p>
+  <ol class="read" data-quote style="list-style:decimal;padding-left:28px">
+    <li>In moments of monotony, stress, grief or hope the soldier&#x27;s thoughts and emotions often find relieved expression in singing. And the content of the song is of little moment; the encouragement and soothing calm come from the mere fact that he is singing.</li>
+    <li>You say that, during the last six or eight months, your correspondence with Holland has suffered great delay. Lord Robert Cecil&#x27;s statement was intended as an assurance that the postal censorship had been perfecting its organization, and that, from the time at which he spoke, Americans could be confident that their letters would suffer only slight delay owing to detention by the censors.</li>
+    <li>The circulating library at Ruhleben now numbers eight thousand volumes and there is a reference collection of two thousand volumes.</li>
+    <li>Many of the men who in the ordinary course of life would read but little good literature are now, because of the handicap of their blindness, beginning to read some of the best authors. As a compensation for their loss of sight they are being introduced to the joys of good reading and are being re-educated along new lines.</li>
+    <li>During the Civil War, a visitor at a military hospital in Washington, heard an occupant of one of the beds laughing and talking about President Lincoln, who had been there a short time before and had gladdened the wounded with some of his stories.</li>
+    <li>After the death of Andreas the library was neglected until the beginning of the 18th century.</li>
+    <li>When the men sing among the shell holes they seem to prefer a song with patriotic flavor which burlesques their own heroism.</li>
+    <li>The object of the Censorship is to prevent the enemy from making use of indiscretions, to which experience shows the best intentioned persons are liable.</li>
+    <li>The aim of the organization is to provide every prisoner with exactly the book or books he may desire or need, on any subject or in any language.</li>
+    <li>Of the subjects taught, typewriting and stenography are the most popular as well as the most necessary, for it is through these two branches primarily that the blind soldier is able to be reunited with the seeing world.</li>
+    <li>It is incredible that they should have proposed to carry off a library of more than 300,000 volumes within four hours!</li>
+    <li>The wants of prisoners can be supplied nearly always if their relatives will communicate with Sir Alfred Davies at the Board of Education Offices, South Kensington.</li>
+  </ol>
+  <ol class="steps">
+    <li><span class="g">Sort the passages into piles that belong together. Each of you does this alone first. Then compare your piles.</span><span class="s">Sort the passages into piles that belong together. Then do it a second time with one pile fewer.</span></li>
+    <li>Give each pile a name. Is there a passage that belongs to two piles?</li>
+  </ol>
+  <div class="t"><label for="expect"><span class="g">Our</span><span class="s">My</span> piles, with the numbers of the passages and a name for each pile</label>
+  <textarea id="expect" rows="3" autocomplete="off"></textarea></div>
+
+  <h2>2. Ask for topics <span class="time">&middot; 20 minutes</span></h2>
+  <p>A <b>topic model</b> is a program that looks for words that often stand together in the same passages. Such a group of words is called a <b>topic</b>. The program does not know what the words mean, and it does not give the topic a name.</p>
+  <h3>Somebody already decided</h3>
+  <p>We first asked the chatbot for a topic model without saying how. It wrote a long program, and after more than 15 minutes the program was still running, so we stopped it. This is what it had decided, in plain words.</p>
+  <ul>
+    <li><b>Words to leave out.</b> It left out about 50 words next to the usual small words, among them <i>library</i>, <i>book</i>, <i>reading</i>, <i>soldier</i>, <i>man</i>, <i>camp</i> and <i>home</i>. It kept <i>war</i>.</li>
+    <li><b>The number of topics.</b> It wanted to try 6, 7, 8, 9 and 10 topics and keep the best.</li>
+    <li><b>The start.</b> A topic model begins by chance, so it wanted to try four different starts for each number.</li>
+    <li><b>The rounds.</b> The program goes through the whole book again and again, and here it wanted to do so 200 times.</li>
+    <li><b>What “best” means.</b> It took the result in which the strongest words of a topic stand together most often. This is called coherence. Nobody had asked for it.</li>
+  </ul>
+  <p>None of these decisions is wrong, but each of them changes the result. Please do not start this long version yourselves.</p>
+  <h3>The short version</h3>
+  <ol class="steps">
+    <li>Download the book as a table with 542 passages. <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></li>
+    <li>Open a <b>new chat</b>, attach the file and send it with the prompt. The answer takes about one minute.</li>
+    <li>Give each topic a name <span class="g">together, before you ask anybody else</span><span class="s">before you read on</span>. If you cannot find a name, write down why.</li>
+  </ol>
+  <pre class="spec" id="firstprompt" tabindex="0">The table has passages from a book of 1918. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: 6 topics, random start 1, and only the usual English small words left out. Do not try other settings, and do not compare models.
+
+For each topic, give me the ten strongest words, and then a table with the share of each topic in each chapter. Do not give the topics names. At the end, list everything else that you decided.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="firstprompt">Copy the prompt</button><span role="status"></span></div>
+  <div class="t"><label for="names"><span class="g">Our</span><span class="s">My</span> names for the topics, or why there is no name</label>
+  <textarea id="names" rows="3" autocomplete="off"></textarea></div>
+
+  <h2>3. Test them <span class="time">&middot; 15 minutes</span></h2>
+  <p>There is no right answer for the topics of a book. We can still test whether the topics say something about it.</p>
+  <ol class="steps">
+    <li><b>Read.</b> Ask for the strongest passages with the prompt below. Choose two topics, type the numbers of their passages into the field and read them. Look for a passage that does <b>not</b> fit the name that you gave.</li>
+    <li><b>Look for the reason.</b> The first topics of our test were poor, and yours may be too. The same words come back in almost all of them. Go to the end of the first answer and read the list of what the chatbot decided. Which decision could be the reason?</li>
+    <li><b>Ask at last.</b> Now ask the chatbot for names, and compare them with yours. Did it read the passages, or only the ten words?</li>
+  </ol>
+  <pre class="spec" id="prompt2" tabindex="0">For each topic, give me the numbers (id) of the three passages in which it is strongest, with the share of the topic in each of them. Use the result that you have, and do not calculate the topics again.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
+  <label for="passage">Read a passage (number)</label><input type="text" inputmode="numeric" id="passage" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="passagetext" aria-live="polite"></p>
+  <details><summary>Something to know about the table of chapters</summary><p>The chatbot calculated the share of a topic in a chapter as the average of its passages. In our test, topic 4 was the strongest in most chapters, and in chapter 1 it had 68%. A topic that is strong everywhere says little about any chapter.</p></details>
+
+  <h2>4. Change one setting <span class="time">&middot; 20 minutes</span></h2>
+  <p><span class="g">Each pair changes <b>one</b> setting, and every pair takes another one.</span><span class="s">Change <b>one</b> setting, and later another one.</span> The page writes the prompt for you. Send it in a new chat with the same file.</p>
+  <div class="pair2">
+  <div><label for="common">Words in more than a fifth of the passages</label><select id="common" data-quiet><option value="">keep them</option><option value="1">leave them out</option></select></div>
+  <div><label for="rounds">How many rounds?</label><select id="rounds" data-quiet><option value="">do not say it</option><option value="10">10</option><option value="50">50</option><option value="200">200</option></select></div>
+  <div><label for="k">How many topics?</label><select id="k" data-quiet><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>
+  <div><label for="seed">Random start</label><select id="seed" data-quiet><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div>
+  </div>
+  <p class="said" id="settingsay" role="status"></p>
+  <pre class="spec" id="topicprompt" tabindex="0"></pre>
+  <div class="copyrow noprint"><button type="button" data-copy="topicprompt">Copy the prompt with these settings</button><span role="status"></span></div>
+  <p><button type="button" class="ghost" id="firstsettings">Back to the first settings</button></p>
+  <ol class="steps">
+    <li>Compare the new topics with the first ones. Which topic is still there, and which one is gone?</li>
+    <li>Can you name more topics now than before?</li>
+    <li><span class="g">Ask a pair with another setting what it found. Which setting made the largest difference?</span><span class="s">Try a second setting. Which one made the larger difference?</span></li>
+  </ol>
+  <details><summary>And how much energy does it need?</summary><p>UvA AI Chat shows an estimate of the energy for a chat. Compare the number for your first prompt and for this one. One careful prompt with settings ran for about a minute, and the prompt without settings for more than 15.</p></details>
+
+  <h2>5. Two sentences <span class="time">&middot; 5 minutes</span></h2>
+  <div class="t"><label for="yes">A sentence that the result supports</label>
+  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
+  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="no"><details><summary>What we found</summary>
+    <ul>
+      <li>These were our first topics, with 6 topics and start 1. <ol><li>read, university, said, time, reading, mr, library, books, war, english</li><li>university, louvain, great, library, way, work, camp, english, volumes, prisoners</li><li>library, books, camp, university, life, soldier, hospital, work, book, french</li><li>books, men, camp, library, war, book, work, service, reading, soldiers</li><li>books, library, read, man, men, camp, soldier, french, sing, singing</li><li>books, men, read, war, american, time, book, home, british, sent</li></ol></li>
+      <li>The word <i>books</i> is in 5 of the 6. The chatbot had no limit for frequent words, kept 8,159 different words and did only 10 rounds. It also wrote that it had not checked whether the result was stable.</li>
+      <li>We ran the same program on our own computer with one setting changed. With 200 rounds instead of 10, 48 of the 60 words were still in the same topic. <i>Censorship</i> and <i>singing</i> came in, but the large topic with <i>books, men, camp, library</i> stayed. More work does not repair the list of words.</li>
+      <li>Without the words in more than a fifth of the passages, the topics were these. <ol><li>university, louvain, volumes, service, france, hospitals, life, great, new, said</li><li>great, soldiers, new, british, did, like, soldier, american, letter, magazines</li><li>french, american, english, said, sent, hospital, prisoners, mr, libraries, volumes</li><li>home, soldiers, letters, german, little, said, good, old, singing, great</li><li>man, new, old, given, camps, service, librarian, asked, good, soldiers</li><li>soldier, magazines, hospital, british, sent, asked, mails, camps, said, librarian</li></ol> The first one is strongest in the chapter about the University of Louvain, with 50%. Words such as <i>said</i> and <i>new</i> still make other topics hard to name.</li>
+      <li>With start 2 and everything else as before, the strongest words of the first topic were <i>books, library, war, camp, men</i>. The number of a topic means nothing, and topic 1 is another one after each start.</li>
+      <li>The page of the unit <a href="analyse.html">Analyse</a> finds clearer topics in the same book. It leaves out rare words and frequent words, counts <i>letter</i> and <i>letters</i> as one word, and does 800 rounds. But its list of small words also hides the word <i>men</i>, in a book about soldiers.</li>
+    </ul>
+  </details></div>
+
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time">&middot; 10 minutes</span></h2>
+  <p class="g">Each pair reads out its clearest topic and its poorest one, and says which setting it had. The others guess the chapter.</p>
+  <p class="s">Look at your clearest topic and your poorest one again.</p>
+  <ul>
+    <li>Who found the topics, the program, the chatbot or you?</li>
+    <li>What would you have to write below such a table, so that somebody else gets the same one?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A topic looks as if the book had told us what it is about. In fact somebody chose the number, the words to leave out and the start, and then a reader gave it a name. The name is your work, and you can only defend it with passages that you have read.</div>
+
+  <h2>If you have time, the hearings</h2>
+  <p>Do the same with the table of sessions 1 and 2. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a> People speak here, so you will meet words such as <i>think</i>, <i>thank</i> and <i>going</i>. Which words of spoken language would you leave out, and what would you lose?</p>
+  <pre class="spec" id="prompt3" tabindex="0">The table has turns of speech from hearings of the US Congress about computers, from 1955 to 2023. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: 6 topics, random start 1, and only the usual English small words left out, together with all words that occur in more than a fifth of the rows. Do not try other settings, and do not compare models.
+
+For each topic, give me the ten strongest words, and then a table with the share of each topic in each year. Do not give the topics names. At the end, list everything else that you decided.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt3">Copy the prompt</button><span role="status"></span></div>
+  <details>
+    <summary>What research says</summary>
+    <p>Benjamin Schmidt warns that we easily trust a topic too much. We see a list of ten words and give it a name, although the topic may mean something else in another part of the texts. He therefore suggests looking at the single words again (<a href="https://journalofdigitalhumanities.org/2-1/words-alone-by-benjamin-m-schmidt/" target="_blank" rel="noopener">Schmidt 2012</a>).</p>
+  </details>
+
+  <div data-keep></div>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-words.html">&larr; 2. Words over time</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-names.html">4. People and places &rarr;</a></span></nav>
+
+  <p class="small muted">Draft, January 2027.</p>
+</div>
+<script>
+{
+  const page = Course.topics();
+  Notes.start({ unit: 'course-topics', title: 'Topics, critically', parts: {} });
+  if (page && page.start) page.start();
+  Course.copies();
+}
+</script>
+</body>
+</html>

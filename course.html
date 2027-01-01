@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse a collection</title>
+<meta name="description" content="A course in seven sessions for the humanities and social sciences">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>Analyse a collection</h1>
+  <p class="sub">A course in seven sessions of 90 minutes &middot; <a href="https://deep-culture.org/" target="_blank" rel="noopener">Deep Culture project</a>, University of Amsterdam</p>
+  </div>
+  <img class="art" src="img/course.svg" width="360" height="200" alt="Three people speak at a long table, and bars rise next to them">
+  </div>
+
+  <p class="lead">A chatbot can count, sort and draw a large collection in a few minutes. This course is about the decisions in between. Who made the collection, what counts as a word, a name or a topic, and what does the result not say?</p>
+
+  <h2 id="who">Who it is for</h2>
+  <p>The course is for students of the humanities and social sciences who have never written a program. You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID), a browser and some paper. It helps if you know the unit <a href="analyse.html">Analyse</a>, but every session also works on its own. Like the units, it works together or alone, and on the page or in a document.</p>
+
+  <h2 id="collection">The collection</h2>
+  <p>In a <b>hearing</b>, members of the Congress of the United States ask guests about a subject. We collected 20 hearings about computers, from a hearing on automation in 1955 to one on artificial intelligence in 2023. The table has 1,129 rows, and each row is a part of what one person said, with the year, the name, the role and the group of the speaker.</p>
+  <p>We chose this material because people argue in it about the same questions for almost seventy years. Does the machine take our work? Who may know what about us? It is also a one-sided collection. It shows one country, and only people who were invited. Session 1 begins with this. Session 3 uses a book of 1918 from the unit <i>Analyse</i>, and session 7 uses 24 pictures of machines.</p>
+  <p><a class="try" href="data/hearings.csv" download>Download hearings.csv</a> <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></p>
+
+  <h2 id="steps">The five steps of every session</h2>
+  <ol class="steps">
+    <li><b>By hand.</b> You do a small piece yourself and write down what you expect.</li>
+    <li><b>Ask.</b> You ask the chatbot for a program that counts. In sessions 4, 6 and 7 you ask it to read or to look.</li>
+    <li><b>Test.</b> You check the answer at a place where you know what is right.</li>
+    <li><b>Change one setting.</b> You see how much of the result depends on a decision.</li>
+    <li><b>Two sentences.</b> You write one sentence that the result supports, and one that it does not support.</li>
+  </ol>
+  <p>At the end the whole class compares what it found. You write down your own doubts <b>before</b> you ask the chatbot for the weak points of its answer. It is good at this, and if you ask first, you only copy its doubts.</p>
+
+  <h2 id="sessions">Seven sessions</h2>
+  <div class="cards">
+  <div class="card">
+    <img class="art" src="img/course-collection.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>1. The collection</h3>
+    <p><b>Who was invited to speak, and who is missing?</b></p>
+    <p>Sort ten speakers into groups, let the chatbot count all of them, and ask who made the table.</p>
+    <p><a class="try primary" href="course-collection.html" aria-label="Open session 1, The collection">Open session 1</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-words.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>2. Words over time</h3>
+    <p><b>What do we call people when we talk about computers?</b></p>
+    <p>Follow three words, worker, citizen and consumer, through the hearings of almost seventy years.</p>
+    <p><a class="try primary" href="course-words.html" aria-label="Open session 2, Words over time">Open session 2</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-topics.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>3. Topics, critically</h3>
+    <p><b>What does a topic model find, and who decided how it looks?</b></p>
+    <p>Ask for the topics of a book of 1918, and find out why the first result is poor.</p>
+    <p><a class="try primary" href="course-topics.html" aria-label="Open session 3, Topics, critically">Open session 3</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-names.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>4. People and places</h3>
+    <p><b>Who gets a name, and who stays “the consumer”?</b></p>
+    <p>Let the chatbot read four hearings and write down every name.</p>
+    <p><a class="try primary" href="course-names.html" aria-label="Open session 4, People and places">Open session 4</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-networks.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>5. Networks</h3>
+    <p><b>What does a line between two names mean?</b></p>
+    <p>Draw a network on paper, let the chatbot draw a larger one, and then change the rule.</p>
+    <p><a class="try primary" href="course-networks.html" aria-label="Open session 5, Networks">Open session 5</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-tone.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>6. Tone</h3>
+    <p><b>Is this hope or fear, and who decides?</b></p>
+    <p>Compare three readers of the same ten passages, a word list, a chatbot and yourself.</p>
+    <p><a class="try primary" href="course-tone.html" aria-label="Open session 6, Tone">Open session 6</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/course-pictures.svg" width="360" height="200" alt="" loading="lazy">
+    <h3>7. Pictures</h3>
+    <p><b>How do people picture a thinking machine, and who stands next to it?</b></p>
+    <p>Describe pictures from 1789 to 2024 before you read their titles.</p>
+    <p><a class="try primary" href="course-pictures.html" aria-label="Open session 7, Pictures">Open session 7</a> <span class="small muted">90 minutes</span></p>
+  </div>
+  </div>
+  <p>When you have finished, you can work on your own collection with <a href="own.html">a question of your own</a>.</p>
+
+  <h2 id="lecturers">For lecturers</h2>
+  <p><b>Order.</b> The sessions build on each other a little, but none of them needs another one. Session 5 can use the list of names from session 4, and it also has a list of its own. If you have less time, take sessions 1, 2 and 3. They show how a collection is made, how a chart can mislead and how much a method decides.</p>
+  <p><b>Groups.</b> Students work in pairs. Session 4 needs four groups, one for each hearing, with one or more pairs in each. In session 3 every pair changes another setting. The steps of each session add up to 90 minutes, without a break.</p>
+  <p><b><a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a>.</b> In our tests it read tables in the format CSV but did not accept zip files. Sessions 1, 2 and 3 use a table as an attached file. Sessions 4 and 6 use text that students paste into the chat, and session 7 uses pictures, at most four in one message. In session 5 students paste a list. When we attached a file in session 4, the chatbot wrote one program after the other and did not finish.</p>
+  <p><b>Topics.</b> With our settings, a topic model takes about one minute. Without settings, it was still running after 15 minutes. Please make sure that not all pairs start it with open settings at the same time.</p>
+  <p><b>Tests.</b> We tested the chatbot on 1 January 2027 with an earlier table of 18 hearings. The table has changed a little since then, and some prompts are new. Try the prompts yourself in the week before the session, because the chatbot changes too.</p>
+  <p><b>Language.</b> The speakers use the words of their time, and some older scans still have mistakes. Session 6 has a passage about crime with computers and one about the police state. Session 7 asks students to describe people, so please talk about respectful descriptions before you begin.</p>
+  <p><b>Worksheets.</b> These are the worksheets for groups: <a href="worksheets/course-collection.docx">The collection</a>, <a href="worksheets/course-words.docx">Words over time</a>, <a href="worksheets/course-topics.docx">Topics, critically</a>, <a href="worksheets/course-names.docx">People and places</a>, <a href="worksheets/course-networks.docx">Networks</a>, <a href="worksheets/course-tone.docx">Tone</a> and <a href="worksheets/course-pictures.docx">Pictures</a>. Each session also has one for a person alone, which you find when you choose “Alone” and “In a document” at the top of its page.</p>
+
+  <h2 id="rights">Sources and rights</h2>
+  <p>Works of the government of the United States are in the public domain in the United States (17 U.S.C. § 105). Before you teach with this material, please check what this means for the words of witnesses, who do not work for the government, and for use outside the United States.</p>
+  <h3>The 20 hearings</h3>
+  <ol class="sources">
+    <li>1955, <a href="https://archive.org/details/congress-automation-and-technological-change" target="_blank" rel="noopener">Automation and Technological Change</a> (58 rows, Internet Archive)</li>
+    <li>1966, <a href="https://archive.org/details/U.S.House1966TheComputerAndInvasionOfPrivacy" target="_blank" rel="noopener">The Computer and Invasion of Privacy</a> (58 rows, Internet Archive)</li>
+    <li>1974, <a href="https://archive.org/details/criminaljusticed01unit" target="_blank" rel="noopener">Criminal Justice Data Banks</a> (59 rows, Internet Archive)</li>
+    <li>1975, <a href="https://archive.org/details/surveillancehear01unit" target="_blank" rel="noopener">Surveillance</a> (60 rows, Internet Archive)</li>
+    <li>1977, <a href="https://archive.org/details/micro_IA41153748_0481" target="_blank" rel="noopener">Computers and the Learning Society</a> (58 rows, Internet Archive)</li>
+    <li>1982, <a href="https://archive.org/details/micro_IA41152659_0065" target="_blank" rel="noopener">Robotics</a> (59 rows, Internet Archive)</li>
+    <li>1983, <a href="https://archive.org/details/micro_IA41152844_0168" target="_blank" rel="noopener">Impact of Robots and Computers on the Work Force</a> (58 rows, Internet Archive)</li>
+    <li>1983, <a href="https://archive.org/details/micro_IA41152844_0074" target="_blank" rel="noopener">Computer and Communications Security and Privacy</a> (60 rows, Internet Archive)</li>
+    <li>1988, <a href="https://archive.org/details/micro_IA41152637_1265" target="_blank" rel="noopener">Computer Networks and High Performance Computing</a> (59 rows, Internet Archive)</li>
+    <li>1993, <a href="https://archive.org/details/privacyforconsum00unit" target="_blank" rel="noopener">The Privacy for Consumers and Workers Act</a> (41 rows, Internet Archive)</li>
+    <li>1994, <a href="https://archive.org/details/internetaccesshe00unit" target="_blank" rel="noopener">Internet Access</a> (59 rows, Internet Archive)</li>
+    <li>1995, <a href="https://archive.org/details/cyberpornprotect00unit" target="_blank" rel="noopener">Cyberporn: Protecting Our Children</a> (59 rows, Internet Archive)</li>
+    <li>1999, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-106shrg68199" target="_blank" rel="noopener">Privacy in the Digital Age</a> (60 rows, Internet Archive)</li>
+    <li>2003, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-108hhrg87229" target="_blank" rel="noopener">Data Mining</a> (60 rows, Internet Archive)</li>
+    <li>2007, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-110shrg39015" target="_blank" rel="noopener">The Google-DoubleClick Merger</a> (42 rows, Internet Archive)</li>
+    <li>2012, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-112shrg86599" target="_blank" rel="noopener">Facial Recognition Technology</a> (60 rows, Internet Archive)</li>
+    <li>2013, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-113shrg95838" target="_blank" rel="noopener">What Information Do Data Brokers Have on Consumers?</a> (56 rows, Internet Archive)</li>
+    <li>2016, <a href="https://archive.org/details/gov.gpo.fdsys.CHRG-114shrg24175" target="_blank" rel="noopener">The Dawn of Artificial Intelligence</a> (49 rows, Internet Archive)</li>
+    <li>2018, <a href="https://www.govinfo.gov/content/pkg/CHRG-115hhrg30956/html/CHRG-115hhrg30956.htm" target="_blank" rel="noopener">Facebook: Transparency and Use of Consumer Data</a> (58 rows, govinfo)</li>
+    <li>2023, <a href="https://www.govinfo.gov/content/pkg/CHRG-118shrg52706/html/CHRG-118shrg52706.htm" target="_blank" rel="noopener">Oversight of A.I.: Rules for Artificial Intelligence</a> (56 rows, govinfo)</li>
+  </ol>
+  <p>The transcripts are from the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a> and from <a href="https://www.govinfo.gov/" target="_blank" rel="noopener">govinfo.gov</a>, the website for publications of the US government. We chose the rows, corrected clear mistakes of the scans and added the role and the group of the speakers.</p>
+  <h3>The book</h3>
+  <p>Theodore Wesley Koch, <i>War Libraries and Allied Studies</i> (New York, 1918), from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>. We divided it into 542 passages.</p>
+  <h3 id="pictures">The 24 pictures</h3>
+  <p>If you want to do session 7, do it before you read this list. All pictures are from Wikimedia Commons, and we made them smaller.</p>
+  <details><summary>Show the list with titles, makers and licences</summary>
+  <ol class="sources">
+    <li><a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_1.jpg" target="_blank" rel="noopener">The chess Turk, a chess machine with a person hidden inside</a>, 1789. Joseph Racknitz. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg" target="_blank" rel="noopener">Two women operating ENIAC</a>, 1946. U.S. Army photographer. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Keypunch_operator_1950_census_IBM_016.jpg" target="_blank" rel="noopener">Keypunch operator, 1950 census</a>, about 1950. U.S. Census Bureau. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Univac_I_Census_dedication.jpg" target="_blank" rel="noopener">The dedication of UNIVAC I</a>, 1951. U.S. Census Bureau. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:X-4_with_Female_Computer_(9467782468).jpg" target="_blank" rel="noopener">X-4 with Female Computer</a>, 1952. NASA. No known restrictions.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:IBM_704_Computer_Operations_(LRC-1957-B701_P-05391).tiff" target="_blank" rel="noopener">IBM 704 computer operations at Langley</a>, 1957. NASA Langley / NACA. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg" target="_blank" rel="noopener">The Mark I Perceptron</a>, 1960. National Museum of the U.S. Navy. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Woman_operating_Census_Univac_1105.jpg" target="_blank" rel="noopener">Woman operating a UNIVAC 1105</a>, about 1960. U.S. Census Bureau. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Women_holding_parts_of_the_first_four_Army_computers.jpg" target="_blank" rel="noopener">Women holding parts of the first four Army computers</a>, 1962. U.S. Army photo. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Univac_1108_Census_Bureau.jpg" target="_blank" rel="noopener">UNIVAC 1108 at the Census Bureau</a>, about 1970. U.S. Census Bureau. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg" target="_blank" rel="noopener">The robot Shakey, with labels</a>, 1972. SRI International. CC BY-SA 3.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:An_M1_Abrams_tank,_being_viewed_using_1980_CAD_software,_run_on_a_Pdp11-70.jpg" target="_blank" rel="noopener">Designing a tank on a computer</a>, about 1980. archive of Mike Muuss, U.S. Army. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:AutomatedManufacturingResearchFacility_012.jpg" target="_blank" rel="noopener">A robot arm in the Automated Manufacturing Research Facility</a>, about 1983. National Bureau of Standards, today NIST. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg" target="_blank" rel="noopener">Deep Blue, the chess computer</a>, machine of 1997, photographed in 2007. James the photographer. CC BY 2.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mars_Pathfinder_rover_after_landing_on_Mars.jpg" target="_blank" rel="noopener">The Mars rover Sojourner</a>, 1997. NASA/JPL. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Kismet_robot_at_MIT_Museum.jpg" target="_blank" rel="noopener">The robot Kismet in a museum</a>, late 1990s, no year for the photograph. maker named on the page of the picture. CC BY-SA 3.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:The_winner,_2005_DARPA_Grand_Challenge_-Stanford%27s_Stanley.tiff" target="_blank" rel="noopener">The car Stanley, which drives itself</a>, 2005. DARPA. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Robonaut_2_working.jpg" target="_blank" rel="noopener">Robonaut 2</a>, 2009. NASA, Robert Markowitz. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:IBMWatson.jpg" target="_blank" rel="noopener">IBM Watson plays Jeopardy</a>, 2011. Raysonho. CC BY 3.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Biometric_Facial_Recognition_at_Houston_International_Airport_(39878173815).jpg" target="_blank" rel="noopener">Facial recognition at the airport in Houston</a>, 2018. U.S. Customs and Border Protection, Donna Burton. Public domain.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mukhisa_Kituyi_with_Sophia_-_AI_for_Good_Global_Summit-2018_(40316994040).jpg" target="_blank" rel="noopener">The robot Sophia at a United Nations meeting</a>, 2018. ITU Pictures, Woldu. CC BY 2.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:AI_Protest_Sign_2023_WGA_Strike.jpg" target="_blank" rel="noopener">A sign at the writers’ strike</a>, 2023. David James Henry. CC BY-SA 4.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:YutongLiu-KingstonSchool_of_Art_Talkingto_AI-2560x3620.jpg" target="_blank" rel="noopener">Talking to AI</a>, 2024. Yutong Liu &amp; Kingston School of Art, Better Images of AI. CC BY 4.0.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Isaac_Asimovs_robot_by_Vishchun.png" target="_blank" rel="noopener">A robot, made by an AI</a>, 2024. Vishchun with Midjourney. Public domain.</li>
+  </ol></details>
+
+  <p class="small muted" style="margin-top:32px">Draft, January 2027.</p>
+</div>
+</body>
+</html>

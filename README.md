@@ -14,6 +14,21 @@ Eight short units and a project for research and study, by the [Deep Culture pro
 | Answer for it | `answer.html` |
 | Bringing it all together (project) | `project.html`, and `own.html` for a second round with the student’s own material |
 
+The second part is a course, *Analyse a collection*, with seven sessions of 90 minutes.
+
+| Session | Page |
+|---|---|
+| Overview, for lecturers, sources and rights | `course.html` |
+| 1. The collection | `course-collection.html` |
+| 2. Words over time | `course-words.html` |
+| 3. Topics, critically | `course-topics.html` |
+| 4. People and places | `course-names.html` |
+| 5. Networks | `course-networks.html` |
+| 6. Tone | `course-tone.html` |
+| 7. Pictures | `course-pictures.html` |
+
+The course uses `course.js` and `course.css`, the tables `data/hearings.csv` (20 hearings of the US Congress about computers) and `data/war-libraries-table.csv` (the book of 1918 in passages), and the pictures `img/ai-*.jpg` from Wikimedia Commons. `course.html` lists all sources with their licences. A page loads a table only when a student needs it.
+
 Every page works for groups and for one person alone, with a switch at the top. `notes.js` and `notes.css` belong to all pages. They hold the two switches (together or alone, on the page or in a document) and save the notes of a student in the browser (localStorage), without an account or a server. `project.js` holds the steps of the two project pages. `analyse.js` counts the words, reads the table of places, measures the pictures and calculates the topics. It uses `book.js` with the text of the book, `map.js` with the outlines of countries (Natural Earth, public domain) and the twelve pictures `img/book-*.jpg` from the same book. `notes.html` shows all notes and can download, load and delete them. Pasted texts, such as the comments in `code.html` and the post in `read.html`, are not saved, but the answers of the chatbot are.
 
 `index.html` is the home page. All units use the Internet Archive, as their case or for their material. The folder `worksheets` has two Word files for each page, one for a group and one for a person alone, with only the parts that students write themselves. There is no build step for the pages, and what students type stays in their browser.

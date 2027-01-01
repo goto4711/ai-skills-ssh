@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words over time: What do we call people?</title>
+<meta name="description" content="What do we call people when we talk about computers?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<link rel="stylesheet" href="course.css">
+<script src="course.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>What do we call people?</h1>
+  <p class="sub">Analyse a collection &middot; Session 2, Words over time &middot; <span class="g">90 minutes</span><span class="s">for one person</span></p>
+  </div>
+  <img class="art" src="img/course-words.svg" width="360" height="200" alt="A line of words goes up and down above a row of years">
+  </div>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="course-collection.html">&larr; 1. The collection</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-topics.html">3. Topics, critically &rarr;</a></span></nav>
+
+  <div data-mode></div>
+
+  <p class="lead">Words for people change, and with them the idea of what a person may do. In this session you follow three words through almost seventy years. You make a chart, and then you try to find out why the chart could be wrong.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> The table is the same as in session 1, but you can also begin here.</p>
+
+  <h2>1. By hand, eight passages <span class="time">&middot; 20 minutes</span></h2>
+  <p>When people talk about computers, they also say who is affected. Sometimes they speak of <i>workers</i>, sometimes of <i>citizens</i> and sometimes of <i>consumers</i>, which means people who buy or use something. These words may stand for the same person. We follow them through 20 hearings of the US Congress, which are meetings in which Congress asks guests about a subject.</p>
+  <ol class="read" data-quote>
+    <li><span class="small muted">Vance Packard, 1966, row 62</span><br>I think also it would be very helpful if the Congress did look into the practices of these investigating agencies such as the credit bureaus that accumulate fantastic amounts of data about individual <b>citizens</b> and, in the absence of stiff regulations controlling them, have rather relaxed policies about exchanging information with other people.</li>
+    <li><span class="small muted">Irving Wladawsky-Berger, 1999, row 700</span><br>If I may add, Mr. Chairman, I think that all of the self-regulation concepts have at their heart an empowered <b>consumer</b>, and that is why what we always want is three key principles — notification, choice and recourse.</li>
+    <li><span class="small muted">Ruggles, 1966, row 94</span><br>The individual <b>citizen</b> is quite right to be wary of a government which can use information at its disposal to coerce, badger, or expose him in ways, which are not based upon due process of the law.</li>
+    <li><span class="small muted">Herb Kohl, 2007, row 826</span><br>As you gain more and more information about <b>consumers</b>, you will be able to do a better job of targeting ads.</li>
+    <li><span class="small muted">Jessica Rich, 2013, row 943</span><br>But there is nothing in our laws that would require the entities amassing those lists to tell <b>consumers</b> about it or to allow them access to the data they have on them.</li>
+    <li><span class="small muted">Reich, 1966, row 67</span><br>I would prefer to call it a moral contract of what <b>citizens</b> understand they are being asked for.</li>
+    <li><span class="small muted">Tony Hadley, 2013, row 925</span><br>And we would put the departments of HHS through the same review of who they are and what they want that information for, because we wouldn’t want them to use our information to disadvantage those <b>consumers</b>, only to empower them.</li>
+    <li><span class="small muted">E. Michael Staman, 1994, row 606</span><br>But at the same time, how do you get access to the <b>citizens</b> of John Day, Oregon?</li>
+  </ol>
+  <ol class="steps">
+    <li>Read the eight passages.<span class="g"> One of you takes <i>citizen</i>, and the other one <i>consumer</i>.</span><span class="s"></span> What can this person do? What does the government or a company do to this person?</li>
+    <li>Change the word in one passage, for example “the individual consumer is quite right to be wary of a government”. What is different now?</li>
+  </ol>
+  <div class="t"><label for="person">What each word makes of a person</label>
+  <textarea id="person" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect to find, for worker, citizen and consumer, between 1955 and 2023</label>
+  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>2. Ask for a program <span class="time">&middot; 10 minutes</span></h2>
+  <ol class="steps">
+    <li>Download the table. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
+    <li>Open a <b>new chat</b>, attach the file and send it together with the prompt.</li>
+    <li>Look at the chart for a minute before you read what the chatbot says about it. Which story does it seem to tell?</li>
+  </ol>
+  <pre class="spec" id="prompt1" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress about computers, from 1955 to 2023. Every row is one turn of speech, in the column “text”.
+
+Write and run a program that counts three pairs of words in the column “text” for each year: worker and workers, citizen and citizens, consumer and consumers. Count whole words only, in capital and small letters. Count workers&#x27; as workers.
+
+Give me one table with the year, the number of all words, and for each pair how often it occurs and how often it occurs per 1,000 words. Then draw one line chart with the numbers per 1,000 words. At the end, tell me in at most four sentences what you decided without asking me.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
+  <p>The hearings are not equally long. “Per 1,000 words” means how often we would meet the word if we read a thousand words of that year. This makes the years easier to compare.</p>
+
+  <h2>3. Test it <span class="time">&middot; 20 minutes</span></h2>
+  <p>Our page counts the same words in another way, without a chatbot. If both have the same numbers, they are probably right.</p>
+  <p class="noprint"><button type="button" class="ghost" data-word="worker workers">worker, workers</button> <button type="button" class="ghost" data-word="citizen citizens">citizen, citizens</button> <button type="button" class="ghost" data-word="consumer consumers">consumer, consumers</button></p>
+  <div class="set"><div><label for="word">One or more words</label><input type="text" id="word" data-quiet autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label for="unit">What do the bars show?</label><select id="unit" data-quiet><option value="number">how often</option><option value="per">per 1,000 words</option></select></div><div><label for="leave">Leave out</label><select id="leave" data-nosave><option value="">nothing</option></select></div></div>
+  <p class="said" id="wordsay" role="status"></p>
+  <div id="found" hidden>
+  <div id="years" class="years"></div>
+  <p class="small" id="who"></p>
+  <p class="small" id="linehead" style="font-weight:600;margin-bottom:4px"></p>
+  <div class="scroll" id="lines" tabindex="0" role="region" aria-labelledby="linehead"></div>
+  </div>
+  <ol class="steps">
+    <li>Compare the numbers of the chatbot for three years with ours. A small difference often comes from a word such as <i>consumer-friendly</i>, which the page counts as <i>consumer</i>.</li>
+    <li>Click on the highest bar for <i>consumer</i>. Who says the word, and is it one person or many?</li>
+    <li>Read ten of these lines. In how many of them is <i>consumer</i> only a part of a name, such as the name of an office or a law?</li>
+  </ol>
+  <label for="row">Read a whole row (number)</label><input type="text" inputmode="numeric" id="row" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="rowtext" aria-live="polite"></p>
+  <div class="t"><label for="doubts">Three reasons why the chart could mislead somebody. Write them down before you ask the chatbot</label>
+  <textarea id="doubts" rows="3" autocomplete="off"></textarea></div>
+
+  <h2>4. Change one setting <span class="time">&middot; 20 minutes</span></h2>
+  <ol class="steps">
+    <li>Send the prompt below in the same chat, and compare the answer with your own doubts.</li>
+    <li>Choose <b>one</b> of its reasons and check it in the table. For example, does one hearing or one speaker carry the whole peak?</li>
+    <li>Change one setting, either on this page or in the chat. Leave out one hearing, or count another word. <i>Employee</i>, <i>customer</i> and <i>user</i> are good words to try. Does your story still hold?</li>
+  </ol>
+  <pre class="spec" id="prompt2" tabindex="0">Give me three reasons why this chart could mislead somebody. For each reason, name one year and its number in the table, so that I can check it. Do not draw a new chart.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
+
+  <h2>5. Two sentences <span class="time">&middot; 10 minutes</span></h2>
+  <div class="t"><label for="yes">A sentence that the result supports</label>
+  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
+  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="no"><details><summary>What we found</summary>
+    <ul>
+      <li><i>Worker</i> and <i>workers</i> occur 38 times, <i>citizen</i> and <i>citizens</i> 26 times, and <i>consumer</i> and <i>consumers</i> 118 times.</li>
+      <li><i>Worker</i> is there until 1993 and then never again. <i>Citizen</i> is strongest in 1975, with 8, and occurs for the last time in 2012. <i>Consumer</i> has its peaks in 2013 (42), 2007 (23) and 1999 (20).</li>
+      <li>For 2013 this makes 7.55 per 1,000 words. The hearing of that year is called “What Information Do Data Brokers Have on Consumers?”, so the word is already in the title. Jessica Rich says it 15 times and John D. Rockefeller 9 times.</li>
+      <li>Without this hearing, 76 of the 118 remain, and the peak is in 2007.</li>
+      <li>The workers have not simply left. In 1993 we also find <i>employee</i> and <i>employees</i> 22 times. And most hearings about work in our table are from before 1994, because we chose them.</li>
+      <li>In our test on 1 January 2027, with an earlier table of 18 hearings, the chatbot counted all three words without a mistake. Its reasons against its own chart were good. It said that the numbers are small, that each year has only one hearing with its own subject, and that words such as “customers” and “users” are missing.</li>
+    </ul>
+  </details></div>
+
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time">&middot; 10 minutes</span></h2>
+  <p class="g">Three pairs show their chart for one minute and say which hearing they left out. Then talk about the questions.</p>
+  <p class="s">Look at your chart again and answer the questions.</p>
+  <ul>
+    <li>Did the way of speaking change, or did Congress ask about other things?</li>
+    <li>What would we have to collect to find out?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A line that goes up looks like history. It can also show that somebody chose a hearing with the word in its title. You can only see the difference if you read the lines behind the numbers.</div>
+
+  <h2>For your own collection</h2>
+  <p>The page can also count in your own table. It needs a CSV file with a column <i>text</i>, and with a column <i>year</i> for the bars. <a href="course-collection.html">Session 1</a> has a tool that makes such a table. The file stays in your browser.</p>
+  <label for="mytable">Your table (.csv)</label><input type="file" id="mytable" accept=".csv,text/csv" data-nosave>
+  <p class="small" id="mysay" role="status"></p>
+  <p><button type="button" class="ghost" id="hearingsback" hidden>Back to the hearings</button></p>
+
+  <div data-keep></div>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course-collection.html">&larr; 1. The collection</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-topics.html">3. Topics, critically &rarr;</a></span></nav>
+
+  <p class="small muted">Draft, January 2027.</p>
+</div>
+<script>
+{
+  const page = Course.words();
+  Notes.start({ unit: 'course-words', title: 'Words over time', parts: {} });
+  if (page && page.start) page.start();
+  Course.copies();
+}
+</script>
+</body>
+</html>

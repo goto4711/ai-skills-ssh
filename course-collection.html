@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The collection: Who was invited to speak?</title>
+<meta name="description" content="Who was invited to speak, and who is missing?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
+<style>/* Cultural Data Analysis – guide pages for the teaching tools */
+body { margin: 0; background: #FFFFFF; color: #1F1D21; font: 17px/1.55 "Source Sans 3", "Source Sans Pro", Arial, Helvetica, sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; }
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 4px; line-height: 1.2; }
+.sub { font-family: Faustina, Georgia, serif; font-style: italic; color: #555555; margin: 0 0 20px; font-size: 18px; }
+h2 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; border-bottom: 1px solid #BEC6D1; padding-bottom: 3px; }
+h3 { font-size: 18px; font-weight: 700; margin: 24px 0 6px; }
+a { color: #BC0031; } a:visited { color: #7E0021; }
+a:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: "Courier New", Courier, monospace; }
+code { background: #F9F9F9; border: 1px solid #EBEBEC; border-radius: 3px; padding: 0 3px; font-size: 15px; }
+kbd { font-weight: 700; font-size: 14px; background: #F9F9F9; border: 1px solid #BEC6D1; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+pre { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 15px; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+th { text-align: left; font-weight: 700; border-bottom: 2px solid #1F1D21; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #EBEBEC; padding: 5px 8px; vertical-align: top; }
+td.mono, th.mono { white-space: nowrap; font-size: 15px; }
+.tablewrap { overflow-x: auto; }
+.lead { font-size: 19px; }
+.toc { background: #F9F9F9; border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 18px; margin: 16px 0 8px; }
+.toc ol { margin: 4px 0; padding-left: 22px; }
+.try { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border: 1px solid #BC0031; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.try:hover { background: #FBEEF1; }
+a.try:visited { color: #BC0031; }
+.try.primary { background: #BC0031; color: #FFFFFF; }
+.try.primary:hover { background: #7E0021; }
+a.try.primary:visited { color: #FFFFFF; }
+.box { border-left: 4px solid #BC0031; background: #FBEEF1; padding: 8px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+.box.info { border-left-color: #3F6391; background: #EEF2F7; }
+.box p { margin: 4px 0; }
+.ask { border: 1px solid #BEC6D1; border-radius: 6px; padding: 8px 14px; margin: 12px 0; }
+.ask b:first-child { color: #BC0031; }
+.ask ul, .ask ol { margin: 4px 0; }
+details { margin: 4px 0 8px; }
+summary { cursor: pointer; color: #3F6391; font-weight: 600; }
+.step-no { font-weight: 700; color: #BC0031; white-space: nowrap; }
+.phase { font-family: "Courier New", monospace; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 6px; margin: 10px 0 4px; }
+.cap { font-size: 14px; color: #555555; margin: 0 0 12px; }
+.bus { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.muted { color: #555555; }
+</style><style>
+  body { border-top: 6px solid #BC0031; }
+  ol.steps > li { margin: 6px 0; }
+  .time { font-weight: 400; font-size: 15px; color: #555555; }
+  .spec { white-space: pre-wrap; }
+  .copyrow { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; }
+  .copyrow button { font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .copyrow button:hover { background: #7E0021; }
+  .copyrow span { font-size: 14px; color: #555555; }
+  table.patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .box { border: 1px solid #BEC6D1; border-left: 4px solid #BC0031; padding: 8px 14px; margin: 12px 0; }
+  @media print { .noprint { display: none; } body { border-top: 0; } a { color: #1F1D21; } }
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  label { font-weight: 600; display: block; margin: 10px 0 4px; }
+  select, input { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; min-height: 44px; padding: 4px 8px; }
+  select, input[type=text] { width: 100%; }
+  input[type=number] { width: 68px; }
+  select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  .copyrow button { min-height: 44px; }
+  .bars { margin: 8px 0 12px; }
+  .bar { display: grid; grid-template-columns: 112px minmax(0,1fr) 118px; gap: 8px; align-items: center; margin: 5px 0; font-size: 16px; }
+  .bar i { display: block; height: 18px; background: #EBEBEC; border-radius: 3px; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: #3F6391; }
+  .bar.real b { background: #BC0031; }
+  .q { font-weight: 600; margin: 12px 0 2px; }
+  .tally td { vertical-align: middle; }
+  @media (max-width: 480px) { .tally td, .tally th { padding: 5px 3px; font-size: 15px; } .tally input { width: 50px; padding: 4px 6px; } .bar { grid-template-columns: 84px minmax(0,1fr) 92px; font-size: 15px; } }
+</style>
+<style>
+  textarea { font: inherit; font-size: 16px; color: #1F1D21; background: #FFFFFF; border: 1px solid #8A93A0; border-radius: 6px; padding: 8px; width: 100%; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #BC0031; outline-offset: 2px; }
+  #prompt { max-height: 320px; overflow-y: auto; }
+  .result { border: 1px solid #BEC6D1; border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  p.result { white-space: pre-wrap; }
+  .result p { margin: 4px 0; }
+  .result mark { background: #F6C9D3; color: #1F1D21; font-weight: 600; padding: 0 3px; border-radius: 3px; }
+  .count { display: block; }
+  .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 4px 14px; color: #FFFFFF; background: #BC0031; border: 1px solid #BC0031; border-radius: 6px; cursor: pointer; }
+  .plain:hover { background: #7E0021; }
+  .x { font: inherit; font-size: 20px; width: 44px; height: 44px; border: 0; background: none; color: #7E0021; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .range { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .range label { margin: 0; }
+  .codes { max-width: 460px; }
+  .codes td { vertical-align: middle; }
+  .codes td:first-child { width: 34px; }
+  .codes select { padding: 4px 2px; }
+  @media (max-width: 480px) { .codes td, .codes th { padding: 5px 3px; } }
+  .codes tr.differ td { background: #FBEEF1; }
+  .patterns td:first-child { font-weight: 700; white-space: nowrap; }
+  .art { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 28px; align-items: center; margin-bottom: 8px; }
+  .top h1 { font-size: 36px; }
+  @media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 32px; } .top .art { max-width: 420px; } }
+</style>
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<link rel="stylesheet" href="course.css">
+<script src="course.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="small"><a href="./">&larr; Home</a> &middot; <a href="course.html">Analyse a collection</a> &middot; <a href="notes.html">My notes</a></p>
+  <div class="top">
+  <div>
+  <h1>Who was invited to speak?</h1>
+  <p class="sub">Analyse a collection &middot; Session 1, The collection &middot; <span class="g">90 minutes</span><span class="s">for one person</span></p>
+  </div>
+  <img class="art" src="img/course-collection.svg" width="360" height="200" alt="A table with speakers, and one place at the witness table is empty">
+  </div>
+  <nav class="sessions" aria-label="Sessions, top"><span><a href="course.html">&larr; The course</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-words.html">2. Words over time &rarr;</a></span></nav>
+
+  <div data-mode></div>
+
+  <p class="lead">Every analysis begins with a collection, and somebody has made it. In this session you get to know a table with seventy years of talk about computers in the Congress of the United States. You count who speaks in it, and you ask who is missing.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID).<span class="g"> Work in pairs.</span> You do not need to write any code.</p>
+
+  <h2>1. By hand, ten guests <span class="time">&middot; 20 minutes</span></h2>
+  <p>In the last seventy years, the Congress of the United States has often asked people to come and speak about computers. Such a meeting is called a <b>hearing</b>. Members of Congress ask questions, and <b>witnesses</b> answer them. Witnesses are the guests, for example the head of a company or a professor. We made a table from 20 of these hearings, from 1955 to 2023.</p>
+  <p>Here are ten of the guests. Which group would you put them in?</p>
+  <ol class="steps">
+    <li><span class="g">Each of you chooses a group for five people. Then look at all ten together, and agree on one group for each person.</span><span class="s">Choose a group for each person. Note for whom a second group would also be right.</span></li>
+    <li>Press the button to see what we chose.</li>
+  </ol>
+  <ol class="read pick">
+    <li><span><b>Walter Reuther</b>, 1955. He says “we in the labor movement”, and he leads a union of car workers.</span><div><label for="g1"><span class="sr">Group of Walter Reuther</span></label><select id="g1" data-label="Group of Walter Reuther"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Vance Packard</b>, 1966. He has written a book about privacy, “The Naked Society”.</span><div><label for="g2"><span class="sr">Group of Vance Packard</span></label><select id="g2" data-label="Group of Vance Packard"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Dean Rusk</b>, 1975. He was Secretary of State until 1969. In the hearing he says, “I am here as a private citizen”.</span><div><label for="g3"><span class="sr">Group of Dean Rusk</span></label><select id="g3" data-label="Group of Dean Rusk"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Neal Patrick</b>, 1983. With a group of friends he entered the computers of other people.</span><div><label for="g4"><span class="sr">Group of Neal Patrick</span></label><select id="g4" data-label="Group of Neal Patrick"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Franklin Ettienne</b>, 1993. He works in a hotel where a camera filmed the staff in the locker room.</span><div><label for="g5"><span class="sr">Group of Franklin Ettienne</span></label><select id="g5" data-label="Group of Franklin Ettienne"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Gwendylon Johnson</b>, 1993. She speaks for the American Nurses Association.</span><div><label for="g6"><span class="sr">Group of Gwendylon Johnson</span></label><select id="g6" data-label="Group of Gwendylon Johnson"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Rivkah Sass</b>, 1994. She speaks about a network that brings the internet to the libraries of Maryland.</span><div><label for="g7"><span class="sr">Group of Rivkah Sass</span></label><select id="g7" data-label="Group of Rivkah Sass"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Larry Amerson</b>, 2012. He speaks for the National Sheriffs’ Association.</span><div><label for="g8"><span class="sr">Group of Larry Amerson</span></label><select id="g8" data-label="Group of Larry Amerson"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Jessica Rich</b>, 2013. She leads the Bureau of Consumer Protection at the Federal Trade Commission.</span><div><label for="g9"><span class="sr">Group of Jessica Rich</span></label><select id="g9" data-label="Group of Jessica Rich"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+    <li><span><b>Greg Brockman</b>, 2016. He speaks for OpenAI.</span><div><label for="g10"><span class="sr">Group of Greg Brockman</span></label><select id="g10" data-label="Group of Greg Brockman"><option value="">not decided</option><option value="Congress">Congress</option><option value="government">government</option><option value="company">company</option><option value="university">university</option><option value="civil society">civil society</option><option value="union">union</option><option value="press">press</option><option value="police and justice">police and justice</option><option value="school and library">school and library</option><option value="other">other</option></select></div></li>
+  </ol>
+  <p><button type="button" class="plain" id="tencheck">Compare with our groups</button></p>
+  <p class="said" id="tensay" role="status"></p>
+  <div id="ourten" hidden><ul id="tenlist"></ul></div>
+  <div class="t"><label for="expect">Before the chatbot counts, which group do <span class="g">we</span><span class="s">I</span> expect to speak most, and which one least?</label>
+  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+
+  <h2>2. Ask for a program <span class="time">&middot; 10 minutes</span></h2>
+  <p>A chatbot can count a large table if it writes a small <b>program</b> for it, which is a list of steps that a computer follows. UvA AI Chat can also run the program. It reads tables in the format <b>CSV</b>, a simple text file with one line for each row.</p>
+  <ol class="steps">
+    <li>Download the table. It has 1,129 rows and about 718 KB. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
+    <li>Open a <b>new chat</b>, attach the file, paste the prompt and send both together.</li>
+    <li>Read first what it decided without asking, and only then the numbers.</li>
+  </ol>
+  <pre class="spec" id="prompt1" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress about computers, from 1955 to 2023. Every row is one turn of speech by one person.
+
+Write and run a program that does only this:
+1. Say how many rows the table has, and name the columns.
+2. Count the rows for each role.
+3. Make a table with one line for each year and one column for each group, with the number of rows.
+
+Use every row, and do not correct anything in the table. At the end, tell me in at most four sentences what you decided without asking me.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
+
+  <h2>3. Test it <span class="time">&middot; 20 minutes</span></h2>
+  <p>We cannot check all the numbers, but we can check a few for which we know the right answer. Two tests are enough here.</p>
+  <ol class="steps">
+    <li><b>The number of rows.</b> The table has 1,129 rows, without the line with the names of the columns. Did the chatbot find the same number?</li>
+    <li><b>One hearing, counted by hand.</b> Open the hearing of 1993 below and count how often each group speaks.<span class="g"> One of you reads, and the other one makes the marks.</span><span class="s"> Make a mark on paper for each row.</span> Compare your numbers with the line for 1993 in the table of the chatbot.</li>
+    <li>There are 20 hearings, but the table of the chatbot has only 19 years. Find the year with two hearings. Would you like to see them together or apart?</li>
+  </ol>
+  <p data-open><button type="button" class="plain">Open the table</button> <span class="small muted" role="status"></span></p>
+  <div id="opened" hidden>
+  <label for="hearing">Hearing</label><select id="hearing" data-nosave></select>
+  <p class="small muted" style="margin:10px 0 4px">Number of the row, speaker, role and group</p>
+  <div class="scroll" id="rowlist" tabindex="0" role="region" aria-label="The rows of this hearing"></div>
+  <details id="rowanswer"><summary>What the page counts</summary><p id="rowcount"></p></details>
+  </div>
+
+  <h2>4. Change one setting <span class="time">&middot; 20 minutes</span></h2>
+  <p>The groups are not in the minutes of the hearings. We made them, and another person would make others. What happens to the result if we change only one of them?</p>
+  <ol class="steps">
+    <li>Send the prompt in the same chat. Then make the same change with the fields below the prompt, and compare.</li>
+    <li>Now go back and change only what counts, from every turn to every person. Which group becomes smaller?</li>
+    <li>Which group would you divide into two? Think of the group “company”, for example.</li>
+  </ol>
+  <pre class="spec" id="prompt2" tabindex="0">Count again with the same table, but with one change. Put the group “union” into the group “civil society”. Change nothing else.
+
+Show me the new table with one line for each year, and tell me in one sentence what I can no longer see in it.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
+  <p data-open><button type="button" class="plain">Open the table</button> <span class="small muted" role="status"></span></p>
+  <div id="groupbox" hidden>
+  <h3>The groups</h3>
+  <div class="pair2"><div><label for="where">Which hearing?</label><select id="where" data-nosave><option value="">all 20 hearings</option></select></div><div><label for="what">What counts?</label><select id="what" data-nosave><option value="rows">every turn of speech (rows)</option><option value="speakers">every person once (speakers)</option></select></div></div>
+  <div class="pair2"><div><label for="from">Put this group</label><select id="from" data-nosave><option value="">no group</option></select></div><div><label for="into">into this group</label><select id="into" data-nosave></select></div></div>
+  <p class="small" id="groupsay" role="status" style="font-weight:600;margin-top:14px"></p>
+  <div id="groups"></div>
+  </div>
+  <h3>Who decided?</h3>
+  <p>Before anybody counted, we had already decided a lot.</p>
+  <ul>
+    <li><b>The hearings.</b> We chose 20 out of thousands. All of them are about computers, data or AI, and we could find their text on the web.</li>
+    <li><b>The rows.</b> We kept only turns of speech with about 30 words or more, and we cut long ones after about 170 words. A short “No, sir” is therefore missing.</li>
+    <li><b>The choice.</b> From each hearing we took about 60 turns at equal distances, so most of what was said is not in the table.</li>
+    <li><b>The paper.</b> Witnesses often hand in a printed statement. We left these statements out, because nobody spoke them.</li>
+    <li><b>The groups.</b> We gave every speaker one group, and nobody can have two.</li>
+  </ul>
+  <p>The older hearings were printed on paper, and a computer has read the letters from photographs of the pages. Some mistakes of this kind are still in the text.</p>
+  <div class="t"><label for="doubts">What can this table never show? Write down <span class="g">your own doubts</span><span class="s">your own doubts</span> before you ask the chatbot</label>
+  <textarea id="doubts" rows="2" autocomplete="off"></textarea></div>
+  <p>Only now ask the chatbot in the same chat for three reasons why the table could mislead us. Did it find one that you do not have, and do you have one that it did not find?</p>
+
+  <h2>5. Two sentences <span class="time">&middot; 10 minutes</span></h2>
+  <p>Write two sentences about the question of this session. The second one helps you to see where the numbers end.</p>
+  <div class="t"><label for="yes">A sentence that the result supports</label>
+  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
+  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <div class="ours s" data-after="no"><details><summary>What we found</summary>
+    <ul>
+      <li>The table has 1,129 rows by 306 speakers. Members of Congress and their staff speak in 492 rows and companies in 269. All unions together have 12 rows, in 1955, 1983 and 1993, and the press has 6.</li>
+      <li>In 1993 we count 41 rows, with Congress 15, company 11, civil society 5, press 4, union 3 and other 3.</li>
+      <li>The year with two hearings is 1983. Together they have 118 rows, 58 and 60.</li>
+      <li>If the unions become a part of civil society, this group has 37 rows, and we no longer see that no union speaks after 1993.</li>
+      <li>In a test on 1 January 2027 with an earlier and smaller table, the chatbot counted correctly. When we asked it for reasons why its chart could mislead, its answers were good. This is why you write down your own doubts first.</li>
+      <li>One sentence that the result supports: “In our table, companies speak more often than any other group of guests.” One that it does not support: “Congress did not want to hear the unions.” For this we would need to know who was asked and who said no.</li>
+    </ul>
+  </details></div>
+
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time">&middot; 10 minutes</span></h2>
+  <p class="g">Each pair reads out its two sentences. The others say where the second sentence goes too far.</p>
+  <p class="s">Read your two sentences again. Where does the second one go too far?</p>
+  <ul>
+    <li>Who is missing at the witness table, and how do we know?</li>
+    <li>Would the table look different if somebody from a union had made it?</li>
+  </ul>
+
+  <h2>Three lines to keep</h2>
+  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
+  <table class="patterns lines">
+    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
+    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
+    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
+  </table>
+
+  <div class="box"><b>Why.</b> A table looks neutral, but every row is there because somebody invited a person, wrote down the words and chose them for the table. If you know these steps, you can say what the numbers stand for.</div>
+
+  <h2>For your own collection</h2>
+  <p>You can make a table like ours from your own texts. All sessions of the course then also work with your material.</p>
+  <h3>Make your own table</h3>
+  <ol class="steps">
+    <li><b>Name your text files</b> with the year and the author, for example <i>1918-koch.txt</i>. The page reads both from the name.</li>
+    <li><b>Load them,</b> or paste some rows from a spreadsheet. If the first line has the names of the columns, one of them must be <i>text</i>. Otherwise every line becomes a text.</li>
+    <li><b>Choose the length.</b> The page divides long texts at the end of a sentence. Passages of about 120 words are good for topics and for checking by eye.</li>
+    <li><b>Download the table</b> and look at it before you give it to a chatbot.</li>
+  </ol>
+  <label for="texts">Your texts (.txt)</label><input type="file" id="texts" multiple accept=".txt,text/plain" data-nosave>
+  <label for="pasted">Or paste your rows here</label><textarea id="pasted" rows="3" data-nosave autocomplete="off"></textarea>
+  <div><label for="size">How long is a passage?</label><select id="size" data-nosave><option value="120">about 120 words</option><option value="250">about 250 words</option><option value="0">do not divide the texts</option></select></div>
+  <p><button type="button" class="plain" id="makeit">Make the table</button> <button type="button" class="ghost" id="save" hidden>Download my-collection.csv</button></p>
+  <p class="said" id="madesay" role="status"></p>
+  <div id="preview" hidden><p class="small muted">The first five rows</p><div class="tablewrap"><table class="small"></table></div></div>
+  <details>
+    <summary>Something to know about your table</summary>
+    <p>The column <i>text</i> is needed, because the chatbot and our pages count in it. The column <i>year</i> is useful for everything that changes over time. You can add columns of your own, such as <i>group</i>, in a spreadsheet.</p>
+    <p>Excel cuts the text in a cell after 32,767 characters and does not always warn you. Shorter passages avoid this problem.</p>
+    <p>Your files stay in your browser, and the page does not send them anywhere. A chatbot does receive what you attach. <a href="answer.html">Answer for it</a> helps you to decide what you may give to a chatbot.</p>
+  </details>
+
+  <div data-keep></div>
+  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="course.html">&larr; The course</a></span><span><a href="course.html">All seven sessions</a></span><span><a href="course-words.html">2. Words over time &rarr;</a></span></nav>
+
+  <p class="small muted">Draft, January 2027.</p>
+</div>
+<script type="application/json" id="ten">[{"name": "Walter Reuther", "group": "union", "why": "The union was invited because automation would change the work in its factories."}, {"name": "Vance Packard", "group": "other", "why": "We had no group for authors, so he is in the group for everybody who is left over."}, {"name": "Dean Rusk", "group": "government", "why": "We went by the office that made him known. By his own words he could also be in “other”."}, {"name": "Neal Patrick", "group": "other", "why": "He speaks for nobody but himself."}, {"name": "Franklin Ettienne", "group": "other", "why": "He speaks about his own work and not for an organisation. You could also say that the table needs a group for workers."}, {"name": "Gwendylon Johnson", "group": "civil society", "why": "It is an association of a profession. It also speaks for people at work, as a union does."}, {"name": "Rivkah Sass", "group": "school and library", "why": "This group is small, and all its rows come from two hearings."}, {"name": "Larry Amerson", "group": "police and justice", "why": "A sheriff also works for the government. We made a group of its own for the police and the courts."}, {"name": "Jessica Rich", "group": "government", "why": "The Commission is an office of the federal government."}, {"name": "Greg Brockman", "group": "company", "why": "In 2016 OpenAI called itself a nonprofit. We chose “company”, and you may see it in another way."}]</script>
+<script>
+{
+  const page = Course.collection();
+  Notes.start({ unit: 'course-collection', title: 'The collection', parts: {} });
+  if (page && page.start) page.start();
+  Course.copies();
+}
+</script>
+</body>
+</html>
