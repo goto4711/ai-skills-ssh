@@ -63,6 +63,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   .unit.project .art { height: 100%; object-fit: cover; border: 0; }
   .unit.project > div { display: flex; flex-direction: column; }
   @media (max-width: 640px) { .unit.project { display: flex; } }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0 4px; }
+  .strip figure { margin: 0; } .strip img { display: block; width: 100%; height: auto; border: 1px solid #BEC6D1; border-radius: 8px; } .strip figcaption { font-size: 14px; color: #555; }
+  @media (max-width: 640px) { .strip { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .units { grid-template-columns: minmax(0, 1fr); } }
   li { margin: 5px 0; }
 </style>
@@ -169,6 +172,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     </div>
   </div>
   </div>
+  <div class="strip">
+    <figure><img src="course/img/result-words.svg" width="360" height="200" alt="Small bars show how often worker, citizen and consumer occur from 1955 to 2023." loading="lazy"><figcaption>Words over time</figcaption></figure>
+    <figure><img src="course/img/result-networks.svg" width="360" height="200" alt="A network of names from a hearing of 2016." loading="lazy"><figcaption>Networks</figcaption></figure>
+    <figure><img src="course/img/result-pictures.jpg" width="360" height="200" alt="Six pictures of machines, from a chess machine to a car without a driver." loading="lazy"><figcaption>Pictures</figcaption></figure>
+  </div>
+  <p class="small muted">Three results from the course. The <a href="course/#pictures">makers and licences of the pictures</a> are on its page.</p>
 
   <h2 id="steps">How a unit works</h2>
   <ol>

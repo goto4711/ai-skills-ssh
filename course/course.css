@@ -79,3 +79,6 @@ table.small td, table.small th { font-size: 15px; }
 .gallery .check { margin: 0; }
 .scheme select, .scheme input { font-weight: 400; }
 .minutes { list-style: none; padding: 0; }
+.found { margin: 12px 0 16px; }
+.found img { display: block; width: 100%; max-width: 520px; height: auto; border: 1px solid #BEC6D1; border-radius: 8px; }
+.found figcaption { font-size: 15px; color: #555; margin-top: 4px; }
