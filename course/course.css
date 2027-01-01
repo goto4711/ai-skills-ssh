@@ -1,4 +1,4 @@
-/* The course "Analyse a collection": what its pages share beyond notes.css */
+/* The course "Digital research with a chatbot": what its pages share beyond notes.css */
 .sessions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 0 6px; }
 .steps li { margin: 8px 0; }
 .time { font-weight: 400; font-size: 17px; color: #555555; }

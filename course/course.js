@@ -1,4 +1,4 @@
-/* The course "Analyse a collection". Everything is counted in the browser, and nothing that a student writes or loads is sent.
+/* The course "Digital research with a chatbot". Everything is counted in the browser, and nothing that a student writes or loads is sent.
    Every page calls Course.<page>() and then Course.copies(). */
 window.Course = (() => {
   const $ = i => document.getElementById(i), make = Notes.make;
