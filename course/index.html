@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital research with a chatbot</title>
-<meta name="description" content="A course in seven sessions for the humanities and social sciences">
+<meta name="description" content="A module for independent work in the humanities and social sciences">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
@@ -117,115 +117,145 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="top">
   <div>
   <h1>Digital research with a chatbot</h1>
-  <p class="sub">Seven methods, and who decides what they find &middot; Seven sessions of 90 minutes &middot; <a href="https://deep-culture.org/" target="_blank" rel="noopener">Deep Culture project</a>, University of Amsterdam</p>
+  <p class="sub">Eight methods, and who decides what they find &middot; A module for independent work &middot; <a href="https://deep-culture.org/" target="_blank" rel="noopener">Deep Culture project</a>, University of Amsterdam</p>
   </div>
   <img class="art" src="img/course.svg" width="360" height="200" alt="Three people speak at a long table, and bars rise next to them">
   </div>
 
-  <p class="lead">A chatbot can count, sort and draw a large collection in a few minutes. This course is about the decisions in between. Who made the collection, what counts as a word, a name or a topic, and what does the result not say?</p>
+  <p class="lead">In this module you do a small study of your own. You choose a question and a collection of texts, and a chatbot counts, sorts and draws for you. You make the decisions in between. Who made the collection, what counts as a word, a name or a topic, and what does the result not say?</p>
 
   <h2 id="who">Who it is for</h2>
-  <p>The course is for students of the humanities and social sciences who have never written a program. You need a chatbot, a browser and some paper. It helps if you know the unit <a href="../analyse.html">Analyse</a>, but every session also works on its own. Like the units, it works together or alone, and on the page or in a document.</p>
+  <p>The module is for students of the humanities and social sciences who have never written a program. You can use it for independent work inside a course, for a paper or for a thesis. You work at your own speed, alone or in a group. It helps if you know the unit <a href="../analyse.html">Analyse</a>.</p>
 
-  <h2 id="chatbot">Which chatbot?</h2>
-  <p>At the University of Amsterdam, use <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). If you study or work somewhere else, use the chatbot of your own university. Many have <b>Copilot</b>, which you can use too. Where a page says “UvA AI Chat”, read it as your own chatbot. It has to do three things.</p>
-  <ul>
-    <li><b>Run a program on a table.</b> In sessions 1, 2, 3 and 5 and for the word list in session 6, it writes a program and runs it. In sessions 1, 2 and 3 you attach a CSV file.</li>
-    <li><b>Read a long text in one message.</b> You need this in sessions 4 and 6.</li>
-    <li><b>Look at pictures.</b> You need this in session 7.</li>
-  </ul>
-  <p>If yours cannot do one of them, leave out that session. Our tests were with Claude Sonnet 5.5 in UvA AI Chat, so your answers will differ from ours. This is a good thing to talk about.</p>
-  <p>If you would like to have all files and prompts in one folder on your computer, for Copilot or a similar program, see <a href="folder.html">Work in a folder on your own computer</a>.</p>
-
-  <h2 id="collection">The collection</h2>
-  <p>In a <b>hearing</b>, members of the Congress of the United States ask guests about a subject. We collected 20 hearings about computers, from a hearing on automation in 1955 to one on artificial intelligence in 2023. The table has 1,129 rows, and each row is a part of what one person said, with the year, the name, the role and the group of the speaker.</p>
-  <p>We chose this material because some questions come back in it over almost seventy years. Does the machine take our work? Who may know what about us? It is also a one-sided collection. It shows one country, and only people who were invited. Session 1 begins with this. Session 3 uses a book of 1918 from the unit <i>Analyse</i>, and session 7 uses 24 pictures of machines.</p>
-  <p><a class="try" href="data/hearings.csv" download>Download hearings.csv</a> <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></p>
-
-  <h2 id="steps">The five steps of every session</h2>
+  <h2 id="way">Your way through the module</h2>
   <ol class="steps">
-    <li><b>By hand.</b> You do a small piece yourself and write down what you expect.</li>
-    <li><b>Ask.</b> You ask the chatbot for a program that counts. In sessions 4, 6 and 7 you ask it to read or to look.</li>
-    <li><b>Test.</b> You check the answer at a place where you know what is right.</li>
-    <li><b>Change one setting.</b> You see how much of the result depends on a decision.</li>
-    <li><b>Two sentences.</b> You write one sentence that the result supports, and one that it does not support.</li>
+    <li><b>Begin.</b> Do parts 1 and 2 with our data. Then open <a href="project.html">your own study</a>, choose a question and find a collection for it.</li>
+    <li><b>Explore.</b> Choose two or three of the other six methods. Try each one with our data first, because we know the right answers there. Then use it on your own collection.</li>
+    <li><b>Bring it together.</b> Put the results next to each other, look for contradictions and write your report.</li>
   </ol>
-  <p>At the end the whole class compares what it found. You write down your own doubts <b>before</b> you ask the chatbot for the weak points of its answer. It is good at this, and if you ask first, you only copy its doubts.</p>
+  <p>There is no timetable. We expect that one part takes about two hours with our data, and half a day or more with your own. Finding texts and making a table often takes longer than the analysis.</p>
 
-  <h2 id="sessions">Seven sessions</h2>
-  <p>The pictures below show results from the sessions. We drew them from our own counts, so you can find the same numbers.</p>
+  <h2 id="parts">1. Begin</h2>
+  <p>The pictures on the cards show results. We drew them from our own counts, so you can find the same numbers.</p>
   <div class="cards">
   <div class="card">
     <img class="art" src="img/result-collection.svg" width="360" height="200" alt="Bars for ten groups of speakers. Congress is the longest, and the unions are red." loading="lazy">
     <h3>1. The collection</h3>
     <p><b>Who was invited to speak, and who is missing?</b></p>
     <p>Sort ten speakers into groups, let the chatbot count all of them, and ask who made the table.</p>
-    <p><a class="try primary" href="collection.html" aria-label="Open session 1, The collection">Open session 1</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="collection.html" aria-label="Open part 1, The collection">Open part 1</a></p>
   </div>
   <div class="card">
     <img class="art" src="img/result-words.svg" width="360" height="200" alt="Small bars show how often worker, citizen and consumer occur from 1955 to 2023." loading="lazy">
     <h3>2. Words over time</h3>
     <p><b>What do we call people when we talk about computers?</b></p>
     <p>Follow three words, worker, citizen and consumer, through the hearings of almost seventy years.</p>
-    <p><a class="try primary" href="words.html" aria-label="Open session 2, Words over time">Open session 2</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="words.html" aria-label="Open part 2, Words over time">Open part 2</a></p>
   </div>
+  </div>
+  <div class="finish">
+    <img class="art" src="img/course-project.svg" width="360" height="200" alt="" loading="lazy">
+    <div><h3>Your own study</h3>
+    <p><b>What can several methods tell me about my question?</b></p>
+    <p>Choose your question and your collection here after parts 1 and 2. The page goes with you, keeps your results and puts them together into one report.</p>
+    <p><a class="try primary" href="project.html">Open your own study</a> <a class="try" href="table.html">Make your own table</a></p></div>
+  </div>
+
+  <h2 id="explore">2. Explore</h2>
+  <p>Choose two or three methods that fit your question.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Questions and methods"><table class="small"><thead><tr><th scope="col">If you want to know</th><th scope="col">Take</th><th scope="col">It needs</th></tr></thead><tbody>
+  <tr><td>who or what is mentioned, and who has no name</td><td><a href="names.html">4. People and places</a></td><td>a few texts that you can read yourself</td></tr>
+  <tr><td>who is mentioned together with whom</td><td><a href="networks.html">5. Networks</a></td><td>a list of names from part 4</td></tr>
+  <tr><td>how people speak about something</td><td><a href="tone.html">6. Tone</a></td><td>two words that you can define, and ten texts to begin with</td></tr>
+  <tr><td>which texts belong together</td><td><a href="similar.html">8. Similar texts</a></td><td>at least five long texts</td></tr>
+  <tr><td>what pictures show, and what their titles say</td><td><a href="pictures.html">7. Pictures</a></td><td>pictures whose source you know</td></tr>
+  <tr><td>what a large collection is about</td><td><a href="topics.html">3. Topics</a></td><td>more than 200 texts, and patience. This is the most difficult method.</td></tr>
+  </tbody></table></div>
+  <div class="cards">
   <div class="card">
     <img class="art" src="img/result-topics.svg" width="360" height="200" alt="A grid of six topics and the chapters of a book, with lighter and darker fields." loading="lazy">
     <h3>3. Topics, critically</h3>
     <p><b>What does a topic model find, and who decided how it looks?</b></p>
     <p>Ask for the topics of a book of 1918, and find out why the first result is poor.</p>
-    <p><a class="try primary" href="topics.html" aria-label="Open session 3, Topics, critically">Open session 3</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="topics.html" aria-label="Open part 3, Topics, critically">Open part 3</a></p>
   </div>
   <div class="card">
     <img class="art" src="img/result-names.svg" width="360" height="200" alt="A passage in which two names are marked and two groups of people have a broken line." loading="lazy">
     <h3>4. People and places</h3>
     <p><b>Who gets a name, and who stays “the consumer”?</b></p>
     <p>Let the chatbot read four hearings and write down every name.</p>
-    <p><a class="try primary" href="names.html" aria-label="Open session 4, People and places">Open session 4</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="names.html" aria-label="Open part 4, People and places">Open part 4</a></p>
   </div>
   <div class="card">
     <img class="art" src="img/result-networks.svg" width="360" height="200" alt="A network of names from a hearing of 2016." loading="lazy">
     <h3>5. Networks</h3>
     <p><b>What does a line between two names mean?</b></p>
     <p>Draw a network on paper, let the chatbot draw a larger one, and then change the rule.</p>
-    <p><a class="try primary" href="networks.html" aria-label="Open session 5, Networks">Open session 5</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="networks.html" aria-label="Open part 5, Networks">Open part 5</a></p>
   </div>
   <div class="card">
     <img class="art" src="img/result-tone.svg" width="360" height="200" alt="Ten passages with the decisions of a word list and a chatbot, and an empty row for you." loading="lazy">
     <h3>6. Tone</h3>
     <p><b>Is this hope or fear, and who decides?</b></p>
     <p>Compare three readers of the same ten passages, a word list, a chatbot and yourself.</p>
-    <p><a class="try primary" href="tone.html" aria-label="Open session 6, Tone">Open session 6</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="tone.html" aria-label="Open part 6, Tone">Open part 6</a></p>
   </div>
   <div class="card">
     <img class="art" src="img/result-pictures.jpg" width="360" height="200" alt="Six pictures of machines, from a chess machine to a car without a driver." loading="lazy">
     <h3>7. Pictures</h3>
     <p><b>How do people picture a thinking machine, and who stands next to it?</b></p>
     <p>Describe pictures from 1789 to 2024 before you read their titles.</p>
-    <p><a class="try primary" href="pictures.html" aria-label="Open session 7, Pictures">Open session 7</a> <span class="small muted">90 minutes</span></p>
+    <p><a class="try primary" href="pictures.html" aria-label="Open part 7, Pictures">Open part 7</a></p>
+  </div>
+  <div class="card">
+    <img class="art" src="img/result-similar.svg" width="360" height="200" alt="Two squares of small fields. Darker fields mean that two hearings are more alike." loading="lazy">
+    <h3>8. Similar texts</h3>
+    <p><b>Which texts are alike, and what do we compare?</b></p>
+    <p>Compare 20 hearings, first by their subject and then by their small words.</p>
+    <p><a class="try primary" href="similar.html" aria-label="Open part 8, Similar texts">Open part 8</a></p>
   </div>
   </div>
-  <div class="finish">
-    <img class="art" src="img/course-project.svg" width="360" height="200" alt="" loading="lazy">
-    <div><h3>The project, one collection and several methods</h3>
-    <p><b>What can several methods tell us about the same question?</b></p>
-    <p>A group chooses a collection and a question, and each person takes another method. Then you put the results next to each other, look for contradictions and write one report.</p>
-    <p><a class="try primary" href="project.html">Open the project</a> <span class="small muted">two sessions of 90 minutes</span></p></div>
-  </div>
-  <h2 id="own">Your own collection</h2>
-  <p>You can do most of the sessions with your own texts. For this you need a table in the format CSV, and we help you to make one. You do not need to know anything about CSV.</p>
-  <p><a class="try primary" href="table.html">Make your own table</a></p>
-  <p>You can use it in the project above. If you work alone and want to write your own prompts, <a href="../own.html">a question of your own</a> is another way to go on.</p>
+
+  <h2 id="together">3. Bring it together</h2>
+  <p>Go back to <a href="project.html">your own study</a>. Where do your methods agree, and where do they not? This is the most interesting moment, because you now see how much of a result comes from the method. Then write your report. It includes your prompts, so that somebody else can test what you did.</p>
+  <p>If you want to write all prompts yourself, <a href="../own.html">a question of your own</a> is another way to go on.</p>
+
+  <h2 id="steps">What every part looks like</h2>
+  <ol class="steps">
+    <li><b>By hand.</b> You do a small piece yourself and write down what you expect.</li>
+    <li><b>Ask.</b> You ask the chatbot for a program that counts. In parts 4, 6 and 7 you ask it to read or to look.</li>
+    <li><b>Test.</b> You check the answer at a place where you know what is right.</li>
+    <li><b>Change one setting.</b> You see how much of the result depends on a decision.</li>
+    <li><b>Two sentences.</b> You write one sentence that the result supports, and one that it does not support.</li>
+  </ol>
+  <p>After this, every part shows how to do the same <b>with your own collection</b>. Most parts also have <b>one step further</b>, a more advanced method for those who want to go deeper. You do not need it for any other part.</p>
+  <p>Write down your own doubts <b>before</b> you ask the chatbot for the weak points of its answer. It is good at this, and if you ask first, you only copy its doubts.</p>
+
+  <h2 id="chatbot">Which chatbot?</h2>
+  <p>At the University of Amsterdam, use <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). If you study or work somewhere else, use the chatbot of your own university. Many have <b>Copilot</b>, which you can use too. Where a page says “UvA AI Chat”, read it as your own chatbot. It has to do three things.</p>
+  <ul>
+    <li><b>Run a program on a table.</b> In parts 1, 2, 3, 5 and 8 and for the word list in part 6, it writes a program and runs it. In parts 1, 2, 3 and 8 you attach a CSV file.</li>
+    <li><b>Read a long text in one message.</b> You need this in parts 4 and 6.</li>
+    <li><b>Look at pictures.</b> You need this in part 7.</li>
+  </ul>
+  <p>If yours cannot do one of them, leave out that part. Our tests were with Claude Sonnet 5.5 in UvA AI Chat, so your answers will differ from ours. This is a good thing to talk about.</p>
+  <p>If you would like to have all files and prompts in one folder on your computer, for Copilot or a similar program, see <a href="folder.html">Work in a folder on your own computer</a>.</p>
+
+  <h2 id="collection">The collection</h2>
+  <p>In a <b>hearing</b>, members of the Congress of the United States ask guests about a subject. We collected 20 hearings about computers, from a hearing on automation in 1955 to one on artificial intelligence in 2023. The table has 1,129 rows, and each row is a part of what one person said, with the year, the name, the role and the group of the speaker.</p>
+  <p>We chose this material because some questions come back in it over almost seventy years. Does the machine take our work? Who may know what about us? It is also a one-sided collection. It shows one country, and only people who were invited. Part 1 begins with this. Part 3 uses a book of 1918 from the unit <i>Analyse</i>, and part 7 uses 24 pictures of machines.</p>
+  <p><a class="try" href="data/hearings.csv" download>Download hearings.csv</a> <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></p>
 
   <h2 id="lecturers">For lecturers</h2>
-  <p><b>Order.</b> The sessions build on each other a little, but none of them needs another one. Session 5 can use the list of names from session 4, and it also has a list of its own. If you have less time, take sessions 1, 2 and 3. They show how a collection is made, how a chart can mislead and how much a method decides.</p>
-  <p><b>The project</b> needs two more sessions, or one afternoon. Groups of three or four share one collection, and everybody takes another method. Ask the groups for their collection a week before, because finding texts and making a table take more time than students expect. Groups without a collection take our hearings.</p>
-  <p><b>Groups.</b> Students work in pairs. Session 4 needs four groups, one for each hearing, with one or more pairs in each. In session 3 every pair changes another setting. The steps of each session add up to 90 minutes, without a break and without the “Three lines to keep”, which students can write at home. No class has tried these times yet.</p>
-  <p><b><a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a>.</b> In our tests it read tables in the format CSV but did not accept zip files. Sessions 1, 2 and 3 use a table as an attached file. Sessions 4 and 6 use text that students paste into the chat, and session 7 uses pictures, at most four in one message. In session 5 students paste a list. When we attached a file in session 4, the chatbot wrote one program after the other and did not finish.</p>
-  <p><b>Topics.</b> With our settings, a topic model takes about one minute. Without settings, it was still running after 15 minutes. Please make sure that not all pairs start it with open settings at the same time.</p>
-  <p><b>Tests.</b> We tested the chatbot on 1 January 2027 with an earlier table of 18 hearings. The table has changed a little since then, and some prompts are new. Try the prompts yourself in the week before the session, because the chatbot changes too.</p>
-  <p><b>Language.</b> The speakers use the words of their time, and some older scans still have mistakes. Session 6 has a passage about crime with computers and one about the police state. Session 7 asks students to describe people, so please talk about respectful descriptions before you begin.</p>
-  <p><b>Worksheets.</b> These are the worksheets for groups: <a href="worksheets/course-collection.docx">The collection</a>, <a href="worksheets/course-words.docx">Words over time</a>, <a href="worksheets/course-topics.docx">Topics, critically</a>, <a href="worksheets/course-names.docx">People and places</a>, <a href="worksheets/course-networks.docx">Networks</a>, <a href="worksheets/course-tone.docx">Tone</a> and <a href="worksheets/course-pictures.docx">Pictures</a>. Each session also has one for a person alone, which you find when you choose “Alone” and “In a document” at the top of its page.</p>
+  <p><b>Inside your course.</b> Students do the module on their own, and you supervise them. We suggest three meetings. In the first one, you talk about the question and the collection, in the second about the first results, and in the third about the draft of the report. The first meeting is the most important one, because most problems begin with a collection that cannot answer the question.</p>
+  <p><b>What you can ask for.</b> The report has the question, the collection, the results, the checks and all prompts. In every part, students also write one sentence that their result supports and one that it does not support. These two sentences show quickly what they understood.</p>
+  <p><b>Which method?</b> The parts are not equally difficult. Part 3 on topics is the hardest. Networks and similar texts are in the middle, and the others are easier. For a short version, we suggest parts 1, 2 and 5. Nobody needs “One step further”.</p>
+  <p><b>In class.</b> You can also use a part in a session. Students then choose “Together” at the top of the page and work in pairs. Part 4 needs four groups, one for each hearing, and in part 3 every pair changes another setting. One part probably fills 90 minutes if you leave out the own collection. No class has tried this yet.</p>
+  <p><b><a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a>.</b> In our tests it read tables in the format CSV but did not accept zip files. Parts 1, 2, 3 and 8 use a table as an attached file. Parts 4 and 6 use text that students paste into the chat, and part 7 uses pictures, at most four in one message. In part 5 students paste a list. When we attached a file in part 4, the chatbot wrote one program after the other and did not finish.</p>
+  <p><b>Topics.</b> With our settings, a topic model takes about one minute. Without settings, it was still running after 15 minutes. Please tell your students to use the settings on the page.</p>
+  <p><b>Tests.</b> We tested the chatbot on 1 January 2027 with an earlier table of 18 hearings. The table has changed a little since then, and some prompts are new. The methods in “One step further” and part 8 are new, and we have only tested them on our own computer. Try the prompts yourself before your students begin, because the chatbot changes too.</p>
+  <p><b>Language.</b> The speakers use the words of their time, and some older scans still have mistakes. Part 6 has a passage about crime with computers and one about the police state. Part 7 asks students to describe people, so please talk about respectful descriptions before you begin.</p>
+  <p><b>Worksheets.</b> These are the worksheets for groups: <a href="worksheets/course-collection.docx">The collection</a>, <a href="worksheets/course-words.docx">Words over time</a>, <a href="worksheets/course-topics.docx">Topics, critically</a>, <a href="worksheets/course-names.docx">People and places</a>, <a href="worksheets/course-networks.docx">Networks</a>, <a href="worksheets/course-tone.docx">Tone</a>, <a href="worksheets/course-pictures.docx">Pictures</a> and <a href="worksheets/course-similar.docx">Similar texts</a>. Each part also has one for a person alone, which you find when you choose “Alone” and “In a document” at the top of its page.</p>
 
   <h2 id="rights">Sources and rights</h2>
   <p>Works of the government of the United States are in the public domain in the United States (17 U.S.C. § 105). Before you teach with this material, please check what this means for the words of witnesses, who do not work for the government, and for use outside the United States.</p>
@@ -256,7 +286,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h3>The book</h3>
   <p>Theodore Wesley Koch, <i>War Libraries and Allied Studies</i> (New York, 1918), from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>. We divided it into 542 passages.</p>
   <h3 id="pictures">The 24 pictures</h3>
-  <p>If you want to do session 7, do it before you read this list. All pictures are from Wikimedia Commons, and we made them smaller.</p>
+  <p>If you want to do part 7, do it before you read this list. All pictures are from Wikimedia Commons, and we made them smaller.</p>
   <details><summary>Show the list with titles, makers and licences</summary>
   <ol class="sources">
     <li><a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_1.jpg" target="_blank" rel="noopener">The chess Turk, a chess machine with a person hidden inside</a>, 1789. Joseph Racknitz. Public domain.</li>

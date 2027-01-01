@@ -86,9 +86,30 @@ window.Course = (() => {
     show();
   };
 
+  /* ---------- 8. Similar texts ---------- */
+  const similar = () => {
+    let G = null; const stop = new Set(data('stop'));
+    const calc = R => {
+      const by = new Map(); R.forEach(r => { const k = r.year + ' ' + r.hearing; if (!by.has(k)) by.set(k, []); by.get(k).push(...tokens(r.text)); });
+      const names = [...by.keys()], D = [...by.values()], n = D.length, K = D.map(d => tally(d.filter(w => w.length > 1 && !stop.has(w)))), df = new Map(); K.forEach(k => k.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1)));
+      const X = K.map(k => { const v = new Map(); let s = 0; k.forEach((c, w) => { const x = c * (Math.log((1 + n) / (1 + df.get(w))) + 1); v.set(w, x); s += x * x; }); s = Math.sqrt(s); v.forEach((x, w) => v.set(w, x / s)); return v; });
+      const top = [...tally(D.flat())].sort((a, b) => b[1] - a[1]).slice(0, 50).map(x => x[0]), F = D.map(d => { const c = tally(d); return top.map(w => (c.get(w) || 0) / d.length); });
+      const Z = F.map(() => []); top.forEach((_, j) => { const c = F.map(f => f[j]), m = c.reduce((a, b) => a + b) / n, s = Math.sqrt(c.reduce((a, b) => a + (b - m) ** 2, 0) / n); c.forEach((x, i) => { Z[i][j] = s ? (x - m) / s : 0; }); });
+      const shared = (i, j) => [...X[i]].filter(([w]) => X[j].has(w)).map(([w, x]) => [w, x * X[j].get(w)]).sort((a, b) => b[1] - a[1]);
+      return { names, subject: (i, j) => shared(i, j).reduce((a, x) => a + x[1], 0), small: (i, j) => Z[i].reduce((a, z, k) => a + Math.abs(z - Z[j][k]), 0) / top.length, words: (i, j) => shared(i, j).slice(0, 8).map(x => x[0]) };
+    };
+    const show = () => {
+      const i = +$('hear').value, small = $('by').value === 'small', L = G.names.map((name, j) => ({ name, j, v: j === i ? 0 : G[small ? 'small' : 'subject'](i, j) })).filter(x => x.j !== i).sort((a, b) => small ? a.v - b.v : b.v - a.v).slice(0, 5);
+      bars($('alike'), L.map(x => ({ label: x.name, v: x.v, text: x.v.toFixed(2) }))); $('why').textContent = small ? 'These are distances, so the shortest bar is the most similar hearing.' : 'The words that connect the first pair most: ' + G.words(i, L[0].j).join(', ') + '.';
+    };
+    $('compare').addEventListener('click', () => { $('simsay').textContent = 'The page is comparing …'; load('data/hearings.csv').then(R => { if (!G) { G = calc(R); $('hear').replaceChildren(...G.names.map((h, i) => option(String(i), h))); $('hear').value = String(G.names.findIndex(h => h.startsWith('1982'))); } $('simsay').textContent = ''; $('simbox').hidden = false; show(); }, () => late($('simsay'))); });
+    ['hear', 'by'].forEach(i => $(i).addEventListener('change', show));
+    return {};
+  };
+
   /* ---------- The project ---------- */
   const study = () => {
-    const METHODS = [['words', 'Words'], ['topics', 'Topics'], ['names', 'Names'], ['tone', 'Tone']]; let own = null, file = '', rows = [];
+    const METHODS = [['words', 'Words'], ['topics', 'Topics'], ['names', 'Names'], ['tone', 'Tone'], ['similar', 'Similar texts']]; let own = null, file = '', rows = [];
     const prompts = () => METHODS.forEach(([k]) => { const p = $('p-' + k), i = $('in-' + k); if (!i) return; const v = i.value.split(',').map(x => x.trim()).filter(Boolean); p.textContent = v.length ? p.dataset.prompt.replace('[WORDS]', k === 'tone' ? v.map(x => '“' + x + '”').join(', ') : v.join(', ')) : p.dataset.prompt; });
     /* Ten rows by chance, the same ones for the same number */
     const chance = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -280,5 +301,5 @@ window.Course = (() => {
     return { start: () => { gallery(); scheme(); compare(); }, part: { at: $('schemes'), get: () => mine, set: d => { Object.keys(mine).forEach(k => delete mine[k]); Object.entries(d).forEach(([k, v]) => { if (P[k - 1] && v) mine[k] = { kind: '', people: '', doing: '', how: '', ...v }; }); }, lines: () => chosen().map(n => ['Picture ' + n, [mine[n].kind, mine[n].people !== '' ? mine[n].people + (String(mine[n].people) === '1' ? ' person' : ' people') : '', mine[n].doing, mine[n].how].filter(Boolean).join('; ') || 'not described yet']) } };
   };
 
-  return { study, mytable, collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
+  return { similar, study, mytable, collection, words, topics, people, networks, tone, pictures, copies, parse, csv, names, network, tokens, same };
 })();

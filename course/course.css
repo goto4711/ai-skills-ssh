@@ -93,3 +93,6 @@ table.small td, table.small th { font-size: 15px; }
 .method > summary { font-size: 18px; }
 #sample { max-height: 420px; padding: 10px 14px; }
 #sample p { margin: 0 0 12px; }
+.further { border: 1px solid #BEC6D1; border-left: 4px solid #E9B44C; border-radius: 6px; padding: 10px 16px; margin: 18px 0; }
+.further > summary { font-size: 18px; }
+.further details { margin-top: 12px; }

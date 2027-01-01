@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One collection, several methods</title>
-<meta name="description" content="The project at the end of the course: a group studies one collection with several methods">
+<title>Your own study</title>
+<meta name="description" content="One collection, several methods: the study that runs through the module">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
@@ -117,18 +117,18 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="small"><a href="../">&larr; Home</a> &middot; <a href="./">Digital research with a chatbot</a> &middot; <a href="../notes.html">My notes</a></p>
   <div class="top">
   <div>
-  <h1>One collection, several methods</h1>
-  <p class="sub">Digital research with a chatbot &middot; Project, <span class="g">two sessions of 90 minutes</span><span class="s">for one person, about three hours</span></p>
+  <h1>Your own study</h1>
+  <p class="sub">Digital research with a chatbot &middot; One collection, several methods</p>
   </div>
   <img class="art" src="img/course-project.svg" width="360" height="200" alt="Four tools point at the same collection of papers in the middle">
   </div>
 
   <div data-mode></div>
 
-  <p class="lead">In the seven sessions, you tried one method after the other. In this project you use several of them for the same question. Each method sees something else, and you find out what they can tell you together.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and a table.<span class="g"> Work in groups of three or four, and each of you needs a laptop. One of you writes on this page for the whole group.</span> It helps if you have done at least three of the sessions. <span class="g">You can stop after step 3 and do the rest in a second session.</span><span class="s">You can stop after every step.</span></p>
+  <p class="lead">This page goes with you through the module. At the beginning you choose a question and a collection here. Then you try two or three methods in their own parts, and come back to this page with your results. At the end, they become one report.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and a table.<span class="g"> You can also do this in a group of three or four. Each of you then takes another method, and one of you writes on this page.</span> Do parts 1 and 2 before you begin. You can stop after every step, and the page keeps what you write.</p>
 
-  <h2>1. A collection and a question <span class="time">&middot; 30 minutes</span></h2>
+  <h2>1. A collection and a question</h2>
   <ol class="steps">
     <li><b>Choose a collection.</b> Take your own table, or our table with the 20 hearings. The page <a href="table.html">Make your own table</a> helps you to make and check one.</li>
     <li><b>Ask one question</b> that nobody can answer by reading a single text. For our hearings, you could take one of these.
@@ -144,7 +144,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect</label>
   <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. By hand, ten rows <span class="time">&middot; 25 minutes</span></h2>
+  <h2>2. By hand, ten rows</h2>
   <p><span class="g">All of you read the same ten rows. The page chooses them by chance. If you use the same number and the same word, each of you gets the same rows on your own computer.</span><span class="s">Read ten rows before you use a chatbot. The page chooses them by chance.</span></p>
   <div class="pair2"><div><label for="must">Only rows with this word (can stay empty)</label><input type="text" id="must" autocomplete="off"></div><div><label for="seed">Any number from 1 to 999</label><input type="number" id="seed" min="1" max="999" value="1"></div></div>
   <label for="owntable">Your own table (.csv), if you do not use ours</label><input type="file" id="owntable" accept=".csv,.tsv,.txt,text/csv" data-nosave>
@@ -160,10 +160,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="t"><label for="byhand">What <span class="g">we</span><span class="s">I</span> found in the ten rows by hand</label>
   <textarea id="byhand" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>3. <span class="g">One method for each of you</span><span class="s">Two methods</span> <span class="time">&middot; 35 minutes</span></h2>
-  <p><span class="g">Now each of you takes another method. Work at the same time, each in your own chat. A group of three can leave out one of the four.</span><span class="s">Take two of these methods, and use a new chat for each of them.</span> Do what you did in the sessions. Ask, check three places by hand and change one setting.</p>
+  <h2>3. Your methods</h2>
+  <p><span class="g">Each of you takes another method, in your own chat.</span><span class="s">Choose two or three methods that fit your question. One is not enough, because you then cannot see what comes from the method.</span> Do the part of the module first, with our data, and then come back here with your own table. Ask, check three places by hand and change one setting.</p>
   <p class="small muted">Open your method. The prompts are a beginning, and you can change them so that they fit your question.</p>
-  <details class="method" id="m-words"><summary>Words <span class="small muted">(session 2)</span></summary>
+  <details class="method" id="m-words"><summary>Words <span class="small muted">(part 2)</span></summary>
   <p>Attach the table. One program counts your words in all rows.</p>
   <div class="input"><label for="in-words">Words to count, with commas between them</label><input type="text" id="in-words" placeholder="privacy, private, secret" autocomplete="off"></div>
   <pre class="spec" id="p-words" tabindex="0" data-prompt="I have attached a table with texts. The texts are in the column “text”, and the year is in the column “year” if there is one.
@@ -181,7 +181,7 @@ At the end, tell me in at most four sentences what you decided without asking me
   <div class="t"><label for="c-words">Words, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
   <textarea id="c-words" rows="2" autocomplete="off"></textarea></div>
   </details>
-  <details class="method" id="m-topics"><summary>Topics <span class="small muted">(session 3)</span></summary>
+  <details class="method" id="m-topics"><summary>Topics <span class="small muted">(part 3)</span></summary>
   <p>Attach the table. This works best with more than 200 rows. If you have fewer, take another method.</p>
   <pre class="spec" id="p-topics" tabindex="0" data-prompt="I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (LDA). Use exactly these settings: 6 topics, random start 1, 50 rounds. Leave out the usual small words of the language of the texts, and all words that occur in more than a fifth of the rows.
 
@@ -194,8 +194,8 @@ For each topic, give me the ten strongest words and the numbers of the three row
   <div class="t"><label for="c-topics">Topics, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
   <textarea id="c-topics" rows="2" autocomplete="off"></textarea></div>
   </details>
-  <details class="method" id="m-names"><summary>Names and a network <span class="small muted">(sessions 4 and 5)</span></summary>
-  <p>Copy the prompt and the ten rows from step 2 into one message. To draw the network, put the lines into the page of <a href="networks.html">session 5</a>.</p>
+  <details class="method" id="m-names"><summary>Names and a network <span class="small muted">(parts 4 and 5)</span></summary>
+  <p>Copy the prompt and the ten rows from step 2 into one message. To draw the network, put the lines into the page of <a href="networks.html">part 5</a>.</p>
   <pre class="spec" id="p-names" tabindex="0" data-prompt="Below are ten texts. Each one begins with its number. Read them and write down every person, company, organisation and country that is named in them. Do not use a program.
 
 Give me one line for each name in each text, with a semicolon between the three parts: number of the text; name; kind (person, company, organisation or country). After the lines, tell me which people are in the texts without a name.">Below are ten texts. Each one begins with its number. Read them and write down every person, company, organisation and country that is named in them. Do not use a program.
@@ -207,7 +207,7 @@ Give me one line for each name in each text, with a semicolon between the three 
   <div class="t"><label for="c-names">Names and a network, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
   <textarea id="c-names" rows="2" autocomplete="off"></textarea></div>
   </details>
-  <details class="method" id="m-tone"><summary>Tone <span class="small muted">(session 6)</span></summary>
+  <details class="method" id="m-tone"><summary>Tone <span class="small muted">(part 6)</span></summary>
   <p>Copy the prompt and the ten rows from step 2 into one message. Decide on your own before you read the answer.</p>
   <div class="input"><label for="in-tone">Two words for the tone, with a comma between them</label><input type="text" id="in-tone" placeholder="trust, mistrust" autocomplete="off"></div>
   <pre class="spec" id="p-tone" tabindex="0" data-prompt="Below are ten texts. Each one begins with its number. Read every text and decide whether its tone is [WORDS], both or neither. Do not use a program.
@@ -221,11 +221,28 @@ Give me one table with the number, your decision, the words in the text that led
   <div class="t"><label for="c-tone">Tone, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
   <textarea id="c-tone" rows="2" autocomplete="off"></textarea></div>
   </details>
+  <details class="method" id="m-similar"><summary>Similar texts <span class="small muted">(part 8)</span></summary>
+  <p>Attach the table. Write into the brackets which rows belong to one text.</p>
+  <pre class="spec" id="p-similar" tabindex="0" data-prompt="I have attached a table with texts in the column “text”. Put all rows with the same [NAME OF THE COLUMN, for example year or author] together, so that you have one text for each of them.
 
-  <h2>4. Put the results next to each other <span class="time">&middot; 35 minutes</span></h2>
+Write and run a program that compares every two of these texts. Leave out the usual small words of their language, weigh the other words with TF-IDF and use the cosine similarity. For each text, name the two texts that are most similar to it, with the number, and the five words that make them similar.
+
+At the end, tell me in at most four sentences what you decided without asking me.">I have attached a table with texts in the column “text”. Put all rows with the same [NAME OF THE COLUMN, for example year or author] together, so that you have one text for each of them.
+
+Write and run a program that compares every two of these texts. Leave out the usual small words of their language, weigh the other words with TF-IDF and use the cosine similarity. For each text, name the two texts that are most similar to it, with the number, and the five words that make them similar.
+
+At the end, tell me in at most four sentences what you decided without asking me.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="p-similar">Copy the prompt</button><span role="status"></span></div>
+  <div class="t"><label for="r-similar">Similar texts, what this method shows in one sentence</label>
+  <textarea id="r-similar" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="c-similar">Similar texts, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
+  <textarea id="c-similar" rows="2" autocomplete="off"></textarea></div>
+  </details>
+
+  <h2>4. Put the results next to each other</h2>
   <ol class="steps">
     <li class="g"><b>Each of you explains one result</b> in two minutes. The others ask who decided it, the collection, the program, the chatbot or you.</li>
-    <li class="s"><b>Put your two results next to each other</b> and the answers by hand below them.</li>
+    <li class="s"><b>Put your results next to each other</b> and the answers by hand below them.</li>
     <li><b>Look for a contradiction.</b> Does one method show something that another one does not? For example, a word can become more frequent while nobody speaks about it with fear.</li>
     <li><b>Go back to the rows.</b> Find one row that supports your answer and one that speaks against it.</li>
     <li><b>Try to be wrong.</b> Take the result that you like best, and check it with another method.</li>
@@ -237,8 +254,8 @@ Give me one table with the number, your decision, the words in the text that led
   <div class="t"><label for="rows">One row that supports <span class="g">our</span><span class="s">my</span> answer and one that speaks against it, with their numbers</label>
   <textarea id="rows" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>5. Write one report <span class="time">&middot; 25 minutes</span></h2>
-  <p>Write two sentences as in every session. <span class="h">The page then puts everything together into one report that somebody else can test.</span><span class="d">Then put everything together in your document, with the prompts at the end.</span></p>
+  <h2>5. Write one report</h2>
+  <p>Write two sentences as in every part. <span class="h">The page then puts everything together into one report that somebody else can test.</span><span class="d">Then put everything together in your document, with the prompts at the end.</span></p>
   <div class="t"><label for="yes">A sentence that the result supports</label>
   <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
   <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
@@ -250,8 +267,8 @@ Give me one table with the number, your decision, the words in the text that led
   <div class="copyrow noprint"><button type="button" data-copy="report">Copy the report</button><span role="status"></span></div></div>
   <p class="small">Say in the report that you used a chatbot, and which one. The prompts at the end show what you asked.</p>
 
-  <h2>6. <span class="g">Show it to the others</span><span class="s">Read it again</span> <span class="time">&middot; 30 minutes</span></h2>
-  <p class="g">Each group shows its report for five minutes. The other groups have one task. They look for the sentence that the result does not support.</p>
+  <h2>6. <span class="g">Show it to the others</span><span class="s">Read it again</span></h2>
+  <p class="g">Show your report to another group or to your lecturer. They have one task, and look for the sentence that the result does not support.</p>
   <p class="s">Put the report away for a day. Then read it as if somebody else had written it, and look for the sentence that the result does not support.</p>
   <ul>
     <li>Which decision changed the result most, and who made it?</li>
@@ -269,12 +286,12 @@ Give me one table with the number, your decision, the words in the text that led
 
   <div class="box"><b>Why.</b> One method always gives you a result. Only a second one shows you how much of it came from the method.</div>
   <div data-keep></div>
-  <p class="small muted">Draft, January 2027. We have not tried this project with a class or in a chatbot yet.</p>
+  <p class="small muted">Draft, January 2027. We have not tried this page with a class yet, and not all prompts in a chatbot.</p>
 </div>
 <script>
 {
   const page = Course.study();
-  Notes.start({ unit: 'course-project', title: 'One collection, several methods', parts: {} });
+  Notes.start({ unit: 'course-project', title: 'Your own study', parts: {} });
   if (page && page.start) page.start();
   Course.copies();
 }

@@ -118,18 +118,18 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="top">
   <div>
   <h1>Who was invited to speak?</h1>
-  <p class="sub">Digital research with a chatbot &middot; Session 1, The collection &middot; <span class="g">90 minutes</span><span class="s">for one person</span></p>
+  <p class="sub">Digital research with a chatbot &middot; Part 1, The collection &middot; <span class="g">for two or more</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/course-collection.svg" width="360" height="200" alt="A table with speakers, and one place at the witness table is empty">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="./">&larr; The course</a></span><span><a href="./">All seven sessions</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Parts, top"><span><a href="./">&larr; The module</a></span><span><a href="./">All parts</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
 
   <div data-mode></div>
 
-  <p class="lead">Every analysis begins with a collection, and somebody has made it. In this session you get to know a table with seventy years of talk about computers in the Congress of the United States. You count who speaks in it, and you ask who is missing.</p>
+  <p class="lead">Every analysis begins with a collection, and somebody has made it. In this part you get to know a table with seventy years of talk about computers in the Congress of the United States. You count who speaks in it, and you ask who is missing.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> You do not need to write any code.</p>
 
-  <h2>1. By hand, ten guests <span class="time">&middot; 20 minutes</span></h2>
+  <h2>1. By hand, ten guests</h2>
   <p>In the last seventy years, the Congress of the United States has often asked people to come and speak about computers. Such a meeting is called a <b>hearing</b>. Members of Congress ask questions, and <b>witnesses</b> answer them. Witnesses are the guests, for example the head of a company or a professor. We made a table from 20 of these hearings, from 1955 to 2023.</p>
   <p>Here are ten of the guests. Which group would you put them in? “Civil society” means associations and other groups of citizens that are not a part of the government and do not work for profit.</p>
   <ol class="steps">
@@ -154,7 +154,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="t"><label for="expect">Before the chatbot counts, which group do <span class="g">we</span><span class="s">I</span> expect to speak most, and which one least?</label>
   <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. Ask for a program <span class="time">&middot; 10 minutes</span></h2>
+  <h2>2. Ask for a program</h2>
   <p>A chatbot can count a large table if it writes a small <b>program</b> for it, which is a list of steps that a computer follows. UvA AI Chat can also run the program. It reads tables in the format <b>CSV</b>, a simple text file with one line for each row.</p>
   <ol class="steps">
     <li>Download the table. It has 1,129 rows and about 718 KB. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
@@ -171,7 +171,7 @@ Write and run a program that does only this:
 Use every row, and do not correct anything in the table. At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
 
-  <h2>3. Test it <span class="time">&middot; 20 minutes</span></h2>
+  <h2>3. Test it</h2>
   <p>We cannot check all the numbers, but we can check a few for which we know the right answer. Two tests are enough here, and then there is one question.</p>
   <ol class="steps">
     <li><b>The number of rows.</b> The table has 1,129 rows, without the line with the names of the columns. Did the chatbot find the same number?</li>
@@ -186,7 +186,7 @@ Use every row, and do not correct anything in the table. At the end, tell me in 
   <details id="rowanswer"><summary>What the page counts</summary><p id="rowcount"></p></details>
   </div>
 
-  <h2>4. Change one setting <span class="time">&middot; 20 minutes</span></h2>
+  <h2>4. Change one setting</h2>
   <p>The groups are not in the minutes of the hearings. We made them, and another person would make others. What happens to the result if we change only one of them?</p>
   <ol class="steps">
     <li>Send the prompt in the same chat. Then make the same change with the fields below the prompt, and compare.</li>
@@ -219,8 +219,8 @@ Show me the new table with one line for each year and a last line with the sum o
   <textarea id="doubts" rows="2" autocomplete="off"></textarea></div>
   <p>Only now ask the chatbot in the same chat for three reasons why the table could mislead us. Did it find one that you do not have, and do you have one that it did not find?</p>
 
-  <h2>5. Two sentences <span class="time">&middot; 10 minutes</span></h2>
-  <p>Write two sentences about the question of this session. The second one helps you to see where the numbers end.</p>
+  <h2>5. Two sentences</h2>
+  <p>Write two sentences about the question of this part. The second one helps you to see where the numbers end.</p>
   <div class="t"><label for="yes">A sentence that the result supports</label>
   <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
   <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
@@ -236,7 +236,7 @@ Show me the new table with one line for each year and a last line with the sum o
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time">&middot; 10 minutes</span></h2>
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
   <p class="g">Each pair reads out its two sentences. The others say where the second sentence goes too far.</p>
   <p class="s">Read your two sentences again. Where does the second one go too far?</p>
   <ul>
@@ -254,12 +254,22 @@ Show me the new table with one line for each year and a last line with the sum o
 
   <div class="box"><b>Why.</b> A table looks neutral, but every row is there because somebody invited a person, wrote down the words and chose them for the table. If you know these steps, you can say what the numbers stand for.</div>
 
-  <h2>For your own collection</h2>
-  <p>You can make a table like ours from your own texts. Most sessions of the course then also work with your material.</p>
-  <p><a class="try" href="table.html">Make your own table</a></p>
+  <h2 id="own">Now with your own collection</h2>
+  <p>Choose a collection that could answer a question of yours. A few hundred short texts are enough to begin with.</p>
+  <ol class="steps">
+    <li>Write down one question, and where the texts for it are.</li>
+    <li><a href="table.html">Make your own table</a>. That page also checks a table that you already have.</li>
+    <li>Count the rows for each year and for each group, with the first prompt of this part. Change the names of the columns in it.</li>
+    <li>Ask the same as above. Who made this collection, and who is missing in it?</li>
+  </ol>
+  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
+  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
+  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
+  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="./">&larr; The course</a></span><span><a href="./">All seven sessions</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Parts, bottom"><span><a href="./">&larr; The module</a></span><span><a href="./">All parts</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

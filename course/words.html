@@ -118,18 +118,18 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="top">
   <div>
   <h1>What do we call people?</h1>
-  <p class="sub">Digital research with a chatbot &middot; Session 2, Words over time &middot; <span class="g">90 minutes</span><span class="s">for one person</span></p>
+  <p class="sub">Digital research with a chatbot &middot; Part 2, Words over time &middot; <span class="g">for two or more</span><span class="s">for one person</span></p>
   </div>
   <img class="art" src="img/course-words.svg" width="360" height="200" alt="A line of words goes up and down above a row of years">
   </div>
-  <nav class="sessions" aria-label="Sessions, top"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All seven sessions</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Parts, top"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All parts</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
 
   <div data-mode></div>
 
-  <p class="lead">Words for people change, and with them the idea of what a person may do. In this session you follow three words through almost seventy years. You make a chart, and then you try to find out why the chart could be wrong.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in session 1, but you can also begin here.</p>
+  <p class="lead">Words for people change, and with them the idea of what a person may do. In this part you follow three words through almost seventy years. You make a chart, and then you try to find out why the chart could be wrong.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in part 1, but you can also begin here.</p>
 
-  <h2>1. By hand, eight passages <span class="time">&middot; 20 minutes</span></h2>
+  <h2>1. By hand, eight passages</h2>
   <p>When people talk about computers, they also say who is affected. Sometimes they speak of <i>workers</i>, sometimes of <i>citizens</i> and sometimes of <i>consumers</i>, which means people who buy or use something. These words may stand for the same person. We follow them through 20 hearings of the US Congress, which are meetings in which Congress asks guests about a subject.</p>
   <ol class="read" data-quote>
     <li><span class="small muted">Vance Packard, 1966, row 62</span><br>I think also it would be very helpful if the Congress did look into the practices of these investigating agencies such as the credit bureaus that accumulate fantastic amounts of data about individual <b>citizens</b> and, in the absence of stiff regulations controlling them, have rather relaxed policies about exchanging information with other people.</li>
@@ -150,7 +150,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect to find, for worker, citizen and consumer, between 1955 and 2023</label>
   <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. Ask for a program <span class="time">&middot; 10 minutes</span></h2>
+  <h2>2. Ask for a program</h2>
   <ol class="steps">
     <li>Download the table. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
     <li>Open a <b>new chat</b>, attach the file and send it together with the prompt.</li>
@@ -164,7 +164,7 @@ Give me one table with the year, the number of all words, and for each pair how 
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
   <p>The hearings are not equally long. “Per 1,000 words” means how often we would meet the word if we read a thousand words of that year. This makes the years easier to compare.</p>
 
-  <h2>3. Test it <span class="time">&middot; 20 minutes</span></h2>
+  <h2>3. Test it</h2>
   <p>Our page counts the same words in another way, without a chatbot. If both have the same numbers, they are probably right.</p>
   <p class="noprint"><button type="button" class="ghost" data-word="worker workers">worker, workers</button> <button type="button" class="ghost" data-word="citizen citizens">citizen, citizens</button> <button type="button" class="ghost" data-word="consumer consumers">consumer, consumers</button></p>
   <div class="set"><div><label for="word">One or more words</label><input type="text" id="word" data-quiet autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label for="unit">What do the bars show?</label><select id="unit" data-quiet><option value="number">how often</option><option value="per">per 1,000 words</option></select></div><div><label for="leave">Leave out</label><select id="leave" data-nosave><option value="">nothing</option></select></div></div>
@@ -184,7 +184,7 @@ Give me one table with the year, the number of all words, and for each pair how 
   <div class="t"><label for="doubts">Three reasons why the chart could mislead somebody. Write them down before you ask the chatbot</label>
   <textarea id="doubts" rows="3" autocomplete="off"></textarea></div>
 
-  <h2>4. Change one setting <span class="time">&middot; 20 minutes</span></h2>
+  <h2>4. Change one setting</h2>
   <ol class="steps">
     <li>Send the prompt below in the same chat, and compare the answer with your own doubts.</li>
     <li>Choose <b>one</b> of its reasons and check it in the table. For example, does one hearing or one speaker carry the whole peak?</li>
@@ -193,7 +193,7 @@ Give me one table with the year, the number of all words, and for each pair how 
   <pre class="spec" id="prompt2" tabindex="0">Give me three reasons why this chart could mislead somebody. For each reason, name one year and its number in the table, so that I can check it. Do not draw a new chart.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
 
-  <h2>5. Two sentences <span class="time">&middot; 10 minutes</span></h2>
+  <h2>5. Two sentences</h2>
   <div class="t"><label for="yes">A sentence that the result supports</label>
   <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
   <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
@@ -209,7 +209,7 @@ Give me one table with the year, the number of all words, and for each pair how 
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span> <span class="time">&middot; 10 minutes</span></h2>
+  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
   <p class="g">Three pairs show their chart for one minute and say which hearing they left out. Then talk about the questions.</p>
   <p class="s">Look at your chart again and answer the questions.</p>
   <ul>
@@ -227,14 +227,39 @@ Give me one table with the year, the number of all words, and for each pair how 
 
   <div class="box"><b>Why.</b> A line that goes up looks like history. It can also show that somebody chose a hearing with the word in its title. You can only see the difference if you read the lines behind the numbers.</div>
 
-  <h2>For your own collection</h2>
-  <p>The page can also count in your own table. It needs a CSV file with a column <i>text</i>, and with a column <i>year</i> for the bars. The page <a href="table.html">Make your own table</a> helps you to get one. The file stays in your browser.</p>
+  <h2 id="own">Now with your own collection</h2>
+  <p>This page can also count in your own table. The file stays in your browser.</p>
+  <ol class="steps">
+    <li>Load your table here. If you do not have one yet, <a href="table.html">make your own table</a>.</li>
+    <li>Choose two or three words that belong to your question, and count them with the tool in step 3.</li>
+    <li>Read ten of the lines. Does the word always mean what you think?</li>
+    <li>Look for the year, the author or the text that carries the highest number. Does your story still hold without it?</li>
+  </ol>
   <label for="mytable">Your table (.csv)</label><input type="file" id="mytable" accept=".csv,text/csv" data-nosave>
   <p class="small" id="mysay" role="status"></p>
   <p><button type="button" class="ghost" id="hearingsback" hidden>Back to the hearings</button></p>
+  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
+  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
+  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
+  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+
+  <details class="further"><summary>One step further: compare two groups</summary>
+  <p>Years are not the only thing that you can compare. We can also compare two groups of speakers. We count a word per 1,000 words in each group and divide the larger number by the smaller one. We also ask in how many hearings the difference goes the same way. In our table this is a fair comparison, because both groups sit in the same room and speak about the same subject.</p>
+  <p><b>By hand.</b> Group A says <i>you</i> 6 times in 200 words, and group B says it 2 times in 100 words. Who says it more often, and how much?</p>
+  <pre class="spec" id="further1" tabindex="0">I have attached a table with turns of speech. Write and run a program that compares the rows with “Congress” in the column “group” with the rows with “company” in the same column. Use only the column “text” for counting.
+
+Count the words you, we, think and bank, whole words only, in capital and small letters. Count “you” in “you’re” too, and do the same for the other words. For each word and each group, give me how often it occurs and how often per 1,000 words. Then count in how many hearings Congress has the higher number per 1,000 words. Use only hearings in which both groups speak. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
+  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
+  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
+  <details><summary>What we found</summary><p>Group A says it 30 times per 1,000 words and group B 20 times. This is 1.5 times as often, and not three times.</p>
+  <div class="tablewrap"><table class="small"><thead><tr><th scope="col">Word</th><th scope="col">Congress, per 1,000</th><th scope="col">Companies, per 1,000</th><th scope="col">Congress higher in</th></tr></thead><tbody><tr><td>you</td><td>918 times, 22.3</td><td>311 times, 10.5</td><td>17 of 18 hearings</td></tr><tr><td>we</td><td>464 times, 11.3</td><td>646 times, 21.9</td><td>3 of 18</td></tr><tr><td>think</td><td>156 times, 3.8</td><td>240 times, 8.1</td><td>5 of 18</td></tr><tr><td>bank</td><td>18 times, 0.4</td><td>0 times</td><td>2 of 18</td></tr></tbody></table></div>
+  <p><b>Be careful.</b> It is tempting to say that Congress thinks less. But members of Congress ask, and guests answer, so the words may only show who has which task in the room. <i>Bank</i> looks like the largest difference, but only a few people say it, and partly in “data bank”.</p></details>
+  </details>
 
   <div data-keep></div>
-  <nav class="sessions" aria-label="Sessions, bottom"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All seven sessions</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
+  <nav class="sessions" aria-label="Parts, bottom"><span><a href="collection.html">&larr; 1. The collection</a></span><span><a href="./">All parts</a></span><span><a href="topics.html">3. Topics, critically &rarr;</a></span></nav>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

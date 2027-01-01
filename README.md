@@ -14,9 +14,9 @@ Eight short units and a project for research and study, by the [Deep Culture pro
 | Answer for it | `answer.html` |
 | Bringing it all together (project) | `project.html`, and `own.html` for a second round with the student’s own material |
 
-The second part is a course, *Digital research with a chatbot*, with seven sessions of 90 minutes. It has its own folder `course/`, with its own tables, pictures and worksheets, and shares only `notes.js`, `notes.css` and `notes.html` with the units.
+The second part is a module for independent work, *Digital research with a chatbot*. Students choose a question and a collection of their own and study it with two or three of eight methods. They try each method with our data first. It has its own folder `course/`, with its own tables, pictures and worksheets, and shares only `notes.js`, `notes.css` and `notes.html` with the units.
 
-| Session | Page |
+| Part | Page |
 |---|---|
 | Overview, for lecturers, sources and rights | `course/index.html` |
 | 1. The collection | `course/collection.html` |
@@ -26,11 +26,12 @@ The second part is a course, *Digital research with a chatbot*, with seven sessi
 | 5. Networks | `course/networks.html` |
 | 6. Tone | `course/tone.html` |
 | 7. Pictures | `course/pictures.html` |
-| Project, one collection and several methods | `course/project.html` |
+| 8. Similar texts | `course/similar.html` |
+| Your own study, the page that goes through the whole module | `course/project.html` |
 | Help with making and checking a CSV table | `course/table.html` |
 | The files and prompts in one folder, for Copilot and similar programs | `course/folder.html` and `course/digital-research-with-a-chatbot.zip` |
 
-The course uses `course/course.js` and `course/course.css`, the tables `course/data/hearings.csv` (20 hearings of the US Congress about computers) and `course/data/war-libraries-table.csv` (the book of 1918 in passages), and the pictures `course/img/ai-*.jpg` from Wikimedia Commons. The overview lists all sources with their licences. A page loads a table only when a student needs it.
+The module uses `course/course.js` and `course/course.css`, the tables `course/data/hearings.csv` (20 hearings of the US Congress about computers) and `course/data/war-libraries-table.csv` (the book of 1918 in passages), and the pictures `course/img/ai-*.jpg` from Wikimedia Commons. The overview lists all sources with their licences. A page loads a table only when a student needs it.
 
 Every page works for groups and for one person alone, with a switch at the top. `notes.js` and `notes.css` belong to all pages. They hold the two switches (together or alone, on the page or in a document) and save the notes of a student in the browser (localStorage), without an account or a server. `project.js` holds the steps of the two project pages. `analyse.js` counts the words, reads the table of places, measures the pictures and calculates the topics. It uses `book.js` with the text of the book, `map.js` with the outlines of countries (Natural Earth, public domain) and the twelve pictures `img/book-*.jpg` from the same book. `notes.html` shows all notes and can download, load and delete them. Pasted texts, such as the comments in `code.html` and the post in `read.html`, are not saved, but the answers of the chatbot are.
 

@@ -3,8 +3,8 @@
    A page calls Notes.start({ unit, title, parts }) at the end.
    Fields with an id are saved, except those with data-nosave. */
 window.Notes = (() => {
-  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'analyse', 'interpret', 'ask', 'code', 'answer', 'project', 'own', 'course-collection', 'course-words', 'course-topics', 'course-names', 'course-networks', 'course-tone', 'course-pictures', 'course-project'];
-  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', analyse: 'Analyse', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question', 'course-collection': 'Course 1, The collection', 'course-words': 'Course 2, Words over time', 'course-topics': 'Course 3, Topics', 'course-names': 'Course 4, People and places', 'course-networks': 'Course 5, Networks', 'course-tone': 'Course 6, Tone', 'course-pictures': 'Course 7, Pictures', 'course-project': 'Course, the project' };
+  const P = 'ai-skills-ssh:', UNITS = ['find', 'read', 'look', 'analyse', 'interpret', 'ask', 'code', 'answer', 'project', 'own', 'course-collection', 'course-words', 'course-topics', 'course-names', 'course-networks', 'course-tone', 'course-pictures', 'course-similar', 'course-project'];
+  const NAMES = { find: 'Find and collect', read: 'Read', look: 'Look', analyse: 'Analyse', interpret: 'Interpret', ask: 'Ask', code: 'Code', answer: 'Answer for it', project: 'Bringing it all together', own: 'Bringing it all together: your own question', 'course-collection': 'Digital research 1, The collection', 'course-words': 'Digital research 2, Words over time', 'course-topics': 'Digital research 3, Topics', 'course-names': 'Digital research 4, People and places', 'course-networks': 'Digital research 5, Networks', 'course-tone': 'Digital research 6, Tone', 'course-pictures': 'Digital research 7, Pictures', 'course-similar': 'Digital research 8, Similar texts', 'course-project': 'Digital research, your own study' };
   const root = document.documentElement, make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   let works = true, mode = 'together', write = 'page';
   const get = k => { try { return localStorage.getItem(P + k); } catch (e) { works = false; return null; } };
@@ -13,7 +13,9 @@ window.Notes = (() => {
   const read = u => { try { const d = JSON.parse(get(u) || 'null'); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; } };
   const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const wanted = /[?&](alone|together)\b/.exec(location.search);
-  mode = wanted ? wanted[1] : get('mode') === 'alone' ? 'alone' : 'together';
+  /* The module is for independent work, so it begins with "alone" */
+  const usual = /\/course\//.test(location.pathname) ? 'alone' : 'together', chosen = get('mode');
+  mode = wanted ? wanted[1] : chosen === 'alone' || chosen === 'together' ? chosen : usual;
   root.classList.toggle('alone', mode === 'alone');
   const where = /[?&](document|page)\b/.exec(location.search);
   write = where ? where[1] : get('write') === 'document' ? 'document' : 'page';
