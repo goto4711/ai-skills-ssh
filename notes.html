@@ -131,7 +131,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     if (!units.length) { out.append(make('p', Notes.works() ? 'There are no notes yet. Open a unit and write something.' : 'This browser does not save notes.')); return; }
     units.forEach(([u, d]) => {
       out.append(make('h2', Notes.names[u]));
-      const p = make('p', 'Last change: ' + Notes.day(d.at) + '. ', 'small muted'), a = make('a', 'Go on with this unit'); a.href = u.replace('course-', 'course/') + '.html'; a.className = 'noprint'; p.append(a); out.append(p);
+      const p = make('p', 'Last change: ' + Notes.day(d.at) + '. ', 'small muted'), a = make('a', 'Go on with this unit'); a.href = u + '.html'; a.className = 'noprint'; p.append(a); out.append(p);
       d.lines.forEach(([l, t]) => { out.append(make('h3', l)); const q = make('p', t); q.style.whiteSpace = 'pre-wrap'; q.style.overflowWrap = 'anywhere'; out.append(q); });
     });
   };

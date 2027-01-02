@@ -14,24 +14,7 @@ Eight short units and a project for research and study, by the [Deep Culture pro
 | Answer for it | `answer.html` |
 | Bringing it all together (project) | `project.html`, and `own.html` for a second round with the student’s own material |
 
-The second part is a course for independent work, *Digital research with a chatbot*. Students choose a question and a collection of their own and study it with two or three of eight methods. They try each method with our data first. It has its own folder `course/`, with its own tables, pictures and worksheets, and shares only `notes.js`, `notes.css` and `notes.html` with the units.
-
-| Part | Page |
-|---|---|
-| Overview, for lecturers, sources and rights | `course/index.html` |
-| 1. The collection | `course/collection.html` |
-| 2. Words over time | `course/words.html` |
-| 3. Topics, critically | `course/topics.html` |
-| 4. People and places | `course/names.html` |
-| 5. Networks | `course/networks.html` |
-| 6. Tone | `course/tone.html` |
-| 7. Pictures | `course/pictures.html` |
-| 8. Similar texts | `course/similar.html` |
-| Your own study, the page that goes through the whole course | `course/project.html` |
-| Help with making and checking a CSV table | `course/table.html` |
-| The files and prompts in one folder, for Copilot and similar programs | `course/folder.html` and `course/digital-research-with-a-chatbot.zip` |
-
-The course uses `course/course.js` and `course/course.css`, the table `course/data/hearings.csv` (20 hearings of the US Congress about computers), and the pictures `course/img/ai-*.jpg` from Wikimedia Commons. The files `course/img/picture-*.jpg` are the same pictures with their number in a white strip, and the pictures `course/img/chatbot-*.png` come from our tests in UvA AI Chat. The overview lists all sources with their licences. A page loads a table only when a student needs it.
+The course *Digital research with a chatbot* was part of this site until 2 January 2027. It now has its own website, https://goto4711.github.io/digital-research-ssh-chatbots/, and its own repository, `goto4711/digital-research-ssh-chatbots`. The pages in `course/` only lead to the new address.
 
 Every page works for groups and for one person alone, with a switch at the top. `notes.js` and `notes.css` belong to all pages. They hold the two switches (together or alone, on the page or in a document) and save the notes of a student in the browser (localStorage), without an account or a server. `project.js` holds the steps of the two project pages. `analyse.js` counts the words, reads the table of places, measures the pictures and calculates the topics. It uses `book.js` with the text of the book, `map.js` with the outlines of countries (Natural Earth, public domain) and the twelve pictures `img/book-*.jpg` from the same book. `notes.html` shows all notes and can download, load and delete them. Pasted texts, such as the comments in `code.html` and the post in `read.html`, are not saved, but the answers of the chatbot are.
 
