@@ -163,7 +163,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
 Write and run a program that counts three pairs of words in the column “text” for each year: worker and workers, citizen and citizens, consumer and consumers. Count whole words only, in capital and small letters. Count workers&#x27; as workers.
 
-Give me one table with the year, the number of all words, and for each pair how often it occurs and how often it occurs per 1,000 words. Do not draw anything yet. At the end, tell me in at most four sentences what you decided without asking me.</pre>
+Give me one table with the year, the number of all words, and for each pair how often it occurs and how often it occurs per 1,000 words. Do not draw anything yet. At the end, tell me in at most four sentences what you decided without asking me.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
   <p>The hearings are not equally long. “Per 1,000 words” means how often we would meet the word if we read a thousand words of that year. This makes the years easier to compare.</p>
 
@@ -200,20 +202,26 @@ Give me one table with the year, the number of all words, and for each pair how 
 
 Place the bars on a real line of time, so that we can see the gaps between the hearings. Write above each bar how often the words really occur. Do not connect the bars with a line, and do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Why did we ask for bars and not for a line? What would a line between 1955 and 1966 say?</li>
     <li>Why could this chart still mislead somebody? Find three reasons before you ask the chatbot.</li>
     <li>Now send the second prompt, and compare its reasons with yours. Check one of them in the table.</li>
   </ol>
-  <pre class="spec" id="prompt2" tabindex="0">Give me three reasons why this chart could mislead somebody. For each reason, name one year and its number in the table, so that I can check it. Do not draw a new chart.</pre>
+  <pre class="spec" id="prompt2" tabindex="0">Give me three reasons why this chart could mislead somebody. For each reason, name one year and its number in the table, so that I can check it. Do not draw a new chart.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <details class="further"><summary>An extra exercise: lines instead of bars</summary>
   <p>Most charts about words over time have lines. Try it, and see what changes. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use the same numbers per 1,000 words again. Write and run a program that draws them as three lines in one chart, with one colour for each pair of words. Put all years at the same distance from each other. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Put the two pictures next to each other. Which one tells the better story, and which one is more honest? Where does a line go through years in which we have no hearing?</p>
   </details>
@@ -257,7 +265,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p><b>By hand.</b> Group A says <i>you</i> 6 times in 200 words, and group B says it 2 times in 100 words. Who says it more often, and how much?</p>
   <pre class="spec" id="further1" tabindex="0">I have attached a table with turns of speech. Write and run a program that compares the rows with “Congress” in the column “group” with the rows with “company” in the same column. Use only the column “text” for counting.
 
-Count the words you, we, think and bank, whole words only, in capital and small letters. Count “you” in “you’re” too, and do the same for the other words. For each word and each group, give me how often it occurs and how often per 1,000 words. Then count in how many hearings Congress has the higher number per 1,000 words. Use only hearings in which both groups speak. Do not explain the result.</pre>
+Count the words you, we, think and bank, whole words only, in capital and small letters. Count “you” in “you’re” too, and do the same for the other words. For each word and each group, give me how often it occurs and how often per 1,000 words. Then count in how many hearings Congress has the higher number per 1,000 words. Use only hearings in which both groups speak. Do not explain the result.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
   <details><summary>What we found</summary><p>Group A says it 30 times per 1,000 words and group B 20 times. This is 1.5 times as often, and not three times.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">Word</th><th scope="col">Congress, per 1,000</th><th scope="col">Companies, per 1,000</th><th scope="col">Congress higher in</th></tr></thead><tbody><tr><td>you</td><td>918 times, 22.3</td><td>311 times, 10.5</td><td>17 of 18 hearings</td></tr><tr><td>we</td><td>464 times, 11.3</td><td>646 times, 21.9</td><td>3 of 18</td></tr><tr><td>think</td><td>156 times, 3.8</td><td>240 times, 8.1</td><td>5 of 18</td></tr><tr><td>bank</td><td>18 times, 0.4</td><td>0 times</td><td>2 of 18</td></tr></tbody></table></div>

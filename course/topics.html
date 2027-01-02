@@ -165,7 +165,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <pre class="spec" id="firstprompt" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress about computers. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: 6 topics, random start 1, and only the usual English small words left out. Do not try other settings, and do not compare models.
 
-For each topic, give me the ten strongest words. Do not give the topics names, and do not draw anything yet. At the end, list everything else that you decided.</pre>
+For each topic, give me the ten strongest words. Do not give the topics names, and do not draw anything yet. At the end, list everything else that you decided.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="firstprompt">Copy the prompt</button><span role="status"></span></div>
   <details><summary>Why does the prompt have so many settings?</summary><p>In an early test with another text, we asked for topics without saying how. The chatbot left out about 50 words that it had chosen itself. It wanted to try five different numbers of topics with four starts for each, and keep the “best” result by a measure that it did not explain before. After more than 15 minutes the program was still running, so we stopped it. None of these decisions is wrong, but each of them changes the result. Please do not start such a long version.</p></details>
 
@@ -176,7 +178,9 @@ For each topic, give me the ten strongest words. Do not give the topics names, a
     <li><b>Look for the reason.</b> Our first topics were poor, and yours may be too. The same words come back in almost all of them. Read the list of what the chatbot decided. Which decision could be the reason?</li>
     <li><b>Compare with your piles.</b> Where are the robots, the police and the advertisements?</li>
   </ol>
-  <pre class="spec" id="prompt2" tabindex="0">For each topic, give me the numbers (id) of the three rows in which it is strongest, with the share of the topic in each of them. Use the result that you have. If it is no longer there, run the same program again with the same settings, and tell me so.</pre>
+  <pre class="spec" id="prompt2" tabindex="0">For each topic, give me the numbers (id) of the three rows in which it is strongest, with the share of the topic in each of them. Use the result that you have. If it is no longer there, run the same program again with the same settings, and tell me so.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <label for="passage">Read a row (number)</label><input type="text" inputmode="numeric" id="passage" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="passagetext" aria-live="polite"></p>
 
@@ -208,7 +212,9 @@ For each topic, give me the ten strongest words. Do not give the topics names, a
 
 Write and run a program that draws the result as a grid. Each line is one topic, with its three strongest words as its label, and each column is one of the 19 years. Darker fields mean a larger share. Write under the grid what the darkest and the lightest colour stand for. Do not give the topics names, and do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Is there a topic that is dark in one year only? Which hearing is it?</li>
@@ -219,7 +225,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>A list of ten words looks as if all ten were equally strong. They are not. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use the same topic model again, and do not make a new one. Write and run a program that draws one small bar chart for each topic, with its ten strongest words and their weight in the topic. Put the strongest word at the top, and use a scale of its own for each topic. Do not give the topics names, and do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Is there a topic that lives from one or two words only? Would you still give it the same name?</p>
   </details>
@@ -258,7 +266,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p><b>By hand.</b> With start 1, rows A, B and C are in one group. With start 2, A is with D, and B is with E. How many of the pairs AB, AC and BC are still together?</p>
   <pre class="spec" id="further1" tabindex="0">Make the same topic model of the column “text” with LDA twice. Use 6 topics and only the usual English small words left out, first with random start 1 and then with random start 2. Do not try other settings.
 
-For each start and each topic, give me the numbers (id) of the three rows in which the topic is strongest. Then count how many pairs of rows are together in a group of three with start 1 and also with start 2. Do not explain the result.</pre>
+For each start and each topic, give me the numbers (id) of the three rows in which the topic is strongest. Then count how many pairs of rows are together in a group of three with start 1 and also with start 2. Do not explain the result.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
   <details><summary>What we found</summary><p>In the example by hand, none of the three pairs is still together.</p>
   <p>With start 1, our strongest rows were 873, 214, 131; 912, 918, 996; 970, 571, 301; 855, 1095, 610; 544, 612, 693; 694, 913, 147. With start 2, they were 225, 1095, 571; 544, 301, 990; 612, 913, 574; 874, 853, 124; 873, 694, 542; 753, 214, 1. 9 rows come back, but <b>none of the 18 pairs</b> is together again.</p>

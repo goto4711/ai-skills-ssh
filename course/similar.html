@@ -159,7 +159,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
 Write and run a program that compares every two of these texts. Leave out the usual English small words, weigh the other words with TF-IDF and use the cosine similarity, a number between 0 and 1. For each hearing, name the two hearings that are most similar to it, with the number. Do not draw anything yet.
 
-At the end, tell me in at most four sentences what you decided without asking me.</pre>
+At the end, tell me in at most four sentences what you decided without asking me.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
 
   <h3 class="step">3. Test it</h3>
@@ -186,7 +188,9 @@ At the end, tell me in at most four sentences what you decided without asking me
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Use the same 20 texts again, but compare something else. Do not leave out any small words this time. Take only the 50 most frequent words of the whole table. For each text, calculate how large the share of each of these words is, and turn the shares into z-scores. The distance between two texts is the average of the absolute differences of these 50 z-scores. This is called Burrows’s Delta, and a small number means that two texts are alike.
 
-For each hearing, name the two hearings with the smallest distance, with the number. Do not draw anything yet, and do not explain the result.</pre>
+For each hearing, name the two hearings with the smallest distance, with the number. Do not draw anything yet, and do not explain the result.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
 
   <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
@@ -197,7 +201,9 @@ For each hearing, name the two hearings with the smallest distance, with the num
 
 Write and run a program that draws two squares next to each other. Each square has all 20 hearings on both sides, in the order of time, with the year as the label. In both squares, a darker field means that two hearings are more alike, so turn the scale around for the distances. Make the fields grey where a hearing meets itself. They should not be white, because white already means that two hearings are not alike. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Find the two hearings about artificial intelligence, 2016 and 2023, in the left square. Is the field dark?</li>
@@ -208,7 +214,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>Researchers often draw such a comparison as a tree. The most similar texts meet first. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use the similarities by subject again, and take 1 minus the similarity as the distance between two hearings. Write and run a program that joins the 20 hearings step by step with average linkage, and draws the result as a tree (dendrogram). Write the year and a short title at each branch. Do not divide the tree into groups, and do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Which pairs meet first, and do you find them in the left square too? A tree always brings all texts together in the end, even if they have little in common. Where would you stop?</p>
   </details>

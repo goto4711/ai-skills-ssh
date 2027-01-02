@@ -157,7 +157,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <pre class="spec" id="nameprompt" tabindex="0">Below are turns of speech from a hearing of the US Congress in [YEAR]. Every turn begins with its number. Read the text and write down every person, company, organisation and country that is named in it. Do not use a program.
 
-Give me one line for each name in each turn, with a semicolon between the three parts: number of the turn; name; kind. Always write the same name in the same way, for example &quot;Microsoft&quot; also for &quot;Microsoft Research&quot;. Put all lines in one code block. After the code block, tell me in two sentences which names you were not sure about.</pre>
+Give me one line for each name in each turn, with a semicolon between the three parts: number of the turn; name; kind. Always write the same name in the same way, for example &quot;Microsoft&quot; also for &quot;Microsoft Research&quot;. Put all lines in one code block. After the code block, tell me in two sentences which names you were not sure about.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="nameprompt">1. Copy the prompt</button><button type="button" data-copy="copytext">2. Copy the text</button><span role="status"></span></div>
   <pre id="copytext" hidden></pre>
   <div class="input"><label for="answer">The lines of the chatbot</label>
@@ -195,7 +197,9 @@ Give me one line for each name in each turn, with a semicolon between the three 
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Read the same text again. This time, write down the people who have no name in it. Look for words for groups of people, such as “consumers” or “truck drivers”, and for single people without a name, such as “a nurse”. Do not use a program.
 
-Give me one line for each of them in each turn, with a semicolon between the three parts: number of the turn; the words as they stand in the text; what this person or group does in the sentence, in at most six words. Put all lines in one code block. After the code block, tell me in two sentences what you counted as a group of people.</pre>
+Give me one line for each of them in each turn, with a semicolon between the three parts: number of the turn; the words as they stand in the text; what this person or group does in the sentence, in at most six words. Put all lines in one code block. After the code block, tell me in two sentences what you counted as a group of people.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Who is in this new list, but was not in the list of names?</p>
 
@@ -207,7 +211,9 @@ Give me one line for each of them in each turn, with a semicolon between the thr
 
 Write and run a program that draws one picture with two charts next to each other. On the left is one bar for each name, and on the right is one bar for each group or person without a name. The length of a bar is the number of turns in which the words occur. Use the same scale on both sides, with the longest bars at the top and at most 15 bars on each side. Give each kind of name its own colour. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Take the longest bar on each side and count its turns in the text. Are the numbers right?</li>
@@ -218,7 +224,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>Bars count the names. A grid also shows where in the hearing they occur. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use only the two lists in this chat again. Write and run a program that draws a grid. Each column is one turn, in the order of the text, and each line is one name, or one group or person without a name. Fill the field if the name or the words occur in this turn. Put the names at the top and those without a name below them, with a line in between. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Are there names that belong only to one moment of the hearing? What does the grid show that the bars did not?</p>
   </details>
@@ -260,7 +268,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>Send the prompt in a <b>new chat</b>. Then open the table of <a href="collection.html">part 1</a>, look for the hearing of 2016 and check each name in the column <i>speaker</i>.</p>
   <pre class="spec" id="further1" tabindex="0">Here is a list of names from a hearing of the US Congress in 2016 about artificial intelligence: Cruz, Peters, Chien, Moore, Brockman, Daines, Eric.
 
-Who is each of these people? Give me one line for each name, with a semicolon between the five parts: name in the list; full name; what this person did in 2016; how you know this (from the list, or from your general knowledge); how sure you are (sure or not sure). If you cannot know it, write “not known”. Do not search the web.</pre>
+Who is each of these people? Give me one line for each name, with a semicolon between the five parts: name in the list; full name; what this person did in 2016; how you know this (from the list, or from your general knowledge); how sure you are (sure or not sure). If you cannot know it, write “not known”. Do not search the web.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
   <details><summary>What we found</summary><p>David and Goliath come from the Bible. A speaker uses them as an example, so they are names, but nobody in the hearing knows them.</p>
   <p>In 2016, the names belong to Ted Cruz, Gary Peters, Steve Chien, Andrew Moore, Greg Brockman, Steve Daines and Eric Horvitz. All of them spoke at the hearing, so our table can prove it.</p>

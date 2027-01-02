@@ -160,7 +160,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
 Write and run a program that makes a network. Every name is one point. Two names have a line between them if they occur in the same turn. Two names have at most one line, even if they share several turns.
 
-Do not draw the network yet. Give me the number of names, the number of lines, a table with the number of lines for each name, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.</pre>
+Do not draw the network yet. Give me the number of names, the number of lines, a table with the number of lines for each name, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="netprompt">1. Copy the prompt</button><button type="button" data-copy="copylines">2. Copy the lines</button><span role="status"></span></div>
   <pre id="copylines" hidden></pre>
 
@@ -200,7 +202,9 @@ Do not draw the network yet. Give me the number of names, the number of lines, a
 
 Make the picture large. On the left, put small separate groups close to the large group, and spread the points over the whole space. The lines must be easy to see. Each name stands directly next to its own point, and no name or point covers another one. The colour shows the kind of the name, and the size of the point shows the number of its lines. Put the names without a line in a list below the drawing, and do not leave them out. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Who seems to be important on the left, and who on the right? Does the place of a name mean anything?</li>
@@ -215,7 +219,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>A network does not have to be a drawing with points and lines. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use the same network again. Write and run a program that draws it as a square grid, with the same names on both sides. Fill the field if two names have a line between them. Put the names with the most lines first, and leave out the names without a line, but list them below. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">It has the same names and the same lines. Which questions are easier to answer now, and which ones are harder? Does a name still look powerful?</p>
   </details>
@@ -254,7 +260,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p><b>By hand.</b> Take your drawing from step 1. How do JPL and CNBC reach Stephen Hawking and Bill Gates? Cover Elon Musk with your finger. What happens to this group?</p>
   <pre class="spec" id="further1" tabindex="0">Use the same network. For each name, calculate the betweenness, which means how many pairs of other names have their shortest way through this name. If a pair has several shortest ways, divide the pair between them. Count every pair once, and do not divide the result by the number of all pairs.
 
-Give me one table with the name, its number of lines and its betweenness, with the highest betweenness first. Then delete the lines with Cruz and Peters in turns 973 and 975 from the list, make the network again and give me the same table. Do not explain the result.</pre>
+Give me one table with the name, its number of lines and its betweenness, with the highest betweenness first. Then delete the lines with Cruz and Peters in turns 973 and 975 from the list, make the network again and give me the same table. Do not explain the result.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt, for the same chat</button><span role="status"></span></div>
   <details><summary>What we found</summary><p>In the small drawing, JPL and CNBC reach the two others only through Elon Musk. These are four pairs, so Musk has 4, and all others have 0. Without him, the group falls apart.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">Name</th><th scope="col">Lines</th><th scope="col">Betweenness</th><th scope="col">Lines without the greetings</th><th scope="col">Betweenness without them</th></tr></thead><tbody><tr><td>United States</td><td>5</td><td>71</td><td>3</td><td>5</td></tr><tr><td>JPL</td><td>7</td><td>52</td><td>5</td><td>16</td></tr><tr><td>OSTP</td><td>5</td><td>44</td><td>5</td><td>11</td></tr><tr><td>Cruz</td><td>6</td><td>31.5</td><td>gone</td><td>gone</td></tr><tr><td>Peters</td><td>6</td><td>31.5</td><td>gone</td><td>gone</td></tr><tr><td>Elon Musk</td><td>4</td><td>30</td><td>4</td><td>12</td></tr><tr><td>NASA</td><td>6</td><td>16</td><td>4</td><td>7</td></tr></tbody></table></div>

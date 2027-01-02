@@ -171,7 +171,9 @@ A passage is &quot;hope&quot; if it has more hope words, &quot;fear&quot; if it 
 
 Then read every passage yourself and decide if the speaker shows hope, fear or neither about computers or AI. Do not let the word list decide for you.
 
-Give me one table with the number, the two counts, the result of the word list, your own decision and a reason of at most ten words. At the end, name the passage that was hardest for you.</pre>
+Give me one table with the number, the two counts, the result of the word list, your own decision and a reason of at most ten words. At the end, name the passage that was hardest for you.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="toneprompt">1. Copy the prompt</button><button type="button" data-copy="copytext">2. Copy the ten passages</button><span role="status"></span></div>
   <pre id="copytext" hidden>[1] You have had a great deal of experience and I have great regard for your experience and for what you have done in the Government, but you know that once you start this thing as a “foot in the door,” next year there will be someone else who will want to make use of your data bank. If it is that good, it will be expanded, and it will be expanded beyond a reasonable point.
 
@@ -232,7 +234,9 @@ Give me one table with the number, the two counts, the result of the word list, 
 
 Write and run a program that draws them as a grid of coloured fields, with one line for each reader and one column for each passage. Use yellow for hope, red for fear and grey for neither, and write the word into the field too. Put the passages on which all three agree on the left and the others on the right, and keep the number of each passage. Do not change any decision, and do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Check two columns. Did the chatbot draw your decisions as you made them?</li>
@@ -243,7 +247,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <p>The grid shows only the decisions. Now look at how many words are behind them. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use the numbers of hope words and fear words that you counted for the ten passages in this chat. Write and run a program that draws one line for each passage, with a bar to the left for the fear words and a bar to the right for the hope words. Use the same scale on both sides, and write the number at the end of each bar. Do not explain the result.
 
-Show the picture here in the chat, and do not save it as a file.</pre>
+Show the picture here in the chat, and do not save it as a file.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Which decisions of the word list depend on one single word? Would you trust them as much as the others?</p>
   </details>
@@ -254,12 +260,14 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
   <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <figure class="found"><img src="img/result-tone.svg" alt="Ten passages in two rows. The word list and the chatbot have the same colour on passages 2, 3, 5, 7, 8 and 10." loading="lazy"><figcaption>The word list and the chatbot on the ten passages. Your own row is still open.</figcaption></figure><ul>
-      <li>In our test on 1 January 2027, all counts of the chatbot were right. The word list and the chatbot agreed on 6 of 10 passages, 2, 3, 5, 7, 8 and 10.</li>
+    <figure class="found"><img src="img/chatbot-tone.png" alt="A grid with three lines, person, word list and chatbot. On passages 2, 3, 7, 8 and 10 all three agree. On passages 1, 4, 5, 6 and 9 they do not." loading="lazy" style="max-width:100%"><figcaption>The grid that the chatbot drew in our test, with the decisions of one of us in the first line.</figcaption></figure><ul>
+      <li>We tested this on two days, 1 and 2 January 2027, with Claude Sonnet 5.5 in UvA AI Chat. All counts of the chatbot were right, and its ten decisions were the same on both days. The word list and the chatbot agreed on 6 of 10 passages, 2, 3, 5, 7, 8 and 10.</li>
+      <li>But when we asked for the hardest passage, it said 8 on the first day and 9 on the second. The reasons were good both times. So the reasons of a chatbot can change, even when its decisions stay the same.</li>
+      <li>In the picture, passage 9 has three different answers. One of us says hope, the word list says fear, and the chatbot says neither.</li>
       <li>In passage 1 the list says hope, because of <i>great</i> and <i>good</i>. The chatbot says fear. The speaker is polite to a witness and then warns him that the data bank will grow.</li>
       <li>In passage 4 the words <i>bright</i> and <i>hope</i> are about the future of a young man who had entered the computers of others, and not about computers.</li>
       <li>In passage 5 both say hope. But the senator praises IBM because the company decided <b>not</b> to use something, and not to advertise on some websites. So his hope is about a company that sets itself a limit. Both readers give the label “hope”, and the label does not show this.</li>
-      <li>The chatbot found passage 8 the hardest, because the speaker reports the fears of others and ends with a joke about a film.</li>
+      <li>In passage 8, the speaker reports the fears of others and ends with a joke about a film. Is this his own fear?</li>
       <li>Without <i>great</i> and <i>good</i>, the list changes its decision on passage 1, and it agrees with the chatbot on 6 of 10. But passage 1 is then “neither” and still not “fear”, because the warning in it has no word from our list.</li>
     </ul>
   </details></div>
@@ -278,7 +286,9 @@ Show the picture here in the chat, and do not save it as a file.</pre>
 
 Read every passage and decide whether its tone is [FIRST WORD, for example trust], [SECOND WORD, for example mistrust], both or neither. Do not use a program.
 
-Give me one table with the number, your decision, the words in the passage that led you to it, and how sure you are (sure or not sure). Do not change the words of the passage. At the end, tell me in two sentences where you drew the line between the two words.</pre>
+Give me one table with the number, your decision, the words in the passage that led you to it, and how sure you are (sure or not sure). Do not change the words of the passage. At the end, tell me in two sentences where you drew the line between the two words.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
@@ -291,7 +301,9 @@ Hope: good, great, greatest, best, hope, bright, impressive, opportunity, opport
 Fear: fear, fears, fearful, feared, worried, worry, concerns, concerned, damage, bad, sinister, risks, risk, demon.
 A row is “hope” if it has more hope words, “fear” if it has more fear words, and “neither” if it has the same number of both.
 
-Tell me how many rows are hope, fear and neither, and how many rows have no word from the two lists. Then do the same without the words good and great. Do not explain the result. At the end, give me the numbers (id) of five rows that are hope and five that are fear, chosen by chance.</pre>
+Tell me how many rows are hope, fear and neither, and how many rows have no word from the two lists. Then do the same without the words good and great. Do not explain the result. At the end, give me the numbers (id) of five rows that are hope and five that are fear, chosen by chance.
+
+Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
   <details><summary>What we found</summary><p>The list says hope, fear and neither for the three sentences. We agree only with the second one.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">List</th><th scope="col">Hope</th><th scope="col">Fear</th><th scope="col">Neither</th><th scope="col">No word found</th></tr></thead><tbody><tr><td>all words</td><td>210</td><td>95</td><td>824</td><td>808</td></tr><tr><td>without <i>good</i> and <i>great</i></td><td>120</td><td>108</td><td>901</td><td>893</td></tr></tbody></table></div>
