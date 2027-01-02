@@ -211,7 +211,7 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Take the longest bar on each side and count its turns in the text. Are the numbers right?</li>
-    <li>Which side would you look at first if you saw this picture in a newspaper, and why?</li>
+    <li>Who is missing in the picture, although it was in your lists? Are there words on the right that mean the same people?</li>
     <li>A bar says how often somebody is mentioned. Where can we still see what these people do?</li>
   </ol>
   <details class="further"><summary>An extra exercise: names and turns as a grid</summary>
@@ -229,9 +229,12 @@ Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
   <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <figure class="found"><img src="img/result-names.svg" alt="A passage from 2016. Elon Musk and CNBC are marked as names, and folks and truck drivers have a broken line because they have no name." loading="lazy"><figcaption>A part of turn 969 from 2016, with the names and the people without a name. We marked it ourselves.</figcaption></figure><ul>
-      <li>In our test on 1 January 2027, the chatbot found 36 lines for the hearing of 2016. All of them were right, and nothing was invented.</li>
+    <figure class="found"><img src="img/chatbot-names.png" alt="Two charts. On the left are 15 names in four colours, with the United States at the top. On the right are 15 grey bars for people without a name, and the word people has the longest one." loading="lazy" style="max-width:100%"><figcaption>The picture of the chatbot for the hearing of 2016. The names have colours, and the people without a name are grey.</figcaption></figure><figure class="found"><img src="img/result-names.svg" alt="A passage from 2016. Elon Musk and CNBC are marked as names, and folks and truck drivers have a broken line because they have no name." loading="lazy"><figcaption>A part of turn 969 from 2016, with the names and the people without a name. We marked it ourselves.</figcaption></figure><ul>
+      <li>In our test with Claude Sonnet 5.5 in UvA AI Chat on 2 January 2027, the chatbot found 36 lines for the hearing of 2016. All of them were right, and nothing was invented. It had found the same names the day before.</li>
       <li>It left out Hollywood and the film names Terminator and Skynet, and it said so at the end.</li>
+      <li>Then it wrote down the people without a name, and it found 77 lines. There are 25 different names in this text, but 58 different words for people without one, for example <i>truck drivers</i>, <i>the bad guys</i> and <i>folks who have lost their limbs</i>.</li>
+      <li><i>Mr. Chairman</i> is in the list of people without a name. But others call him Cruz in the same hearing. So we have to decide whether he belongs there.</li>
+      <li>The picture shows only 15 of the 58. The <i>truck drivers</i> are not in it, because many words have a bar of the same length and there was no more space. The witnesses are in it three times, as <i>our witnesses</i>, <i>the witnesses</i> and <i>each of the witnesses</i>. Together they would be in 4 turns, and only <i>people</i> would have a longer bar.</li>
       <li>In turn 1001 it wrote “Eric”, because the text has no more. Eric is Eric Horvitz of Microsoft. A reader of the whole hearing knows this, but somebody who counts names later would think that he is a new person.</li>
       <li>In the turns from 2013, <i>consumer</i> and <i>consumers</i> occur 21 times. Our list has 6 different people with a name, and none of them is there as a consumer.</li>
       <li>In the turns from 1993, <i>worker</i> and <i>workers</i> occur 7 times and <i>employee</i> and <i>employees</i> 6 times. The workers who have a name here came as witnesses, for example Mr. Ettienne, who worked in a hotel.</li>
