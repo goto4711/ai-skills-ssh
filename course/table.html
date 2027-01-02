@@ -118,7 +118,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h1>Make your own table</h1>
   <p class="sub">Digital research with a chatbot &middot; For your own collection</p>
 
-  <p class="lead">A chatbot can count your texts if they are in one table. Choose your files, look at the result and download the table. The page does the rest.</p>
+  <p class="lead">A chatbot can count your texts if they are in one table. Choose your files, look at the result and download the table. The page does the rest. If you do not have any texts yet, <a href="#find">let a chatbot find the sources</a> first.</p>
 
   <h2>1. Choose your texts</h2>
   <label for="choose" class="pickfile"><b>Choose files</b><span>Word, Excel, text or CSV files, one or many at the same time</span></label>
@@ -143,15 +143,34 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <p><button type="button" class="ghost" id="again" hidden>Start again</button></p>
 
+  <h2 id="find">No texts yet? Let a chatbot find the sources</h2>
+  <p>A chatbot that searches the web can make a list of texts for you, for example Google AI Mode or the chatbot of your university if it has web search. It is good for finding them. It is <b>not</b> good for copying them, because it can shorten, change or invent a text, and in a neat table nobody sees this. So the chatbot makes the list, and the texts come from the source.</p>
+  <ol class="steps">
+    <li><b>Ask for a list.</b> Write your own words into the brackets, and send the prompt.</li>
+    <li><b>Check five links by hand.</b> Take lines 2, 6, 10, 14 and 18. Does the page exist, is it the full text, and are the year and the author right?</li>
+    <li><b>Decide.</b> If one link is wrong, check all of them. If several are wrong, do not use the list.</li>
+    <li><b>Get the texts yourself.</b> Open each page, copy the text and add it above with its year and author. Keep the list with the links, because your readers want to know where the texts come from.</li>
+  </ol>
+  <pre class="spec" id="findprompt" tabindex="0">I want to collect texts for a small study. My question is: [YOUR QUESTION].
+
+Search the web for 20 [KIND OF TEXT, for example speeches or open letters] about [SUBJECT] from [FIRST YEAR] to [LAST YEAR]. Every text must be there in full and free to read. Look for different authors and different years.
+
+Give me one table with these columns: number, year, author, title, kind of text, website, link. The link must lead to the text itself, and not to a page about it. Open every link before you put it into the table. Write “not found” if you do not know something, and do not guess. I prefer a short list to a list with mistakes.
+
+Do not copy, shorten or summarise the texts. Below the table, tell me in at most four sentences how you searched, and which authors or texts are probably missing. If you can, give me the same table as a CSV file too.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="findprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Who is missing in the list? A search finds what is online, free and often linked. So the search has already decided something about your collection.</p>
+  <p class="small muted">We have not tested this prompt yet. Many websites have rules about copying, so look at them before you take many texts.</p>
+
   <h2>Good to know</h2>
   <details><summary>How does the page find the year?</summary><p>It looks for a year in the name of the file, for example in <i>letter-1918.docx</i>. In an Excel file, it looks for a column with years or dates.</p></details>
   <details><summary>What should my Excel file look like?</summary><p>Each text has its own row, and the first row has the names of the columns, for example <i>year</i>, <i>author</i> and <i>text</i>. The page keeps all your columns.</p></details>
   <details><summary>What is a good row?</summary><p>This is your decision, and it changes your results. A letter or a post can be one row. Long texts are better in paragraphs or passages, above all for topics in part 3, because you can then see where in the text something stands.</p></details>
-  <details><summary>What can go wrong?</summary><p>A scanned PDF is only a picture of a page, so you cannot copy its text. It needs text recognition first. Please do not ask a chatbot to make the table, because it can shorten or correct your texts without telling you.</p></details>
+  <details><summary>What can go wrong?</summary><p>A scanned PDF is only a picture of a page, so you cannot copy its text. It needs text recognition first. Please do not ask a chatbot to write the texts into the table, because it can shorten or correct them without telling you.</p></details>
   <p>Before you give your table to a chatbot, ask whether you may use the texts. <a href="../answer.html">Answer for it</a> helps you to decide.</p>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>
-<script>Course.mytable();</script>
+<script>Course.mytable(); Course.copies();</script>
 </body>
 </html>
