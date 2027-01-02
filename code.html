@@ -333,6 +333,7 @@ Comments:
   fill(); rows();
   document.querySelectorAll('button[data-copy]').forEach(b => b.addEventListener('click', () => {
     const s = b.nextElementSibling, no = () => { s.textContent = 'Select the text and copy it by hand.'; };
+    if ($(b.dataset.copy).textContent.includes('[COMMENTS]')) { s.textContent = 'Paste the comments first.'; return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { s.textContent = 'Copied.'; setTimeout(() => { s.textContent = ''; }, 2500); }, no);
     else no();
   }));
