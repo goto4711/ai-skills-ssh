@@ -40,50 +40,70 @@ window.Course = (() => {
 
   /* ---------- Your own table ---------- */
   const mytable = () => {
-    /* Make your own table */
-    let files = [], made = [], typed = [];
-    const cut = (raw, size) => { const t = raw.replace(/\s+/g, ' ').trim(); if (!size) return t ? [t] : []; const out = []; let cur = ''; t.split(/(?<=[.!?]["”’]?)\s+/).forEach(s => { cur = (cur + ' ' + s).trim(); if (cur.split(' ').length >= size) { out.push(cur); cur = ''; } }); if (cur) { if (out.length && cur.split(' ').length < size / 4) out[out.length - 1] += ' ' + cur; else out.push(cur); } return out; };
-    const table = () => {
-      const size = +$('size').value, out = []; let head = ['id', 'year', 'author', 'file', 'text'];
-      files.forEach(([name, raw]) => { const base = name.replace(/\.txt$/i, ''), m = /^(\d{4})(?:[-_ ]+([^-_ ]+))?/.exec(base); cut(raw, size).forEach(t => out.push([m ? m[1] : '', m && m[2] ? m[2] : '', name, t])); });
-      typed.forEach(([y, w, t]) => cut(t, size).forEach(x => out.push([y, w, 'typed', x])));
-      const p = $('pasted').value.trim();
-      if (p) { const rows = /\t/.test(p.split('\n')[0]) ? parse(p, '\t') : p.split(/\n+/).map(x => [x.trim()]), h = rows[0].map(x => x.trim().toLowerCase()), ti = h.indexOf('text');
-        if (ti >= 0) rows.slice(1).forEach(r => cut(r[ti] || '', size).forEach(t => out.push([h.includes('year') ? r[h.indexOf('year')] || '' : '', h.includes('author') ? r[h.indexOf('author')] || '' : '', 'pasted', t])));
-        else rows.forEach(r => cut(r.join(' '), size).forEach(t => out.push(['', '', 'pasted', t]))); }
-      made = [head, ...out.map((r, i) => [i + 1, ...r])]; const say = $('madesay'), n = out.length, long = out.filter(r => r[3].length > 32767).length, none = files.filter(([f]) => !/^\d{4}/.test(f)).map(f => f[0]);
-      say.textContent = n ? 'Your table has ' + num(n) + (n === 1 ? ' row' : ' rows') + (files.length ? ' from ' + files.length + (files.length === 1 ? ' file' : ' files') : '') + '.' + (none.length ? ' There is no year in the name of ' + list(none.slice(0, 5)) + '.' : '') + (long ? ' In ' + (long === 1 ? 'one row' : long + ' rows') + ' the text has more than 32,767 characters, and Excel would cut it.' : '') : 'Load a text file or paste some rows first.';
-      $('preview').hidden = $('save').hidden = !n; if (n) { const t = $('preview').querySelector('table'); t.replaceChildren(...made.slice(0, 6).map((r, i) => { const tr = make('tr'); r.forEach((x, k) => { const c = make(i ? 'td' : 'th', String(x).length > 90 && k === 4 ? x.slice(0, 90) + ' …' : String(x)); if (!i) c.scope = 'col'; tr.append(c); }); return tr; })); }
+    /* Word and Excel files are zip files with XML inside. The browser can open them without any help. */
+    const unzip = async buf => {
+      const v = new DataView(buf), u = new Uint8Array(buf), out = {}; let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip');
+      let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true);
+      for (let i = 0; i < n; i++) { const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), a = v.getUint16(p + 28, true), name = new TextDecoder().decode(u.subarray(p + 46, p + 46 + a)), at = v.getUint32(p + 42, true), from = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+        if (/\.(xml|rels)$/.test(name)) out[name] = () => { const b = u.subarray(from, from + size); return how ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : Promise.resolve(new TextDecoder().decode(b)); };
+        p += 46 + a + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+      return out;
     };
-    $('texts').addEventListener('change', () => Promise.all([...$('texts').files].map(f => f.arrayBuffer().then(b => [f.name, decode(b)]))).then(a => { files = a.sort((x, y) => x[0].localeCompare(y[0])); table(); }));
-    $('makeit').addEventListener('click', table); $('size').addEventListener('change', () => { if (made.length) table(); });
-    $('save').addEventListener('click', () => give('my-collection.csv', csv(made)));
-    const show = () => { $('typedsay').textContent = typed.length ? typed.length + (typed.length === 1 ? ' text is' : ' texts are') + ' in your table.' : 'There is no text in your table yet.'; $('untype').hidden = !typed.length; };
-    $('addtext').addEventListener('click', () => { const t = $('onetext').value.trim(), y = $('oneyear').value.trim(); if (!t) { $('typedsay').textContent = 'Write or paste a text first.'; return; } if (y && !/^\d{4}$/.test(y)) { $('typedsay').textContent = 'Write the year with four numbers, for example 1918, or leave it empty.'; return; } typed.push([y, $('oneauthor').value.trim(), t]); $('onetext').value = ''; show(); table(); $('onetext').focus(); });
-    $('untype').addEventListener('click', () => { const [y, w, t] = typed.pop(); $('oneyear').value = y; $('oneauthor').value = w; $('onetext').value = t; show(); table(); });
-    /* Check a table that people already have */
-    let H = [], X = [], file = '';
-    const pick = (i, k) => { const at = H.findIndex(h => h.trim().toLowerCase() === k); $(i).replaceChildren(option('', k === 'text' ? 'choose a column' : 'there is none'), ...H.map((h, n) => option(String(n), h.trim() || 'column ' + (n + 1) + ' without a name'))); $(i).value = at < 0 ? '' : String(at); };
-    const check = () => {
-      const t = $('textcol').value, y = $('yearcol').value, good = [], bad = [], rows = n => num(n) + (n === 1 ? ' row' : ' rows'), at = a => 'in ' + (a.length === 1 ? 'row ' : 'rows ') + list(a.slice(0, 5).map(String)) + (a.length > 5 ? ' and ' + (a.length - 5) + ' more' : '');
-      good.push('The table has ' + rows(X.length) + ' and ' + H.length + (H.length === 1 ? ' column' : ' columns') + '. The first line has the names ' + list(H.map(h => '“' + (h.trim().length > 30 ? h.trim().slice(0, 30) + ' …' : h.trim()) + '”').slice(0, 12)) + '.');
-      const where = g => X.map((r, n) => g(r) ? n + 1 : 0).filter(Boolean);
-      if (H.length === 1) bad.push('There is only one column. If your spreadsheet has more, save it again as CSV.');
-      if (H.some(h => h.trim().length > 60)) bad.push('The first line looks like a text and not like the names of the columns. Add a first line with names, for example year and text.');
-      const other = where(r => r.length !== H.length); if (other.length) bad.push('Some rows have more or fewer columns than the first line, ' + at(other) + '. A text with a comma or a new line needs quotation marks around it, and a spreadsheet adds them for you.');
-      if (t === '') bad.push('There is no column called “text”. Choose below which column has your texts.');
-      else { const e = where(r => !(r[t] || '').trim()), b = where(r => /\uFFFD|Ã[\u0080-\u00BF]|â€/.test(r[t] || '')), l = where(r => (r[t] || '').length >= 32767), seen = new Set(), d = where(r => { const v = (r[t] || '').trim(); if (!v) return false; if (seen.has(v)) return true; seen.add(v); return false; });
-        if (e.length) bad.push('The text is empty ' + at(e) + '.'); if (b.length) bad.push('Some letters look broken, ' + at(b) + '. Save the table again and choose CSV with UTF-8.'); if (l.length) bad.push('The text is very long ' + at(l) + '. Excel may have cut it after 32,767 characters.'); if (d.length) bad.push('The same text occurs twice, ' + at(d) + '.');
-        if (!e.length && !b.length && !l.length) good.push('Every row has a text, and the letters look right.'); }
-      if (y === '') good.push('There is no column with the year. This is fine, but you cannot follow words over time.');
-      else { const w = where(r => !/^\d{4}$/.test((r[y] || '').trim())); if (w.length) bad.push('The year does not have four numbers ' + at(w) + '. Write 1918, and put the full date into another column.'); else good.push('Every row has a year, from ' + X.map(r => +r[y]).reduce((a, b) => Math.min(a, b)) + ' to ' + X.map(r => +r[y]).reduce((a, b) => Math.max(a, b)) + '.'); }
-      $('checksay').textContent = bad.length ? (bad.length === 1 ? 'There is one thing to look at.' : 'There are ' + bad.length + ' things to look at.') : 'Your table is ready.';
-      const li = (a, c) => a.map(x => make('li', x, c)); $('checklist').replaceChildren(...li(bad, 'todo'), ...li(good, 'fine')); $('checkbox').hidden = false; $('repair').hidden = t === '';
+    const xml = async get => new DOMParser().parseFromString(await get(), 'application/xml'), all = (x, n) => [...x.getElementsByTagNameNS('*', n)];
+    const word = async buf => all(await xml((await unzip(buf))['word/document.xml']), 'p').map(p => all(p, '*').filter(x => ['t', 'tab', 'br'].includes(x.localName)).map(x => x.localName === 't' ? x.textContent : ' ').join('').trim()).filter(Boolean).join('\n');
+    const excel = async buf => {
+      const z = await unzip(buf), s = z['xl/sharedStrings.xml'] ? all(await xml(z['xl/sharedStrings.xml']), 'si').map(x => all(x, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+      const names = Object.keys(z).filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })); let first = names[0];
+      try { const id = all(await xml(z['xl/workbook.xml']), 'sheet')[0].getAttribute('r:id'), t = all(await xml(z['xl/_rels/workbook.xml.rels']), 'Relationship').find(r => r.getAttribute('Id') === id).getAttribute('Target').replace(/^\/?(xl\/)?/, 'xl/'); if (z[t]) first = t; } catch (e) { /* take the first sheet by its name */ }
+      /* Excel keeps a date as a number, and only the style says that it is a date */
+      let dates = []; if (z['xl/styles.xml']) { const d = await xml(z['xl/styles.xml']), own = new Set(all(d, 'numFmt').filter(n => /[yj]/i.test(n.getAttribute('formatCode').replace(/"[^"]*"|\[[^\]]*\]/g, ''))).map(n => +n.getAttribute('numFmtId'))), xf = all(d, 'cellXfs')[0]; if (xf) dates = all(xf, 'xf').map(n => { const k = +n.getAttribute('numFmtId'); return k >= 14 && k <= 17 || k === 22 || own.has(k); }); }
+      const day = (v, c) => dates[+c.getAttribute('s')] && /^\d+(\.\d+)?$/.test(v) ? new Date(Date.UTC(1899, 11, 30) + Math.floor(+v) * 864e5).toISOString().slice(0, 10) : v;
+      return { more: names.length > 1, rows: all(await xml(z[first]), 'row').map(r => { const o = []; all(r, 'c').forEach((c, k) => { const ref = (c.getAttribute('r') || '').replace(/\d/g, ''), i = ref ? [...ref].reduce((a, x) => a * 26 + x.charCodeAt(0) - 64, 0) - 1 : k, v = all(c, 'v')[0], t = c.getAttribute('t'); o[i] = t === 's' ? s[+v.textContent] || '' : t === 'inlineStr' ? all(c, 't').map(x => x.textContent).join('') : v ? (t && t !== 'n' ? v.textContent : day(v.textContent, c)) : ''; }); return Array.from(o, x => x || ''); }) };
     };
-    $('tocheck').addEventListener('change', () => { const f = $('tocheck').files[0]; if (!f) return; f.arrayBuffer().then(b => { file = f.name; const u = new Uint8Array(b.slice(0, 4)); if ((u[0] === 80 && u[1] === 75) || u[0] === 208 || /\.(xlsx?|numbers|ods)$/i.test(file)) { $('checkbox').hidden = true; $('checksay').textContent = 'This is a spreadsheet and not a CSV file. Open it and save it again as CSV.'; return; } const [h, ...r] = parse(decode(b)); if (!h || !r.length) { $('checkbox').hidden = true; $('checksay').textContent = 'The page found no rows in this file.'; return; } H = h; X = r; pick('textcol', 'text'); pick('yearcol', 'year'); check(); }); });
-    ['textcol', 'yearcol'].forEach(i => $(i).addEventListener('change', check));
-    $('repair').addEventListener('click', () => { const t = +$('textcol').value, y = $('yearcol').value, names = H.map((h, n) => n === t ? 'text' : y !== '' && n === +y ? 'year' : ['text', 'year'].includes(h.trim().toLowerCase()) ? h.trim().toLowerCase() + ' (old)' : h.trim() || 'column ' + (n + 1)), id = names.some(n => n.toLowerCase() === 'id'); give(file.replace(/\.[^.]*$/, '') + '-checked.csv', csv([[...(id ? [] : ['id']), ...names], ...X.filter(r => (r[t] || '').trim()).map((r, n) => [...(id ? [] : [n + 1]), ...H.map((_, k) => (r[k] || '').trim())])])); });
-    show();
+    /* Everything that was chosen: single texts, and one table */
+    let texts = [], sheet = null, made = [], notes = [];
+    const YEAR = /(?:^|\D)(1[4-9]\d\d|20\d\d)(?!\d)/, year = x => { const m = YEAR.exec(x || ''); return m ? m[1] : ''; };
+    const words = t => t.split(/\s+/).filter(Boolean).length;
+    const cut = raw => {
+      const how = $('row').value, clean = t => t.replace(/\s+/g, ' ').trim(); if (how === 'whole') return [clean(raw)].filter(Boolean); if (how === 'paragraph') return raw.split(/\n+/).map(clean).filter(Boolean);
+      const out = []; let cur = ''; clean(raw).split(/(?<=[.!?]["”’]?)\s+/).forEach(s => { cur = (cur + ' ' + s).trim(); if (words(cur) >= 120) { out.push(cur); cur = ''; } }); if (cur) { if (out.length && words(cur) < 30) out[out.length - 1] += ' ' + cur; else out.push(cur); } return out;
+    };
+    const setSheet = (name, rows, more) => {
+      rows = rows.filter(r => r.some(x => x.trim())); const wide = Math.max(...rows.map(r => r.filter(x => x.trim()).length)); while (rows.length > 1 && wide > 1 && rows[0].filter(x => x.trim()).length < 2) rows.shift();
+      if (!rows.length) { notes.push('There is nothing in ' + name + '.'); return; }
+      const n = Math.max(...rows.map(r => r.length)), named = rows.length > 1 && !rows[0].some(x => x.trim().length > 60 || /^\d{4}$/.test(x.trim())), head = Array.from({ length: n }, (_, i) => (named && (rows[0][i] || '').trim()) || 'column ' + (i + 1)), body = named ? rows.slice(1) : rows, col = i => body.map(r => (r[i] || '').trim()), low = head.map(h => h.toLowerCase());
+      const size = head.map((_, i) => col(i).reduce((a, x) => a + x.length, 0)); let t = low.findIndex(h => /^(full ?)?(text|texts|tekst|teksten|texte)$/.test(h)); if (t < 0) t = size.indexOf(Math.max(...size));
+      const full = i => col(i).filter(Boolean), share = i => full(i).length ? full(i).filter(x => x.length < 40 && year(x)).length / full(i).length : 0; let y = low.findIndex((h, i) => i !== t && /^(year|jaar|jahr|année|anno|año)$/.test(h)); if (y < 0) y = head.findIndex((_, i) => i !== t && share(i) > .6);
+      sheet = { name, head, body }; $('textcol').replaceChildren(...head.map((h, i) => option(String(i), h))); $('textcol').value = String(t); $('yearcol').replaceChildren(option('', 'there is none'), ...head.map((h, i) => option(String(i), h))); $('yearcol').value = y < 0 ? '' : String(y);
+      if (more) notes.push('The file ' + name + ' has more than one sheet. The page took the first one.');
+    };
+    const show = () => {
+      const rows = []; let empty = 0;
+      texts.forEach(x => { const c = cut(x.text); if (!c.length) empty++; c.forEach(t => rows.push({ year: x.year, ...(x.author ? { author: x.author } : {}), ...(x.file ? { file: x.file } : {}), text: t })); });
+      if (sheet) { const t = +$('textcol').value, y = $('yearcol').value, same = y !== '' && sheet.body.every(r => year(r[y]) === (r[y] || '').trim()); sheet.body.forEach(r => { const o = { year: y === '' ? '' : year(r[y]) }; sheet.head.forEach((h, i) => { if (i === t || (i === +y && y !== '' && same) || h.toLowerCase() === 'id') return; const k = h.toLowerCase(); o[['year', 'text'].includes(k) ? k + ' (old)' : k] = (r[i] || '').trim(); }); const c = cut(r[t] || ''); if (!c.length) empty++; c.forEach(x => rows.push({ ...o, text: x })); }); }
+      const keys = ['year', ...new Set(rows.flatMap(Object.keys).filter(k => k !== 'year' && k !== 'text')), 'text'].filter(k => k !== 'year' || rows.some(r => r.year));
+      made = [['id', ...keys], ...rows.map((r, i) => [i + 1, ...keys.map(k => r[k] || '')])]; const n = rows.length, years = rows.map(r => +r.year).filter(Boolean), no = n - years.length, say = [];
+      $('result').hidden = !n; $('columns').hidden = !sheet; $('again').hidden = !(texts.length || sheet || notes.length);
+      if (n) say.push('Your table has ' + num(n) + (n === 1 ? ' row' : ' rows') + (years.length ? years.length && Math.min(...years) !== Math.max(...years) ? ', from ' + Math.min(...years) + ' to ' + Math.max(...years) : ', all from ' + years[0] : '') + '.');
+      if (n && no) say.push(years.length ? (no === 1 ? 'One row has' : num(no) + ' rows have') + ' no year.' : 'There is no year in it. This is fine, but you cannot follow words over time.');
+      if (empty) say.push((empty === 1 ? 'One row had' : num(empty) + ' rows had') + ' no text, so the page left ' + (empty === 1 ? 'it' : 'them') + ' out.');
+      const bad = rows.filter(r => /\uFFFD|Ã[\u0080-\u00BF]|â€/.test(r.text)).length; if (bad) say.push('Some letters look broken in ' + num(bad) + (bad === 1 ? ' row.' : ' rows.') + ' If you can, load the Word or Excel file itself.');
+      if (rows.some(r => r.text.length > 32767)) say.push('At least one text is very long. Excel would cut it, but a chatbot can read it. You can also divide the texts below.');
+      $('madesay').replaceChildren(...[...say, ...notes].map(x => make('span', x + ' ')));
+      if (n) $('preview').querySelector('table').replaceChildren(...made.slice(0, 6).map((r, i) => { const tr = make('tr'); r.forEach((x, k) => { x = String(x); const c = make(i ? 'td' : 'th', x.length > 90 ? x.slice(0, 90) + ' …' : x); if (!i) c.scope = 'col'; tr.append(c); }); return tr; }));
+    };
+    const read = async f => {
+      const name = f.name, buf = await f.arrayBuffer(), end = (/\.([^.]+)$/.exec(name) || ['', ''])[1].toLowerCase(), add = text => texts.push({ year: year(name.replace(/\.[^.]*$/, '')), file: name, text });
+      try { if (end === 'docx') add(await word(buf)); else if (end === 'xlsx') { const x = await excel(buf); setSheet(name, x.rows, x.more); } else if (['csv', 'tsv'].includes(end)) setSheet(name, parse(decode(buf)), false); else if (end === 'txt' || f.type === 'text/plain') add(decode(buf));
+        else if (end === 'pdf') notes.push('The page cannot read ' + name + '. Open the PDF, copy its text and paste it in the field below.'); else if (['doc', 'xls', 'odt', 'ods', 'numbers', 'pages', 'rtf'].includes(end)) notes.push('The page cannot read ' + name + '. Open it and save it as a Word (.docx) or Excel (.xlsx) file.'); else notes.push('The page cannot read ' + name + '.');
+      } catch (e) { notes.push('The page could not open ' + name + '. Is it damaged or protected with a password?'); }
+    };
+    const take = async files => { notes = []; const F = [...files].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })); $('madesay').textContent = 'The page is reading …'; for (const f of F) await read(f); $('choose').value = ''; show(); };
+    $('choose').addEventListener('change', () => take($('choose').files)); const drop = document.querySelector('.pickfile'); drop.addEventListener('dragover', e => e.preventDefault()); drop.addEventListener('drop', e => { e.preventDefault(); take(e.dataTransfer.files); });
+    $('addtext').addEventListener('click', () => { const t = $('onetext').value.trim(); notes = []; if (!t) { $('typedsay').textContent = 'Paste a text first.'; return; } texts.push({ year: year($('oneyear').value), author: $('oneauthor').value.trim(), text: t }); $('onetext').value = ''; $('typedsay').textContent = 'The text is in your table. You can add the next one.'; show(); $('onetext').focus(); });
+    ['row', 'textcol', 'yearcol'].forEach(i => $(i).addEventListener('change', show));
+    $('again').addEventListener('click', () => { texts = []; sheet = null; notes = []; $('typedsay').textContent = ''; show(); $('choose').focus(); });
+    $('save').addEventListener('click', () => give('my-table.csv', csv(made)));
   };
 
   /* ---------- 8. Similar texts ---------- */

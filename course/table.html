@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make your own table</title>
-<meta name="description" content="How to make a CSV table from your own texts for the course">
+<meta name="description" content="Choose your Word, Excel or text files, and the page makes a table for a chatbot">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Faustina:ital,wght@0,400;1,400&display=swap">
@@ -118,80 +118,37 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h1>Make your own table</h1>
   <p class="sub">Digital research with a chatbot &middot; For your own collection</p>
 
-  <p class="lead">A chatbot can count your texts if they are in a table. This page helps you to make one, and it checks a table that you already have.</p>
+  <p class="lead">A chatbot can count your texts if they are in one table. Choose your files, look at the result and download the table. The page does the rest.</p>
 
-  <h2>What the table looks like</h2>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="An example table"><table class="small"><thead><tr><th scope="col">id</th><th scope="col">year</th><th scope="col">author</th><th scope="col">text</th></tr></thead><tbody><tr><td>1</td><td>1917</td><td>Anna</td><td>We have received the books. The men read them in the evening.</td></tr><tr><td>2</td><td>1918</td><td>Jan</td><td>There is no light in the barracks, so nobody reads after six.</td></tr><tr><td>3</td><td>1918</td><td>Anna</td><td>Please send more songs, and no more sermons.</td></tr></tbody></table></div>
-  <p class="small muted">We invented these three letters.</p>
-  <ul>
-    <li><b>One row for each text.</b> This can be a letter, a post, an answer in an interview or a part of a book.</li>
-    <li><b>The first line has the names of the columns.</b> One of them must be called <i>text</i>.</li>
-    <li><b>The year is useful.</b> Write it with four numbers. Without it, you cannot see what changes over time.</li>
-    <li><b>Other columns are free.</b> Add what you want to compare, for example <i>author</i>, <i>newspaper</i> or <i>city</i>.</li>
-  </ul>
-  <p><b>CSV</b> is only the name of the file format. It is a simple text file with one row in each line, and spreadsheets and chatbots can read it.</p>
-  <p>Before you begin, decide what one row is. This changes your results later. If a whole book is one row, you can count its words, but you cannot see where in the book they stand.</p>
-
-  <h2>What do you have?</h2>
-  <ul>
-    <li><a href="#files">Texts in files</a>, for example from Word, a PDF or a website</li>
-    <li><a href="#typing">A few short texts</a> that you want to type or paste</li>
-    <li><a href="#sheet">A spreadsheet</a>, for example in Excel, Google Sheets or Numbers</li>
-  </ul>
-
-  <h2 id="files">Texts in files</h2>
-  <ol class="steps">
-    <li><b>Get plain text.</b> The page reads files that end in <i>.txt</i>. In Word, save a copy as “plain text”. From a website or a PDF, copy the text into a simple text editor and save it. If you cannot select the words in a PDF, it is only a picture of a page and needs text recognition first.</li>
-    <li><b>Name the files</b> with the year and the author, for example <i>1918-koch.txt</i>. The page reads both from the name.</li>
-    <li><b>Load all files</b> at once.</li>
-  </ol>
-  <label for="texts">Your texts (.txt)</label><input type="file" id="texts" multiple accept=".txt,text/plain" data-nosave>
-
-  <h2 id="typing">A few short texts</h2>
-  <p>Add one text after the other. Year and author can stay empty.</p>
-  <div class="pair2"><div><label for="oneyear">Year</label><input type="text" id="oneyear" inputmode="numeric" maxlength="4" autocomplete="off" data-nosave></div><div><label for="oneauthor">Author</label><input type="text" id="oneauthor" autocomplete="off" data-nosave></div></div>
-  <label for="onetext">Text</label><textarea id="onetext" rows="4" autocomplete="off" data-nosave></textarea>
-  <p><button type="button" class="plain" id="addtext">Add this text</button> <button type="button" class="ghost" id="untype" hidden>Take the last text back</button> <span class="small" id="typedsay" role="status"></span></p>
-  <details><summary>Or paste rows from a spreadsheet or a list</summary>
-    <p>If the first line has the names of the columns, one of them must be <i>text</i>. Otherwise every line becomes a text.</p>
-    <label for="pasted">Your rows</label><textarea id="pasted" rows="4" data-nosave autocomplete="off"></textarea>
+  <h2>1. Choose your texts</h2>
+  <label for="choose" class="pickfile"><b>Choose files</b><span>Word, Excel, text or CSV files, one or many at the same time</span></label>
+  <input type="file" id="choose" multiple accept=".docx,.xlsx,.csv,.tsv,.txt,.pdf,text/plain,text/csv" data-nosave>
+  <details id="paste"><summary>Or paste a text, for example from a website or a PDF</summary>
+    <label for="onetext">Text</label><textarea id="onetext" rows="5" autocomplete="off" data-nosave></textarea>
+    <div class="pair2"><div><label for="oneyear">Year (can stay empty)</label><input type="text" id="oneyear" autocomplete="off" data-nosave></div><div><label for="oneauthor">Author (can stay empty)</label><input type="text" id="oneauthor" autocomplete="off" data-nosave></div></div>
+    <p><button type="button" class="plain" id="addtext">Add this text</button> <span class="small" id="typedsay" role="status"></span></p>
   </details>
+  <p class="small muted">Your files stay in your browser. The page does not send or save them.</p>
 
-  <h2 id="make">Your table</h2>
-  <p>The page puts your files and your typed texts together. It divides long texts at the end of a sentence. Passages of about 120 words are good for topics and for checking by eye.</p>
-  <div><label for="size">How long is a passage?</label><select id="size" data-nosave><option value="120">about 120 words</option><option value="250">about 250 words</option><option value="0">do not divide the texts</option></select></div>
-  <p><button type="button" class="plain" id="makeit">Make the table</button> <button type="button" class="ghost" id="save" hidden>Download my-collection.csv</button></p>
   <p class="said" id="madesay" role="status"></p>
-  <div id="preview" hidden><p class="small muted">The first five rows</p><div class="tablewrap"><table class="small"></table></div></div>
-  <p class="small muted">The page does not save your texts. Download the table before you leave.</p>
+  <div id="result" hidden>
+  <h2>2. Look at your table</h2>
+  <div id="preview"><div class="tablewrap" tabindex="0" role="region" aria-label="The first rows of your table"><table class="small"></table></div><p class="small muted">These are the first rows. Is the right text in the last column?</p></div>
+  <div id="columns" class="pair2" hidden><div><label for="textcol">Which column has the texts?</label><select id="textcol" data-nosave></select></div><div><label for="yearcol">Which column has the year?</label><select id="yearcol" data-nosave></select></div></div>
+  <div><label for="row">What is one row?</label><select id="row" data-nosave><option value="whole">each text as it is</option><option value="paragraph">each paragraph</option><option value="passage">a passage of about 120 words</option></select></div>
 
-  <h2 id="sheet">A spreadsheet</h2>
-  <ol class="steps">
-    <li><b>Clean it a little.</b> Keep one sheet, with the names of the columns in the first line. Take out empty lines, titles above the table, merged cells and sums at the end. Work on a copy.</li>
-    <li><b>Save it as CSV.</b> In Excel, choose “Save as” and then “CSV UTF-8”. In Google Sheets, choose “Download” and then “Comma-separated values”. In Numbers, choose “Export to” and then “CSV”.</li>
-    <li><b>Check it</b> with the tool below.</li>
-  </ol>
-
-  <h2 id="check">Check your table</h2>
-  <p>Load a CSV file, and the page tells you what is missing. If your columns have other names, you can say here which one has the texts.</p>
-  <label for="tocheck">Your table (.csv)</label><input type="file" id="tocheck" accept=".csv,.tsv,.txt,text/csv" data-nosave>
-  <p class="said" id="checksay" role="status"></p>
-  <div id="checkbox" hidden>
-    <ul id="checklist" class="checklist"></ul>
-    <p class="small muted">Row 1 is the first row below the names of the columns.</p>
-    <div class="pair2"><div><label for="textcol">Which column has the texts?</label><select id="textcol" data-nosave></select></div><div><label for="yearcol">Which column has the year?</label><select id="yearcol" data-nosave></select></div></div>
-    <p><button type="button" class="plain" id="repair">Download the table with these names</button></p>
-    <p class="small muted">The new file has the columns <i>text</i> and <i>year</i>, a number for each row and no rows without a text. Nothing else changes.</p>
+  <h2>3. Download it</h2>
+  <p><button type="button" class="try primary" id="save">Download my-table.csv</button></p>
+  <p>Attach this file to your message to the chatbot. You can also try it in <a href="words.html">part 2</a>, where the page counts words in your table.</p>
   </div>
+  <p><button type="button" class="ghost" id="again" hidden>Start again</button></p>
 
-  <h2>Before you give it to a chatbot</h2>
-  <ul>
-    <li><b>Open the table and read ten rows.</b> Are the texts complete, and is the right year next to each of them?</li>
-    <li><b>Do not let the chatbot make the table for you,</b> unless you compare every row. It can shorten or correct your texts without telling you.</li>
-    <li><b>Ask whether you may use the texts.</b> The tools on this page keep your files in your browser, but a chatbot receives what you attach. <a href="../answer.html">Answer for it</a> helps you to decide.</li>
-    <li><b>Write down what you left out.</b> Which texts did you not find, or not choose? You will need this when you explain your results.</li>
-  </ul>
-  <p>Then try the table in <a href="words.html">part 2</a>. The page there can count words in your own table, without a chatbot.</p>
+  <h2>Good to know</h2>
+  <details><summary>How does the page find the year?</summary><p>It looks for a year in the name of the file, for example in <i>letter-1918.docx</i>. In an Excel file, it looks for a column with years or dates.</p></details>
+  <details><summary>What should my Excel file look like?</summary><p>Each text has its own row, and the first row has the names of the columns, for example <i>year</i>, <i>author</i> and <i>text</i>. The page keeps all your columns.</p></details>
+  <details><summary>What is a good row?</summary><p>This is your decision, and it changes your results. A letter or a post can be one row. Long texts are better in paragraphs or passages, above all for topics in part 3, because you can then see where in the text something stands.</p></details>
+  <details><summary>What can go wrong?</summary><p>A scanned PDF is only a picture of a page, so you cannot copy its text. It needs text recognition first. Please do not ask a chatbot to make the table, because it can shorten or correct your texts without telling you.</p></details>
+  <p>Before you give your table to a chatbot, ask whether you may use the texts. <a href="../answer.html">Answer for it</a> helps you to decide.</p>
 
   <p class="small muted">Draft, January 2027.</p>
 </div>

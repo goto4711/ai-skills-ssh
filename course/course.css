@@ -82,9 +82,6 @@ table.small td, table.small th { font-size: 15px; }
 .found { margin: 12px 0 16px; }
 .found img { display: block; width: 100%; max-width: 520px; height: auto; border: 1px solid #BEC6D1; border-radius: 8px; }
 .found figcaption { font-size: 15px; color: #555; margin-top: 4px; }
-.checklist { list-style: none; padding: 0; margin: 8px 0 14px; }
-.checklist li { padding: 6px 10px 6px 14px; margin: 6px 0; border-left: 4px solid #3F6391; }
-.checklist li.todo { border-left-color: #BC0031; font-weight: 600; }
 .finish { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border: 2px solid #BC0031; border-radius: 10px; overflow: hidden; margin: 22px 0; }
 .finish .art { height: 100%; object-fit: contain; border-radius: 0; background: #FBEEF1; }
 .finish > div { padding: 8px 18px 12px; } .finish h3 { margin: 8px 0 2px; font-size: 21px; color: #BC0031; } .finish p { margin: 4px 0 8px; }
@@ -96,3 +93,8 @@ table.small td, table.small th { font-size: 15px; }
 .further { border: 1px solid #BEC6D1; border-left: 4px solid #E9B44C; border-radius: 6px; padding: 10px 16px; margin: 18px 0; }
 .further > summary { font-size: 18px; }
 .further details { margin-top: 12px; }
+.pickfile { display: block; border: 2px dashed #BC0031; border-radius: 10px; padding: 22px 18px; text-align: center; cursor: pointer; background: #FBEEF1; }
+.pickfile b { display: block; font-size: 20px; color: #BC0031; } .pickfile span { font-weight: 400; }
+.pickfile + input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pickfile:has(+ input:focus-visible) { outline: 3px solid #BC0031; outline-offset: 3px; }
+button.try { font: inherit; font-weight: 600; cursor: pointer; }
