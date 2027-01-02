@@ -134,7 +134,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <h3 class="step">1. By hand, eight turns</h3>
   <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. It has no fixed rules that we could look up, and nobody can follow how it gets from the text to its answer. If you ask for its reasons, it writes a good explanation, but this may not be what really led to the answer. So your own decisions are the best test that you have. Make them before you see the answer, because it is hard to disagree with an answer that is already there. <a href="./#byhand">More about this</a></p></div>
   <p>In a hearing of the US Congress, members of Congress ask guests about a subject. Our table has 20 such hearings about computers. For this part we took four of them, and from each one up to 25 turns. A turn is what one person says before the next person speaks. <span class="g">Each pair takes one hearing. Make sure that somebody in the class takes each of them.</span><span class="s">Choose one hearing. If you have time, you can add another one later.</span></p>
-  <div><label for="which">Your hearing</label><select id="which" data-quiet><option value="0">1955, Automation and Technological Change</option><option value="1">1993, The Privacy for Consumers and Workers Act</option><option value="2">2013, What Information Do Data Brokers Have on Consumers?</option><option value="3">2016, The Dawn of Artificial Intelligence</option></select></div>
+  <div><label for="which">Choose a hearing here: 1955, 1993, 2013 or 2016</label><select id="which" data-quiet><option value="0">1955, Automation and Technological Change</option><option value="1">1993, The Privacy for Consumers and Workers Act</option><option value="2">2013, What Information Do Data Brokers Have on Consumers?</option><option value="3">2016, The Dawn of Artificial Intelligence</option></select></div>
   <p class="small" id="hearinghead" style="font-weight:600;margin:14px 0 4px"></p>
   <div class="scroll" id="turns" tabindex="0" role="region" aria-labelledby="hearinghead"></div>
   <ol class="steps">
@@ -150,6 +150,7 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p>In parts 1 and 2, the chatbot wrote a program. Names are different, because nobody can list them all before reading. So this time the chatbot has to <b>read</b>.</p>
   <ol class="steps">
     <li>Open a <b>new chat</b>. Do not attach a file. In our tests the chatbot began to write programs as soon as it saw a file, and it did not finish.</li>
+    <li>Look at step 1 again. Is the right hearing in the field? The second button copies the text of this hearing.</li>
     <li>Copy the prompt and paste it into the chat, but do not send it yet.</li>
     <li>Copy the text and paste it <b>below the prompt, into the same message</b>. Now send both together.</li>
     <li>Copy the lines of the answer into the box below. Read the two sentences at its end too.</li>
