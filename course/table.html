@@ -157,12 +157,23 @@ Search the web for 20 [KIND OF TEXT, for example speeches or open letters] about
 
 Give me one table with these columns: number, year, author, title, kind of text, website, link. The link must lead to the text itself, and not to a page about it. Open every link before you put it into the table. Write “not found” if you do not know something, and do not guess. I prefer a short list to a list with mistakes.
 
-Do not copy, shorten or summarise the texts. Below the table, tell me in at most four sentences how you searched, and which authors or texts are probably missing. If you can, give me the same table as a CSV file too.
+If a page or a PDF does not open for you, do not simply leave it out. Put it into a second table with its link, so that I can open it myself.
+
+Do not copy, shorten or summarise the texts. Below the table, tell me which words you searched for, which texts you already knew before you searched, and which authors or texts are probably missing. Then give me the first table once more as CSV in a code block.
 
 Answer in English.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="findprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Who is missing in the list? A search finds what is online, free and often linked. So the search has already decided something about your collection.</p>
-  <p class="small muted">We have not tested this prompt yet. Many websites have rules about copying, so look at them before you take many texts.</p>
+  <details><summary>What we found in our test</summary><p>On 2 January 2027 we asked Claude Sonnet 5.5 in UvA AI Chat for 20 open letters and statements about artificial intelligence. We checked seven lines of the list, and all seven texts are really there. The chatbot also marked the years that it was not sure of. But the list has problems that nobody sees in the table.</p>
+  <ul>
+    <li><b>It looked for what it knew already.</b> In its search words, we could read the names of letters that it then put into the list. So this was less a search than a test of its memory.</li>
+    <li><b>A technical problem decided who is missing.</b> PDF files did not open for the chatbot, so it left them out. Among them were letters from civil society, from the Global South and from Africa. Most of the list is from the United States and the United Kingdom.</li>
+    <li><b>One voice is very loud.</b> At least six of the 20 texts come from the website of one organisation, the Future of Life Institute.</li>
+    <li><b>Authors are missing.</b> One statement has four authors, and the list names only three. One call has three organisers, and the list names two.</li>
+    <li><b>One letter hardly fits.</b> It is about climate, nuclear weapons and pandemics, and artificial intelligence is only one point in it.</li>
+  </ul>
+  <p>We have changed the prompt since then. It now asks for a second table with everything that did not open, and for the texts that the chatbot knew before.</p></details>
+  <p class="small muted">Many websites have rules about copying, so look at them before you take many texts.</p>
 
   <h2>Good to know</h2>
   <details><summary>How does the page find the year?</summary><p>It looks for a year in the name of the file, for example in <i>letter-1918.docx</i>. In an Excel file, it looks for a column with years or dates.</p></details>
