@@ -206,7 +206,9 @@ For each topic, give me the ten strongest words. Do not give the topics names, a
   <p>Take the chat with the topics that you can name best, and send the prompt there. A grid shows at once which topic belongs to which years.</p>
   <pre class="spec" id="drawprompt" tabindex="0">Use the topic model that you have just made, and do not make a new one. For each row, divide the weights of the topics so that they add up to 1. Then calculate the average share of each topic in all rows of the same year.
 
-Write and run a program that draws the result as a grid. Each line is one topic, with its three strongest words as its label, and each column is one of the 19 years. Darker fields mean a larger share. Write under the grid what the darkest and the lightest colour stand for. Do not give the topics names, and do not explain the result.</pre>
+Write and run a program that draws the result as a grid. Each line is one topic, with its three strongest words as its label, and each column is one of the 19 years. Darker fields mean a larger share. Write under the grid what the darkest and the lightest colour stand for. Do not give the topics names, and do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Is there a topic that is dark in one year only? Which hearing is it?</li>
@@ -215,7 +217,9 @@ Write and run a program that draws the result as a grid. Each line is one topic,
   </ol>
   <details class="further"><summary>An extra exercise: the words of a topic as bars</summary>
   <p>A list of ten words looks as if all ten were equally strong. They are not. Send this prompt in the same chat, after the first picture.</p>
-  <pre class="spec" id="altprompt" tabindex="0">Use the same topic model again, and do not make a new one. Write and run a program that draws one small bar chart for each topic, with its ten strongest words and their weight in the topic. Put the strongest word at the top, and use a scale of its own for each topic. Do not give the topics names, and do not explain the result.</pre>
+  <pre class="spec" id="altprompt" tabindex="0">Use the same topic model again, and do not make a new one. Write and run a program that draws one small bar chart for each topic, with its ten strongest words and their weight in the topic. Put the strongest word at the top, and use a scale of its own for each topic. Do not give the topics names, and do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Is there a topic that lives from one or two words only? Would you still give it the same name?</p>
   </details>

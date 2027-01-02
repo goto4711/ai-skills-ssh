@@ -195,7 +195,9 @@ For each hearing, name the two hearings with the smallest distance, with the num
   <p>Twenty hearings make 190 pairs, and nobody wants to read a table with 190 numbers. Ask for one picture of both comparisons, in the same chat.</p>
   <pre class="spec" id="drawprompt" tabindex="0">Use the results of both comparisons, the one by subject (TF-IDF and cosine similarity) and the one by the 50 most frequent words (Burrows’s Delta).
 
-Write and run a program that draws two squares next to each other. Each square has all 20 hearings on both sides, in the order of time, with the year as the label. In both squares, a darker field means that two hearings are more alike, so turn the scale around for the distances. Make the fields grey where a hearing meets itself. They should not be white, because white already means that two hearings are not alike. Do not explain the result.</pre>
+Write and run a program that draws two squares next to each other. Each square has all 20 hearings on both sides, in the order of time, with the year as the label. In both squares, a darker field means that two hearings are more alike, so turn the scale around for the distances. Make the fields grey where a hearing meets itself. They should not be white, because white already means that two hearings are not alike. Do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Find the two hearings about artificial intelligence, 2016 and 2023, in the left square. Is the field dark?</li>
@@ -204,7 +206,9 @@ Write and run a program that draws two squares next to each other. Each square h
   </ol>
   <details class="further"><summary>An extra exercise: a tree of hearings</summary>
   <p>Researchers often draw such a comparison as a tree. The most similar texts meet first. Send this prompt in the same chat, after the first picture.</p>
-  <pre class="spec" id="altprompt" tabindex="0">Use the similarities by subject again, and take 1 minus the similarity as the distance between two hearings. Write and run a program that joins the 20 hearings step by step with average linkage, and draws the result as a tree (dendrogram). Write the year and a short title at each branch. Do not divide the tree into groups, and do not explain the result.</pre>
+  <pre class="spec" id="altprompt" tabindex="0">Use the similarities by subject again, and take 1 minus the similarity as the distance between two hearings. Write and run a program that joins the 20 hearings step by step with average linkage, and draws the result as a tree (dendrogram). Write the year and a short title at each branch. Do not divide the tree into groups, and do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">Which pairs meet first, and do you find them in the left square too? A tree always brings all texts together in the end, even if they have little in common. Where would you stop?</p>
   </details>

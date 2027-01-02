@@ -228,7 +228,9 @@ Show me the new table with one line for each year and a last line with the sum o
   <p>A table with 19 lines and ten columns is hard to read. Let the chatbot draw it, in the same chat.</p>
   <pre class="spec" id="drawprompt" tabindex="0">Use the table that you made, with one line for each year and one column for each group. Go back to the first version, before I changed a group.
 
-Write and run a program that draws one small chart for each group, all in one picture. Every chart has the years on the horizontal axis and a bar for the number of rows. Use the same scale for all charts. Put the group with the most rows first, and write its name and the sum of its rows above the chart. Show every group, even if it has very few rows. Do not explain the result.</pre>
+Write and run a program that draws one small chart for each group, all in one picture. Every chart has the years on the horizontal axis and a bar for the number of rows. Use the same scale for all charts. Put the group with the most rows first, and write its name and the sum of its rows above the chart. Show every group, even if it has very few rows. Do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li>Take one bar and compare it with the table on this page. Is it right?</li>
@@ -237,7 +239,9 @@ Write and run a program that draws one small chart for each group, all in one pi
   </ol>
   <details class="further"><summary>An extra exercise: shares instead of numbers</summary>
   <p>The same table, but now every year gets a bar of the same length. Send this prompt in the same chat, after the first picture.</p>
-  <pre class="spec" id="altprompt" tabindex="0">Use the table with one line for each year and one column for each group again. Write and run a program that draws one bar for each year. All bars have the same length, and each one is divided into the shares of the groups in percent. Use the same colour for a group in every bar, and keep the groups in the same order. Write the number of rows next to each bar. Do not explain the result.</pre>
+  <pre class="spec" id="altprompt" tabindex="0">Use the table with one line for each year and one column for each group again. Write and run a program that draws one bar for each year. All bars have the same length, and each one is divided into the shares of the groups in percent. Use the same colour for a group in every bar, and keep the groups in the same order. Write the number of rows next to each bar. Do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">In which of the two pictures do you see the unions better? What does the second one hide, if you do not read the number of rows?</p>
   </details>

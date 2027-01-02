@@ -194,20 +194,28 @@ Do not draw the network yet. Give me the number of names, the number of lines, a
 
   <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
 
-  <h3 class="step">5. Let the chatbot draw it, twice</h3>
-  <p>The page has drawn your network already. Now ask the chatbot to draw it in the same chat, and ask for the same network two times.</p>
-  <pre class="spec" id="drawprompt" tabindex="0">Use the same network, with the first rule. Write and run a program that draws it two times next to each other, with exactly the same names and lines, but with another random start for the places of the points.
+  <h3 class="step">5. Let the chatbot draw it in two ways</h3>
+  <p>The page has drawn your network already. Now ask the chatbot to draw the same network twice, in the same chat. In the two drawings, the names find their places in different ways.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the same network, with the first rule. Write and run a program that draws it two times next to each other, with exactly the same names and lines. On the left, names with a line between them are pulled together (a spring layout). On the right, all names stand on a circle, in the order of the alphabet.
 
-Every name is one point with its name next to it, and no name may cover another one. The colour shows the kind of the name, and the size of the point shows the number of its lines. Put the names without a line in a list below the drawing, and do not leave them out. Do not explain the result.</pre>
+Make the picture large. On the left, put small separate groups close to the large group, and spread the points over the whole space. The lines must be easy to see. Each name stands directly next to its own point, and no name or point covers another one. The colour shows the kind of the name, and the size of the point shows the number of its lines. Put the names without a line in a list below the drawing, and do not leave them out. Do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
-    <li>The two drawings and the one on this page do not look the same. Does the place of a name mean anything?</li>
-    <li>Which name did you see first in each drawing? Is it the one with the most lines?</li>
+    <li>Who seems to be important on the left, and who on the right? Does the place of a name mean anything?</li>
+    <li>Take one name with many lines and check them in the list.</li>
     <li>Write one line below the drawing that says what a line means. Would a reader understand the picture without it?</li>
   </ol>
+  <h4>What is wrong with this picture?</h4>
+  <p>In our first test, the prompt did not say enough about the drawing, and the chatbot made this one. All numbers behind it were right. Look at it for a minute before you open the answer.</p>
+  <figure class="found"><img src="img/chatbot-networks-first.png" alt="Two drawings of the network. Most points are squeezed together in one place, many names stand away from their points, and no lines can be seen clearly." loading="lazy" style="max-width:100%"></figure>
+  <details><summary>What we saw</summary><p>The lines are hardly visible, although a network is about lines. Many names do not stand at their own point. On the right, <i>USDS</i> stands next to a blue point, and blue means a person. But USDS is an organisation, so this must be the point of Moore. China and India float far away and take the space of the others. We then wrote into the prompt how the picture should look, and the next one was good.</p></details>
   <details class="further"><summary>An extra exercise: the network as a grid</summary>
   <p>A network does not have to be a drawing with points and lines. Send this prompt in the same chat, after the first picture.</p>
-  <pre class="spec" id="altprompt" tabindex="0">Use the same network again. Write and run a program that draws it as a square grid, with the same names on both sides. Fill the field if two names have a line between them. Put the names with the most lines first, and leave out the names without a line, but list them below. Do not explain the result.</pre>
+  <pre class="spec" id="altprompt" tabindex="0">Use the same network again. Write and run a program that draws it as a square grid, with the same names on both sides. Fill the field if two names have a line between them. Put the names with the most lines first, and leave out the names without a line, but list them below. Do not explain the result.
+
+Show the picture here in the chat, and do not save it as a file.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
   <p class="ask">It has the same names and the same lines. Which questions are easier to answer now, and which ones are harder? Does a name still look powerful?</p>
   </details>
@@ -218,9 +226,10 @@ Every name is one point with its name next to it, and no name may cover another 
   <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
   <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <figure class="found"><img src="img/result-networks-greetings.svg" alt="The network of 2016. The eleven lines of Cruz and Peters are red and broken." loading="lazy"><figcaption>The red lines come only from the two greetings. If we leave the greetings out, these lines and the two senators are gone.</figcaption></figure><ul>
+    <figure class="found"><a href="img/chatbot-networks.png"><img src="img/chatbot-networks.png" alt="The same network twice. On the left, connected names stand close together and the United States connect two groups. On the right, all names stand on a circle." loading="lazy" style="max-width:100%"></a><figcaption>The same 25 names and 33 lines, drawn by the chatbot in our test. Click on the picture to see it larger.</figcaption></figure><figure class="found"><img src="img/result-networks-greetings.svg" alt="The network of 2016. The eleven lines of Cruz and Peters are red and broken." loading="lazy"><figcaption>The red lines come only from the two greetings. If we leave the greetings out, these lines and the two senators are gone.</figcaption></figure><ul>
       <li>Our list gives 25 names and 33 lines. The names with the most lines are JPL 7, Cruz 6, NASA 6, Peters 6. Without a line are Brockman, Carnegie Mellon, Chien, Daines and Henry Ford.</li>
-      <li>In our test on 1 January 2027, the chatbot had the same numbers. It also explained well what a line does not mean.</li>
+      <li>In our test with Claude Sonnet 5.5 in UvA AI Chat on 2 January 2027, the chatbot had the same numbers for every name. It also explained well what a line does not mean.</li>
+      <li>On the left, OSTP and the United States seem to connect two groups. On the circle, we do not see this at all, although it has the same lines. Neither of the two drawings is the true one.</li>
       <li>With the next turn too, there are 78 lines. Our table has only a part of the turns of the hearing, and our text takes only every second row of it. So the “next turn” is often not the next one in the room.</li>
       <li>With the same speaker, there are 64 lines, and Cruz and Peters come first, with 10 each. Ted Cruz chaired the hearing, and Gary Peters was the leading member of the other party. They have so many lines because two witnesses greeted them in turns with many other names. In these turns nobody says anything else about them.</li>
       <li>Without the greetings, Cruz and Peters are not in the network at all. 23 names and 22 lines remain, and the names with the most lines are JPL 5, OSTP 5.</li>
