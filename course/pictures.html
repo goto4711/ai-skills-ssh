@@ -151,15 +151,15 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <h3 class="step">2. Ask the chatbot to look</h3>
   <ol class="steps">
-    <li>Take the first four of your six pictures, and the other two only if you have time. Save them with the link below each of them. The files have only numbers in their names, so that the name does not help the chatbot.</li>
+    <li>Take the first four of your six pictures, and the other two only if you have time. Save them with the link below each of them. The file has the number in a white strip below the picture, and no title, so that a title does not help the chatbot.</li>
     <li>Open a <b>new chat</b>, attach the pictures and send them with the prompt. Send <b>at most four</b> pictures in one message, and the others in a second one.</li>
-    <li>Check the order first. In our test, the chatbot numbered three pictures in another order than their files. Correct the numbers if you have to.</li>
+    <li>Check the numbers first. Does each number belong to the right picture?</li>
     <li>Copy the lines into the box. If you have two answers, put the second one below the first.</li>
   </ol>
   <div id="partbox" hidden><label for="part">Which pictures?</label><select id="part" data-nosave></select></div>
-  <pre class="spec" id="picprompt" tabindex="0">I send you pictures of machines. In the order in which I attached them, they have these numbers: [NUMBERS].
+  <pre class="spec" id="picprompt" tabindex="0">I send you pictures of machines. Each one has its number in the white strip below it. They are: [NUMBERS]. Use only these numbers, and not the order in which I attached the pictures.
 
-First, name for each number one thing that only this picture shows, so that I can check the order.
+First, name for each number one thing that only this picture shows, so that I can check it.
 
 Then describe each picture in one line, with a semicolon between the five parts: number; kind of machine, which is one of these: a large computer, a small machine or a part, a robot like a human, another robot, a vehicle, a screen or a picture of a machine, no machine; how many people we can see; what the people do, or the machine if there are no people, in at most ten words; “seen” if the picture shows it, or “guessed” if you are not sure.
 
@@ -246,8 +246,9 @@ Answer in English.</pre>
   <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <ul>
-      <li>We tried three pictures at once on 1 January 2027, the ENIAC, the Perceptron and the airport in Houston. The chatbot numbered them in another order than the names of the files.</li>
-      <li>It called both women at the ENIAC “operator” and the man at the Perceptron “operator or technician”, and it said that these were guesses. So it described the women and the man in almost the same way. The prompt on this page does not ask for a job, so your answer will look different. The larger difference is between the title and the description in the archive.</li>
+      <li>On 2 January 2027 we sent pictures 2, 9, 17 and 21 to Claude Sonnet 5.5 in UvA AI Chat, and wrote the numbers into the prompt. We had attached all four at once, and they arrived in the other order. So the chatbot gave every picture a wrong number, although its descriptions were right. In its drawing, a robot like a human stood at number 2, in the 1940s. This is why the number is now on the picture itself.</li>
+      <li>In picture 21 there are two figures. The chatbot counted one person and called the other one a humanoid robot.</li>
+      <li>In an earlier test, it called both women at the ENIAC “operator” and the man at the Perceptron “operator or technician”, and it said that these were guesses. So it described the women and the man in almost the same way. The prompt on this page does not ask for a job, so your answer will look different. The larger difference is between the title and the description in the archive.</li>
       <li>From the ENIAC to picture 10 there are people in every photograph. In most of the pictures of robots and vehicles after that, there is nobody. Is it the machine that changed, or the idea of what a good picture of a machine is?</li>
       <li>We can use only pictures that are free to use. This is why there are many pictures from the government of the United States and few from companies. A collection from advertisements would tell another story.</li>
       <li>One sentence that the result supports: “In our collection, the title of the ENIAC picture hides the work of the programmers.” One that it does not support: “Before 1970, most people who worked with computers were women.” For this we would need other sources.</li>
