@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">When a collection is large, we would like to know which texts belong together. In this part you compare 20 hearings with each other, first by their subject and then by their small words. The result is not the same, and you find out why.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in part 1.</p>
 
-  <h2>1. By hand, four passages</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, four passages</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. In this part it writes a program. You can read this program, but you cannot see why the chatbot wrote this one and not another, and next time it may write a different one. If you have done a small piece yourself, you know what you are looking for, and you notice what was decided without you. <a href="./#byhand">More about this</a></p></div>
   <p>Which texts are alike? Here are four short passages from hearings of the US Congress about computers.</p>
   <ul class="read" data-quote style="list-style:none;padding-left:14px">
     <li><b>A.</b> <span class="small muted">1955</span> … suppose an organization decides to install a machine that will take the place of a large number of workers, be it business, the State, and the Federal Government.</li>
@@ -143,10 +146,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>You saw at once that the passages belong together. What did you use for this, if not the same words?</li>
   </ol>
   <p>Our table has 20 hearings, from 1955 to 2023. Which two of them do you think are most alike?</p>
-  <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect, and why</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. Ask for a comparison</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask for a comparison</h3>
   <p>A program can only compare what it can count. It counts the words of each text and looks at how much two texts overlap. Words that occur in nearly all texts count less, and words that occur in few texts count more. This weight is called <b>TF-IDF</b>.</p>
   <ol class="steps">
     <li>Download the table. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
@@ -154,12 +157,12 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <pre class="spec" id="prompt1" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress. Put all rows with the same “year” and “hearing” together, so that you have 20 texts.
 
-Write and run a program that compares every two of these texts. Leave out the usual English small words, weigh the other words with TF-IDF and use the cosine similarity, a number between 0 and 1. For each hearing, name the two hearings that are most similar to it, with the number. Then draw one picture with all 20 hearings on both sides, in the order of time, in which darker fields mean more similar.
+Write and run a program that compares every two of these texts. Leave out the usual English small words, weigh the other words with TF-IDF and use the cosine similarity, a number between 0 and 1. For each hearing, name the two hearings that are most similar to it, with the number. Do not draw anything yet.
 
 At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
 
-  <h2>3. Test it</h2>
+  <h3 class="step">3. Test it</h3>
   <p>The page can calculate the same thing. Its numbers may differ a little, because programs divide and leave out words in different ways.</p>
   <p><button type="button" class="plain" id="compare">Compare the hearings on this page</button> <span class="small" id="simsay" role="status"></span></p>
   <div id="simbox" hidden>
@@ -173,7 +176,7 @@ At the end, tell me in at most four sentences what you decided without asking me
     <li><b>Look for a surprise.</b> Take a pair that you did not expect. Read three rows of each hearing in the table. Are they really alike?</li>
   </ol>
 
-  <h2>4. Change what we compare</h2>
+  <h3 class="step">4. Change what we compare</h3>
   <p>In step 2, we threw the small words away. Now we do the opposite and keep mostly words such as <i>the</i>, <i>would</i> and <i>very</i>. People use them without thinking, and they say little about the subject. Researchers use them to compare the style of texts, for example to find out who wrote a book.</p>
   <ol class="steps">
     <li>Send the prompt in the same chat, or change the second field above.</li>
@@ -183,14 +186,34 @@ At the end, tell me in at most four sentences what you decided without asking me
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Use the same 20 texts again, but compare something else. Do not leave out any small words this time. Take only the 50 most frequent words of the whole table. For each text, calculate how large the share of each of these words is, and turn the shares into z-scores. The distance between two texts is the average of the absolute differences of these 50 z-scores. This is called Burrows’s Delta, and a small number means that two texts are alike.
 
-For each hearing, name the two hearings with the smallest distance, with the number, and draw the same picture again, with darker fields for smaller distances. Do not explain the result.</pre>
+For each hearing, name the two hearings with the smallest distance, with the number. Do not draw anything yet, and do not explain the result.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw both comparisons</h3>
+  <p>Twenty hearings make 190 pairs, and nobody wants to read a table with 190 numbers. Ask for one picture of both comparisons, in the same chat.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the results of both comparisons, the one by subject (TF-IDF and cosine similarity) and the one by the 50 most frequent words (Burrows’s Delta).
+
+Write and run a program that draws two squares next to each other. Each square has all 20 hearings on both sides, in the order of time, with the year as the label. In both squares, a darker field means that two hearings are more alike, so turn the scale around for the distances. Leave the fields white where a hearing meets itself, because they would be the darkest ones. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Find the two hearings about artificial intelligence, 2016 and 2023, in the left square. Is the field dark?</li>
+    <li>Fields near the middle line stand for hearings that are close in time. In which square are they darker?</li>
+    <li>Ask for the same picture with other colours or another scale. Does a pattern appear that you did not see before, and is it really there?</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: a tree of hearings</summary>
+  <p>Researchers often draw such a comparison as a tree. The most similar texts meet first. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the similarities by subject again, and take 1 minus the similarity as the distance between two hearings. Write and run a program that joins the 20 hearings step by step with average linkage, and draws the result as a tree (dendrogram). Write the year and a short title at each branch. Do not divide the tree into groups, and do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Which pairs meet first, and do you find them in the left square too? A tree always brings all texts together in the end, even if they have little in common. Where would you stop?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Two texts can be alike in subject, in style or in opinion. Which of these did we measure?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-similar.svg" alt="Two squares with 20 by 20 fields. On the left, a few dark fields far from each other. On the right, darker fields near the middle line." loading="lazy"><figcaption>All 20 hearings in the order of time. On the left they are compared by subject, and on the right by the 50 most frequent words. Darker means more similar.</figcaption></figure><ul>
       <li>In the passages, A and B belong together, because machines do the work of people in both. But they share only one word about it, <i>workers</i>. C and D are about companies that collect data, and they share <i>data, information</i>. We understand that “take the place of” and “replace” mean the same. A program that counts words does not.</li>
@@ -202,22 +225,6 @@ For each hearing, name the two hearings with the smallest distance, with the num
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Each pair names its biggest surprise. The others say what the two hearings could have in common.</p>
-  <p class="s">Look at your first guess from step 1 again. Which pair did you expect, and which one surprised you?</p>
-  <ul>
-    <li>What would you have to read before you say that one hearing influenced another one?</li>
-    <li>Two texts can be alike in subject, in style or in opinion. Which of these did we measure?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
-
   <div class="box"><b>Why.</b> Two texts are never simply alike. Somebody has decided which words count. If you say what you compared, a number such as 0.55 becomes a statement that others can discuss.</div>
 
   <h2 id="own">Now with your own collection</h2>
@@ -228,11 +235,7 @@ For each hearing, name the two hearings with the smallest distance, with the num
     <li>Use the first prompt. Change the name of the column that you want to compare, and the language if your texts are not in English.</li>
     <li>Read the most similar pair. Is it the same subject, or did somebody copy a passage?</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <div data-keep></div>
   <nav class="sessions" aria-label="Parts, bottom"><span><a href="pictures.html">&larr; 7. Pictures</a></span><span><a href="./">All parts</a></span><span><a href="project.html">The final project &rarr;</a></span></nav>

@@ -98,3 +98,13 @@ table.small td, table.small th { font-size: 15px; }
 .pickfile + input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pickfile:has(+ input:focus-visible) { outline: 3px solid #BC0031; outline-offset: 3px; }
 button.try { font: inherit; font-weight: 600; cursor: pointer; }
+.ask { border-left: 4px solid #BC0031; padding: 4px 0 4px 14px; font-weight: 600; }
+.stage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 44px 0 4px; padding: 10px 16px; background: #BC0031; color: #FFFFFF; border: 0; border-radius: 8px; font-size: 24px; }
+.track { display: inline-flex; gap: 6px; margin-left: auto; } .track i { width: 34px; height: 8px; border-radius: 4px; border: 1px solid #FFFFFF; box-sizing: border-box; } .track i.on { background: #FFFFFF; }
+h3.step { font-size: 21px; margin: 26px 0 6px; }
+h4 { font-size: 17px; margin: 18px 0 4px; }
+.byhand { background: #EEF2F7; border-radius: 8px; padding: 4px 16px; margin: 12px 0 16px; }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.flow > div { border: 1px solid #BEC6D1; border-top: 6px solid #BC0031; border-radius: 8px; padding: 6px 14px; } .flow h3 { margin: 6px 0 0; color: #BC0031; font-size: 20px; } .flow p { margin: 4px 0 8px; }
+@media (max-width: 700px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+@media print { .stage { background: none; color: #1F1D21; border-bottom: 2px solid #1F1D21; border-radius: 0; padding: 0; } .track { display: none; } }

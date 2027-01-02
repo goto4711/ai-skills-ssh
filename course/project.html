@@ -128,23 +128,22 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">This page goes with you through the course. At the beginning you choose a question and a collection here. Then you try two or three methods in their own parts, and come back to this page with your results. At the end, they become one report.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and a table.<span class="g"> You can also do this in a group of three or four. Each of you then takes another method, and one of you writes on this page.</span> Do parts 1 and 2 before you begin. You can stop after every step, and the page keeps what you write.</p>
 
-  <h2>1. A collection and a question</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. A collection and a question</h3>
   <ol class="steps">
     <li><b>Choose a collection.</b> Our table with the 20 hearings is the quick way. Take your own texts if you already have them in digital form, or if you have more time. The page <a href="table.html">Make your own table</a> helps you to make and check one.</li>
     <li><b>Ask one question</b> that nobody can answer by reading a single text. For our hearings, you could take one of these.
       <ul><li>When people speak about privacy, whose privacy is it?</li><li>Who is responsible when a machine makes a mistake?</li><li>Who speaks about jobs, and who speaks for those who may lose them?</li></ul></li>
-    <li><b>Write down what you expect.</b> Later you can see whether the methods only told you what you thought already.</li>
+    <li><b>What do you expect?</b> Remember it. Later you can see whether the methods only told you what you thought already.</li>
   </ol>
   <div class="t"><label for="question"><span class="g">Our</span><span class="s">My</span> question</label>
   <textarea id="question" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="about">The collection: what is in it, who made it, and what is one row?</label>
+  <div class="t"><label for="about">The collection: what is in it, who made it, and who or what is missing?</label>
   <textarea id="about" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="missing">Who or what is missing in it?</label>
-  <textarea id="missing" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>2. By hand, ten rows</h2>
+  <h3 class="step">2. By hand, ten rows</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box, and nobody knows the right answers for your own collection. These ten rows are your test for everything that comes later. <a href="./#byhand">More about this</a></p></div>
   <p><span class="g">All of you read the same ten rows. The page chooses them by chance. If you use the same number and the same word, each of you gets the same rows on your own computer.</span><span class="s">Read ten rows before you use a chatbot. The page chooses them by chance.</span></p>
   <div class="pair2"><div><label for="must">Only rows with this word (can stay empty)</label><input type="text" id="must" autocomplete="off"></div><div><label for="seed">Any number from 1 to 999</label><input type="number" id="seed" min="1" max="999" value="1"></div></div>
   <label for="owntable">Your own table (.csv), if you do not use ours</label><input type="file" id="owntable" accept=".csv,.tsv,.txt,text/csv" data-nosave>
@@ -160,7 +159,9 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <div class="t"><label for="byhand">What <span class="g">we</span><span class="s">I</span> found in the ten rows by hand</label>
   <textarea id="byhand" rows="2" autocomplete="off"></textarea></div>
 
-  <h2>3. Your methods</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">3. Your methods</h3>
   <p><span class="g">Each of you takes another method, in your own chat.</span><span class="s">Choose two or three methods that fit your question. One is not enough, because you then cannot see what comes from the method.</span> Do the part of the course first, with our data, and then come back here with your own table. Ask, check three places by hand and change one setting.</p>
   <p class="small muted">Open your method. The prompts are a beginning, and you can change them so that they fit your question.</p>
   <details class="method" id="m-words"><summary>Words <span class="small muted">(part 2)</span></summary>
@@ -176,23 +177,19 @@ Write and run a program that counts these words in the column “text”: [WORDS
 
 At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="p-words">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="r-words">Words, what this method shows in one sentence</label>
-  <textarea id="r-words" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="c-words">Words, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
-  <textarea id="c-words" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="r-words">Words: what this method shows, and how <span class="g">we</span><span class="s">I</span> checked it</label>
+  <textarea id="r-words" rows="3" autocomplete="off"></textarea></div>
   </details>
   <details class="method" id="m-topics"><summary>Topics <span class="small muted">(part 3)</span></summary>
   <p>Attach the table. This works best with more than 200 rows. If you have fewer, take another method.</p>
-  <pre class="spec" id="p-topics" tabindex="0" data-prompt="I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (LDA). Use exactly these settings: 6 topics, random start 1, 50 rounds. Leave out the usual small words of the language of the texts, and all words that occur in more than a fifth of the rows.
+  <pre class="spec" id="p-topics" tabindex="0" data-prompt="I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (NMF). Use exactly these settings: count the words with TF-IDF weights, 6 topics, random start 1. Leave out the usual small words of the language of the texts.
 
-For each topic, give me the ten strongest words and the numbers of the three rows in which it is strongest. Do not give the topics names. At the end, list everything else that you decided.">I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (LDA). Use exactly these settings: 6 topics, random start 1, 50 rounds. Leave out the usual small words of the language of the texts, and all words that occur in more than a fifth of the rows.
+For each topic, give me the ten strongest words and the numbers of the three rows in which it is strongest. Do not give the topics names. At the end, list everything else that you decided.">I have attached a table with texts in the column “text”. Write and run a program that makes a topic model (NMF). Use exactly these settings: count the words with TF-IDF weights, 6 topics, random start 1. Leave out the usual small words of the language of the texts.
 
 For each topic, give me the ten strongest words and the numbers of the three rows in which it is strongest. Do not give the topics names. At the end, list everything else that you decided.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="p-topics">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="r-topics">Topics, what this method shows in one sentence</label>
-  <textarea id="r-topics" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="c-topics">Topics, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
-  <textarea id="c-topics" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="r-topics">Topics: what this method shows, and how <span class="g">we</span><span class="s">I</span> checked it</label>
+  <textarea id="r-topics" rows="3" autocomplete="off"></textarea></div>
   </details>
   <details class="method" id="m-names"><summary>Names and a network <span class="small muted">(parts 4 and 5)</span></summary>
   <p>Copy the prompt and the ten rows from step 2 into one message. To draw the network, put the lines into the page of <a href="networks.html">part 5</a>.</p>
@@ -202,10 +199,8 @@ Give me one line for each name in each text, with a semicolon between the three 
 
 Give me one line for each name in each text, with a semicolon between the three parts: number of the text; name; kind (person, company, organisation or country). After the lines, tell me which people are in the texts without a name.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="p-names">1. Copy the prompt</button><button type="button" data-copy="sampletext">2. Copy the ten rows</button><span role="status"></span></div>
-  <div class="t"><label for="r-names">Names and a network, what this method shows in one sentence</label>
-  <textarea id="r-names" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="c-names">Names and a network, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
-  <textarea id="c-names" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="r-names">Names and a network: what this method shows, and how <span class="g">we</span><span class="s">I</span> checked it</label>
+  <textarea id="r-names" rows="3" autocomplete="off"></textarea></div>
   </details>
   <details class="method" id="m-tone"><summary>Tone <span class="small muted">(part 6)</span></summary>
   <p>Copy the prompt and the ten rows from step 2 into one message. Decide on your own before you read the answer.</p>
@@ -216,10 +211,8 @@ Give me one table with the number, your decision, the words in the text that led
 
 Give me one table with the number, your decision, the words in the text that led you to it, and how sure you are (sure or not sure). Do not change the words of the texts. At the end, tell me in two sentences where you drew the line between the two words.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="p-tone">1. Copy the prompt</button><button type="button" data-copy="sampletext">2. Copy the ten rows</button><span role="status"></span></div>
-  <div class="t"><label for="r-tone">Tone, what this method shows in one sentence</label>
-  <textarea id="r-tone" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="c-tone">Tone, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
-  <textarea id="c-tone" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="r-tone">Tone: what this method shows, and how <span class="g">we</span><span class="s">I</span> checked it</label>
+  <textarea id="r-tone" rows="3" autocomplete="off"></textarea></div>
   </details>
   <details class="method" id="m-similar"><summary>Similar texts <span class="small muted">(part 8)</span></summary>
   <p>Attach the table. Write into the brackets which rows belong to one text.</p>
@@ -233,56 +226,42 @@ Write and run a program that compares every two of these texts. Leave out the us
 
 At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="p-similar">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="r-similar">Similar texts, what this method shows in one sentence</label>
-  <textarea id="r-similar" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="c-similar">Similar texts, how <span class="g">we</span><span class="s">I</span> checked it, which setting <span class="g">we</span><span class="s">I</span> changed and what happened then</label>
-  <textarea id="c-similar" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="r-similar">Similar texts: what this method shows, and how <span class="g">we</span><span class="s">I</span> checked it</label>
+  <textarea id="r-similar" rows="3" autocomplete="off"></textarea></div>
   </details>
 
-  <h2>4. Put the results next to each other</h2>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">4. Draw the results, and put them next to each other</h3>
+  <p>First make one picture for each method, in the chat of this method. Write into the brackets what the picture should show.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use only the result that you have given me in this chat, and do not calculate anything new. Write and run a program that draws [WHAT YOU WANT TO SEE, for example the three words for each year].
+
+Choose the simplest kind of chart for this, and tell me in one sentence why you took it. Write on every axis what it shows, and give the numbers that you used as a small table below the picture. Leave years or texts without a result empty, and do not hide them. Do not write a title that explains the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
   <ol class="steps">
     <li class="g"><b>Each of you explains one result</b> in two minutes. The others ask who decided it, the collection, the program, the chatbot or you.</li>
     <li class="s"><b>Put your results next to each other</b> and the answers by hand below them.</li>
+    <li><b>Draw one result in a second way.</b> Ask for another kind of chart, for example a grid and not bars. Do you still tell the same story?</li>
     <li><b>Look for a contradiction.</b> Does one method show something that another one does not? For example, a word can become more frequent while nobody speaks about it with fear.</li>
     <li><b>Go back to the rows.</b> Find one row that supports your answer and one that speaks against it.</li>
     <li><b>Try to be wrong.</b> Take the result that you like best, and check it with another method.</li>
   </ol>
-  <div class="t"><label for="agree">Where do the methods agree?</label>
-  <textarea id="agree" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="against">Where do they not agree, and what could be the reason?</label>
-  <textarea id="against" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="rows">One row that supports <span class="g">our</span><span class="s">my</span> answer and one that speaks against it, with their numbers</label>
-  <textarea id="rows" rows="2" autocomplete="off"></textarea></div>
+  <div class="t"><label for="agree">Where the methods agree, where they do not, and which rows show it</label>
+  <textarea id="agree" rows="4" autocomplete="off"></textarea></div>
 
-  <h2>5. Write one report</h2>
-  <p>Write two sentences as in every part. <span class="h">The page then puts everything together into one report that somebody else can test.</span><span class="d">Then put everything together in your document, with the prompts at the end.</span></p>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="next">What <span class="g">we</span><span class="s">I</span> would do next if <span class="g">we</span><span class="s">I</span> had more time</label>
-  <textarea id="next" rows="2" autocomplete="off"></textarea></div>
-  <div class="h"><h3><span class="g">Our</span><span class="s">My</span> report</h3>
+  <h3 class="step">5. Write one report</h3>
+  <p>Write one sentence that your results support, and one that sounds good but that they do not support. <span class="h">The page then puts everything together into one report that somebody else can test.</span><span class="d">Then put everything together in your document, with the prompts at the end.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
+  <div class="h"><h4><span class="g">Our</span><span class="s">My</span> report</h4>
   <pre class="spec" id="report" tabindex="0"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="report">Copy the report</button><span role="status"></span></div></div>
   <p class="small">Say in the report that you used a chatbot, and which one. The prompts at the end show what you asked.</p>
 
-  <h2>6. <span class="g">Show it to the others</span><span class="s">Read it again</span></h2>
+  <h3 class="step">6. <span class="g">Show it to the others</span><span class="s">Read it again</span></h3>
   <p class="g">Show your report to another group or to your lecturer. They have one task, and look for the sentence that the result does not support.</p>
   <p class="s">Put the report away for a day. Then read it as if somebody else had written it, and look for the sentence that the result does not support.</p>
-  <ul>
-    <li>Which decision changed the result most, and who made it?</li>
-    <li>What could you only find because you used more than one method?</li>
-    <li>What would a person who knows this collection well tell you?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
+  <p>Which decision changed the result most, and who made it?</p>
 
   <div class="box"><b>Why.</b> One method always gives you a result. Only a second one shows you how much of it came from the method.</div>
   <div data-keep></div>

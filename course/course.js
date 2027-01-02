@@ -144,11 +144,10 @@ window.Course = (() => {
       }, () => late(say));
     }; let drawn = false;
     const report = () => {
-      const v = i => $(i) ? $(i).value.trim() : '', out = [], add = (h, t) => { if (t) out.push(h + '\n' + t); }, used = METHODS.filter(([k]) => v('r-' + k) || v('c-' + k));
-      add('Question', v('question') || 'not filled in yet'); add('Collection', [v('about'), v('missing') && 'What is missing: ' + v('missing')].filter(Boolean).join('\n')); add('What we expected', v('expect')); add('Ten rows by hand', [v('byhand'), drawn && rows.length ? 'Rows ' + rows.map(r => r.id).join(', ') + (v('must') ? ', all with the word “' + v('must') + '”' : '') : ''].filter(Boolean).join('\n'));
-      used.forEach(([k, n]) => add('Method: ' + n, [v('r-' + k), v('c-' + k) && 'Check: ' + v('c-' + k)].filter(Boolean).join('\n')));
-      add('Where the methods agree', v('agree')); add('Where they do not agree', v('against')); add('Rows for and against', v('rows')); add('The result supports', v('yes')); add('The result does not support', v('no')); add('What comes next', v('next')); add('We asked, it decided, we checked', [v('l1'), v('l2'), v('l3')].filter(Boolean).join('\n'));
-      used.forEach(([k, n]) => add('Prompt for ' + n.toLowerCase(), $('p-' + k).textContent)); $('report').textContent = document.documentElement.classList.contains('alone') ? out.join('\n\n').replace('What we expected', 'What I expected').replace('We asked, it decided, we checked', 'I asked, it decided, I checked') : out.join('\n\n');
+      const v = i => $(i) ? $(i).value.trim() : '', out = [], add = (h, t) => { if (t) out.push(h + '\n' + t); }, used = METHODS.filter(([k]) => v('r-' + k));
+      add('Question', v('question') || 'not filled in yet'); add('Collection', v('about')); add('Ten rows by hand', [v('byhand'), drawn && rows.length ? 'Rows ' + rows.map(r => r.id).join(', ') + (v('must') ? ', all with the word “' + v('must') + '”' : '') : ''].filter(Boolean).join('\n'));
+      used.forEach(([k, n]) => add('Method: ' + n, v('r-' + k))); add('The methods next to each other', v('agree')); add('What the results support, and what they do not support', v('no'));
+      used.forEach(([k, n]) => add('Prompt for ' + n.toLowerCase(), $('p-' + k).textContent)); $('report').textContent = out.join('\n\n');
     };
     $('draw').addEventListener('click', () => { draw(); changed(); }); $('owntable').addEventListener('change', () => { const f = $('owntable').files[0]; if (!f) { own = null; return; } f.arrayBuffer().then(b => { const d = objects(decode(b)); if (!d.length || !('text' in d[0])) { own = null; $('drawsay').textContent = 'The page needs a CSV table with a column called text. The page “Make your own table” can help.'; return; } own = d; file = f.name; draw(); }); });
     document.addEventListener('input', () => { prompts(); report(); }); document.addEventListener('mode', report);
@@ -199,14 +198,14 @@ window.Course = (() => {
 
   /* ---------- 3. Topics ---------- */
   const topics = () => {
-    const first = { rounds: '', common: '', k: '6', seed: '1' };
+    const first = { program: '', common: '', rounds: '', k: '6', seed: '1' }, often = { 5: 'a fifth', 20: 'a twentieth' };
     const write = () => {
-      const v = Object.fromEntries(Object.keys(first).map(i => [i, $(i).value])), n = Object.keys(first).filter(i => v[i] !== first[i]).length;
-      $('topicprompt').textContent = 'The table has passages from a book of 1918. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: ' + v.k + ' topics, random start ' + v.seed + ', ' + (v.rounds ? v.rounds + ' rounds, ' : '') + 'and only the usual English small words left out' + (v.common ? ', together with all words that occur in more than a fifth of the passages' : '') + '. Do not try other settings, and do not compare models.\n\nFor each topic, give me the ten strongest words, and then a table with the share of each topic in each chapter. Do not give the topics names. At the end, list everything else that you decided.';
+      const v = Object.fromEntries(Object.keys(first).map(i => [i, $(i).value])), nmf = v.program === 'nmf'; $('rounds').disabled = nmf; const n = Object.keys(first).filter(i => v[i] !== first[i] && !(nmf && i === 'rounds')).length;
+      $('topicprompt').textContent = 'I have attached a table with turns of speech from 20 hearings of the US Congress about computers. Write and run a program that makes a topic model (' + (nmf ? 'NMF, not LDA' : 'LDA') + ') of the column “text”. Use exactly these settings: ' + (nmf ? 'count the words with TF-IDF weights, ' + v.k + ' topics, random start ' + v.seed + ', ' : v.k + ' topics, random start ' + v.seed + ', ' + (v.rounds ? v.rounds + ' rounds, ' : '')) + 'and only the usual English small words left out' + (v.common ? ', together with all words that occur in more than ' + often[v.common] + ' of the rows' : '') + '. Do not try other settings, and do not compare models.\n\nFor each topic, give me the ten strongest words. Do not give the topics names, and do not draw anything yet. At the end, list everything else that you decided.';
       $('settingsay').textContent = n === 0 ? 'These are the settings of your first prompt. Change one of them.' : n === 1 ? 'One setting is different from the first prompt.' : n + ' settings are different. You will not know which of them made the difference, so change only one.';
     };
     Object.keys(first).forEach(i => $(i).addEventListener('change', write)); $('firstsettings').addEventListener('click', () => { Object.entries(first).forEach(([i, v]) => { $(i).value = v; }); write(); changed(); });
-    const show = () => { const v = $('passage').value.trim(); if (!v) { $('passagetext').textContent = ''; return; } $('passagetext').textContent = 'The table is loading …'; load('data/war-libraries-table.csv').then(d => { const r = d.find(x => x.id === $('passage').value.trim()); $('passagetext').textContent = r ? 'Chapter ' + r.chapter + ', “' + r.title + '”: ' + r.text : 'There is no passage with this number. The numbers go from 1 to ' + d.length + '.'; }, () => late($('passagetext'))); };
+    const show = () => { const v = $('passage').value.trim(); if (!v) { $('passagetext').textContent = ''; return; } $('passagetext').textContent = 'The table is loading …'; load('data/hearings.csv').then(d => { const r = d.find(x => x.id === $('passage').value.trim()); $('passagetext').textContent = r ? r.year + ', ' + r.speaker + ': ' + r.text : 'There is no row with this number. The numbers go from 1 to ' + d.length + '.'; }, () => late($('passagetext'))); };
     $('passage').addEventListener('input', show); write(); return { start: write };
   };
 
@@ -278,7 +277,7 @@ window.Course = (() => {
 
   /* ---------- 6. Tone ---------- */
   const tone = () => {
-    const P = data('passages'), N = P.length; let open = false;
+    const P = data('passages'), N = P.length, TELL = $('drawprompt').textContent; let open = false;
     const words = i => $(i).value.toLowerCase().split(/[\s,;.]+/).filter(Boolean);
     const count = (t, w) => { const s = new Set(w); return tokens(t).filter(x => s.has(x)).length; };
     const verdict = (a, b) => a > b ? 'hope' : b > a ? 'fear' : 'neither';
@@ -290,6 +289,7 @@ window.Course = (() => {
       const W = P.map((_, i) => $('w' + (i + 1)).value), C = P.map((_, i) => $('b' + (i + 1)).value), L3 = L.map(x => x[2]);
       P.forEach((p, i) => { const r = $('r' + (i + 1)); r.children[1].textContent = W[i] || 'open'; r.children[2].textContent = L3[i] + ' (' + L[i][0] + ' and ' + L[i][1] + ')'; r.classList.toggle('differ', !!C[i] && !(W[i] === L3[i] && W[i] === C[i])); });
       const ag = (x, y) => { const k = x.map((v, i) => v && y[i] ? i : -1).filter(i => i >= 0); return [k.filter(i => x[i] === y[i]).length, k.length]; }, line = (t, [n, m]) => make('p', t + (m ? n + ' of ' + m : 'not yet') + '.'), me = Notes.alone() ? 'I' : 'we'; const three = P.map((_, i) => i).filter(i => W[i] && C[i] && W[i] === C[i] && W[i] === L3[i]);
+      $('drawprompt').textContent = TELL.replace(/\[.*?\]/, () => [['Person', W], ['Word list', L3], ['Chatbot', C]].map(([n, x]) => n + ': ' + x.map(v => v || 'open').join(', ')).join('\n'));
       $('agree').replaceChildren(line('The word list and ' + me + ': ', ag(L3, W)), line('The chatbot and ' + me + ': ', ag(C, W)), line('The word list and the chatbot: ', ag(L3, C)), ...(C.every(Boolean) ? [make('p', three.length ? 'All three agree on ' + (three.length === 1 ? 'passage ' : 'passages ') + list(three.map(i => String(i + 1))) + '.' : 'There is no passage on which all three agree.')] : []));
     };
     for (let i = 1; i <= N; i++) { $('w' + i).addEventListener('change', draw); $('b' + i).addEventListener('change', draw); } ['hopewords', 'fearwords'].forEach(i => $(i).addEventListener('input', draw)); document.addEventListener('mode', () => { if (open) draw(); });

@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">Words for people change, and with them the idea of what a person may do. In this part you follow three words through almost seventy years. You make a chart, and then you try to find out why the chart could be wrong.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in part 1, but you can also begin here.</p>
 
-  <h2>1. By hand, eight passages</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, eight passages</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. In this part it writes a program. You can read this program, but you cannot see why the chatbot wrote this one and not another, and next time it may write a different one. If you have done a small piece yourself, you know what you are looking for, and you notice what was decided without you. <a href="./#byhand">More about this</a></p></div>
   <p>When people talk about computers, they also say who is affected. Sometimes they speak of <i>workers</i>, sometimes of <i>citizens</i> and sometimes of <i>consumers</i>, which means people who buy or use something. These words may stand for the same person. We follow them through 20 hearings of the US Congress, which are meetings in which Congress asks guests about a subject.</p>
   <ol class="read" data-quote>
     <li><span class="small muted">Vance Packard, 1966, row 62</span><br>I think also it would be very helpful if the Congress did look into the practices of these investigating agencies such as the credit bureaus that accumulate fantastic amounts of data about individual <b>citizens</b> and, in the absence of stiff regulations controlling them, have rather relaxed policies about exchanging information with other people.</li>
@@ -145,26 +148,26 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>Read the eight passages.<span class="g"> One of you takes <i>citizen</i>, and the other one <i>consumer</i>.</span><span class="s"></span> What can this person do? What does the government or a company do to this person?</li>
     <li>Change the word in one passage, for example “the individual consumer is quite right to be wary of a government”. What is different now?</li>
   </ol>
-  <div class="t"><label for="person">What each word makes of a person</label>
-  <textarea id="person" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="expect">What <span class="g">we</span><span class="s">I</span> expect to find, for worker, citizen and consumer, between 1955 and 2023</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">What does each word make of a person?</p>
+  <p class="ask">Which of the three words do you expect more often in later years, and which one less often?</p>
 
-  <h2>2. Ask for a program</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask for a program</h3>
   <ol class="steps">
     <li>Download the table. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
     <li>Open a <b>new chat</b>, attach the file and send it together with the prompt.</li>
-    <li>Look at the chart for a minute before you read what the chatbot says about it. Which story does it seem to tell?</li>
+    <li>Read the table before you read what the chatbot says about it. Which story does it seem to tell?</li>
   </ol>
   <pre class="spec" id="prompt1" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress about computers, from 1955 to 2023. Every row is one turn of speech, in the column “text”.
 
 Write and run a program that counts three pairs of words in the column “text” for each year: worker and workers, citizen and citizens, consumer and consumers. Count whole words only, in capital and small letters. Count workers&#x27; as workers.
 
-Give me one table with the year, the number of all words, and for each pair how often it occurs and how often it occurs per 1,000 words. Then draw one line chart with the numbers per 1,000 words. At the end, tell me in at most four sentences what you decided without asking me.</pre>
+Give me one table with the year, the number of all words, and for each pair how often it occurs and how often it occurs per 1,000 words. Do not draw anything yet. At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
   <p>The hearings are not equally long. “Per 1,000 words” means how often we would meet the word if we read a thousand words of that year. This makes the years easier to compare.</p>
 
-  <h2>3. Test it</h2>
+  <h3 class="step">3. Test it</h3>
   <p>Our page counts the same words in another way, without a chatbot. If both have the same numbers, they are probably right.</p>
   <p class="noprint"><button type="button" class="ghost" data-word="worker workers">worker, workers</button> <button type="button" class="ghost" data-word="citizen citizens">citizen, citizens</button> <button type="button" class="ghost" data-word="consumer consumers">consumer, consumers</button></p>
   <div class="set"><div><label for="word">One or more words</label><input type="text" id="word" data-quiet autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label for="unit">What do the bars show?</label><select id="unit" data-quiet><option value="number">how often</option><option value="per">per 1,000 words</option></select></div><div><label for="leave">Leave out</label><select id="leave" data-nosave><option value="">nothing</option></select></div></div>
@@ -181,23 +184,41 @@ Give me one table with the year, the number of all words, and for each pair how 
     <li>Read ten of these lines. In how many of them is <i>consumer</i> only a part of a name, such as the name of an office or a law?</li>
   </ol>
   <label for="row">Read a whole row (number)</label><input type="text" inputmode="numeric" id="row" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="rowtext" aria-live="polite"></p>
-  <div class="t"><label for="doubts">Three reasons why the chart could mislead somebody. Write them down before you ask the chatbot</label>
-  <textarea id="doubts" rows="3" autocomplete="off"></textarea></div>
 
-  <h2>4. Change one setting</h2>
+  <h3 class="step">4. Change one setting</h3>
   <ol class="steps">
-    <li>Send the prompt below in the same chat, and compare the answer with your own doubts.</li>
-    <li>Choose <b>one</b> of its reasons and check it in the table. For example, does one hearing or one speaker carry the whole peak?</li>
-    <li>Change one setting, either on this page or in the chat. Leave out one hearing, or count another word. <i>Employee</i>, <i>customer</i> and <i>user</i> are good words to try. Does your story still hold?</li>
+    <li><b>Leave out one hearing.</b> Take the year with the highest number, and choose its hearing in the field “Leave out” above. Does one hearing carry the whole peak?</li>
+    <li><b>Count another word.</b> <i>Employee</i>, <i>customer</i> and <i>user</i> are good words to try. Do they take the place of a word that is gone?</li>
+    <li>Does your story from step 2 still hold?</li>
+  </ol>
+
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw the words over the years</h3>
+  <p>Now let the chatbot draw the numbers, in the same chat.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the table that you made. Write and run a program that draws three charts below each other, one for each pair of words, with one bar for each year. Take the numbers per 1,000 words, and use the same scale for all three charts.
+
+Place the bars on a real line of time, so that we can see the gaps between the hearings. Write above each bar how often the words really occur. Do not connect the bars with a line, and do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Why did we ask for bars and not for a line? What would a line between 1955 and 1966 say?</li>
+    <li>Why could this chart still mislead somebody? Find three reasons before you ask the chatbot.</li>
+    <li>Now send the second prompt, and compare its reasons with yours. Check one of them in the table.</li>
   </ol>
   <pre class="spec" id="prompt2" tabindex="0">Give me three reasons why this chart could mislead somebody. For each reason, name one year and its number in the table, so that I can check it. Do not draw a new chart.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
+  <details class="further"><summary>An extra exercise: lines instead of bars</summary>
+  <p>Most charts about words over time have lines. Try it, and see what changes. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the same numbers per 1,000 words again. Write and run a program that draws them as three lines in one chart, with one colour for each pair of words. Put all years at the same distance from each other. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Put the two pictures next to each other. Which one tells the better story, and which one is more honest? Where does a line go through years in which we have no hearing?</p>
+  </details>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Did the way of speaking change, or did Congress ask about other things?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-words.svg" alt="Three rows of bars from 1955 to 2023. Worker stops after 1993, citizen is rare, and consumer is highest in 2013." loading="lazy"><figcaption>The three words in each year, all with the same scale.</figcaption></figure><ul>
       <li><i>Worker</i> and <i>workers</i> occur 38 times, <i>citizen</i> and <i>citizens</i> 26 times, and <i>consumer</i> and <i>consumers</i> 118 times.</li>
@@ -208,22 +229,6 @@ Give me one table with the year, the number of all words, and for each pair how 
       <li>In our test on 1 January 2027, with an earlier table of 18 hearings, the chatbot counted all three words without a mistake. In another test, with only four hearings, we asked it for reasons against its own chart, and they were good. It said that the numbers are small, that each year has only one hearing with its own subject, and that words such as “customers” and “users” are missing.</li>
     </ul>
   </details></div>
-
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Three pairs show their chart for one minute and say which hearing they left out. Then talk about the questions.</p>
-  <p class="s">Look at your chart again and answer the questions.</p>
-  <ul>
-    <li>Did the way of speaking change, or did Congress ask about other things?</li>
-    <li>What would we have to collect to find out?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
 
   <div class="box"><b>Why.</b> A line that goes up looks like history. It can also show that somebody chose a hearing with the word in its title. You can only see the difference if you read the lines behind the numbers.</div>
 
@@ -238,11 +243,7 @@ Give me one table with the year, the number of all words, and for each pair how 
   <label for="mytable">Your table (.csv)</label><input type="file" id="mytable" accept=".csv,text/csv" data-nosave>
   <p class="small" id="mysay" role="status"></p>
   <p><button type="button" class="ghost" id="hearingsback" hidden>Back to the hearings</button></p>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <details class="further"><summary>One step further: compare two groups</summary>
   <p>Years are not the only thing that you can compare. We can also compare two groups of speakers. We count a word per 1,000 words in each group and divide the larger number by the smaller one. We also ask in how many hearings the difference goes the same way. In our table this is a fair comparison, because both groups sit in the same room and speak about the same subject.</p>
@@ -251,8 +252,6 @@ Give me one table with the year, the number of all words, and for each pair how 
 
 Count the words you, we, think and bank, whole words only, in capital and small letters. Count “you” in “you’re” too, and do the same for the other words. For each word and each group, give me how often it occurs and how often per 1,000 words. Then count in how many hearings Congress has the higher number per 1,000 words. Use only hearings in which both groups speak. Do not explain the result.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
-  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
   <details><summary>What we found</summary><p>Group A says it 30 times per 1,000 words and group B 20 times. This is 1.5 times as often, and not three times.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">Word</th><th scope="col">Congress, per 1,000</th><th scope="col">Companies, per 1,000</th><th scope="col">Congress higher in</th></tr></thead><tbody><tr><td>you</td><td>918 times, 22.3</td><td>311 times, 10.5</td><td>17 of 18 hearings</td></tr><tr><td>we</td><td>464 times, 11.3</td><td>646 times, 21.9</td><td>3 of 18</td></tr><tr><td>think</td><td>156 times, 3.8</td><td>240 times, 8.1</td><td>5 of 18</td></tr><tr><td>bank</td><td>18 times, 0.4</td><td>0 times</td><td>2 of 18</td></tr></tbody></table></div>
   <p><b>Be careful.</b> It is tempting to say that Congress thinks less. But members of Congress ask, and guests answer, so the words may only show who has which task in the room. <i>Bank</i> looks like the largest difference, but only a few people say it, and partly in “data bank”.</p></details>

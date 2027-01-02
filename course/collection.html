@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">Every analysis begins with a collection, and somebody has made it. In this part you get to know a table with seventy years of talk about computers in the Congress of the United States. You count who speaks in it, and you ask who is missing.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> You do not need to write any code.</p>
 
-  <h2>1. By hand, ten guests</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, ten guests</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. In this part it writes a program. You can read this program, but you cannot see why the chatbot wrote this one and not another, and next time it may write a different one. If you have done a small piece yourself, you know what you are looking for, and you notice what was decided without you. <a href="./#byhand">More about this</a></p></div>
   <p>In the last seventy years, the Congress of the United States has often asked people to come and speak about computers. Such a meeting is called a <b>hearing</b>. Members of Congress ask questions, and <b>witnesses</b> answer them. Witnesses are the guests, for example the head of a company or a professor. We made a table from 20 of these hearings, from 1955 to 2023.</p>
   <p>Here are ten of the guests. Which group would you put them in? “Civil society” means associations and other groups of citizens that are not a part of the government and do not work for profit.</p>
   <ol class="steps">
@@ -151,10 +154,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p><button type="button" class="plain" id="tencheck">Compare with our groups</button></p>
   <p class="said" id="tensay" role="status"></p>
   <div id="ourten" hidden><ul id="tenlist"></ul></div>
-  <div class="t"><label for="expect">Before the chatbot counts, which group do <span class="g">we</span><span class="s">I</span> expect to speak most, and which one least?</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Which group do you expect to speak most, and which one least?</p>
 
-  <h2>2. Ask for a program</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask for a program</h3>
   <p>A chatbot can count a large table if it writes a small <b>program</b> for it, which is a list of steps that a computer follows. UvA AI Chat can also run the program. It reads tables in the format <b>CSV</b>, a simple text file with one line for each row.</p>
   <ol class="steps">
     <li>Download the table. It has 1,129 rows and about 718 KB. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
@@ -171,7 +175,7 @@ Write and run a program that does only this:
 Use every row, and do not correct anything in the table. At the end, tell me in at most four sentences what you decided without asking me.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt1">Copy the prompt</button><span role="status"></span></div>
 
-  <h2>3. Test it</h2>
+  <h3 class="step">3. Test it</h3>
   <p>We cannot check all the numbers, but we can check a few for which we know the right answer. Two tests are enough here, and then there is one question.</p>
   <ol class="steps">
     <li><b>The number of rows.</b> The table has 1,129 rows, without the line with the names of the columns. Did the chatbot find the same number?</li>
@@ -186,7 +190,7 @@ Use every row, and do not correct anything in the table. At the end, tell me in 
   <details id="rowanswer"><summary>What the page counts</summary><p id="rowcount"></p></details>
   </div>
 
-  <h2>4. Change one setting</h2>
+  <h3 class="step">4. Change one setting</h3>
   <p>The groups are not in the minutes of the hearings. We made them, and another person would make others. What happens to the result if we change only one of them?</p>
   <ol class="steps">
     <li>Send the prompt in the same chat. Then make the same change with the fields below the prompt, and compare.</li>
@@ -199,13 +203,13 @@ Show me the new table with one line for each year and a last line with the sum o
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
   <p data-open><button type="button" class="plain">Open the table</button> <span class="small muted" role="status"></span></p>
   <div id="groupbox" hidden>
-  <h3>The groups</h3>
+  <h4>The groups</h4>
   <div class="pair2"><div><label for="where">Which hearing?</label><select id="where" data-nosave><option value="">all 20 hearings</option></select></div><div><label for="what">What counts?</label><select id="what" data-nosave><option value="rows">every turn of speech (rows)</option><option value="speakers">every person once (speakers)</option></select></div></div>
   <div class="pair2"><div><label for="from">Put this group</label><select id="from" data-nosave><option value="">no group</option></select></div><div><label for="into">into this group</label><select id="into" data-nosave></select></div></div>
   <p class="small" id="groupsay" role="status" style="font-weight:600;margin-top:14px"></p>
   <div id="groups"></div>
   </div>
-  <h3>Who decided?</h3>
+  <h4>Who decided?</h4>
   <p>Before anybody counted, we had already decided a lot.</p>
   <ul>
     <li><b>The hearings.</b> We chose 20 out of thousands. Nearly all of them are about computers, robots, data or AI. The one of 1975 is about surveillance, for example listening to telephone calls. We could find the text of all of them on the web.</li>
@@ -215,18 +219,36 @@ Show me the new table with one line for each year and a last line with the sum o
     <li><b>The groups.</b> We gave every speaker one group, and nobody can have two.</li>
   </ul>
   <p>The older hearings were printed on paper, and a computer has read the letters from photographs of the pages. Some mistakes of this kind are still in the text.</p>
-  <div class="t"><label for="doubts">What can this table never show? Write down <span class="g">your own doubts</span><span class="s">your own doubts</span> before you ask the chatbot</label>
-  <textarea id="doubts" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">What can this table never show? Find three things yourself before you ask the chatbot.</p>
   <p>Only now ask the chatbot in the same chat for three reasons why the table could mislead us. Did it find one that you do not have, and do you have one that it did not find?</p>
 
-  <h2>5. Two sentences</h2>
-  <p>Write two sentences about the question of this part. The second one helps you to see where the numbers end.</p>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw who speaks when</h3>
+  <p>A table with 19 lines and ten columns is hard to read. Let the chatbot draw it, in the same chat.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the table that you made, with one line for each year and one column for each group. Go back to the first version, before I changed a group.
+
+Write and run a program that draws one small chart for each group, all in one picture. Every chart has the years on the horizontal axis and a bar for the number of rows. Use the same scale for all charts. Put the group with the most rows first, and write its name and the sum of its rows above the chart. Show every group, even if it has very few rows. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Take one bar and compare it with the table on this page. Is it right?</li>
+    <li>Which groups come back in almost every hearing, and which ones appear only for a moment?</li>
+    <li>Now think of the guests who were never invited. Where are they in this picture?</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: shares instead of numbers</summary>
+  <p>The same table, but now every year gets a bar of the same length. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the table with one line for each year and one column for each group again. Write and run a program that draws one bar for each year. All bars have the same length, and each one is divided into the shares of the groups in percent. Use the same colour for a group in every bar, and keep the groups in the same order. Write the number of rows next to each bar. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">In which of the two pictures do you see the unions better? What does the second one hide, if you do not read the number of rows?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Who is missing at the witness table, and how do we know?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <figure class="found"><img src="img/result-collection.svg" alt="Bars for the ten groups. Congress has 492 rows, companies 269, unions 12 and the press 6." loading="lazy"><figcaption>The rows of each group in all 20 hearings. The unions are red.</figcaption></figure><ul>
+    <figure class="found"><img src="img/result-collection.svg" alt="Bars for the ten groups. Congress has 492 rows, companies 269, unions 12 and the press 6." loading="lazy"><figcaption>The rows of each group in all 20 hearings. The unions are red.</figcaption></figure><figure class="found"><img src="img/result-groups.svg" alt="Ten small charts with years. Congress has a bar in every year, and the unions only in three." loading="lazy"><figcaption>The same rows in the years. The three bars of the unions are easy to miss.</figcaption></figure><ul>
       <li>The table has 1,129 rows by 306 speakers. Members of Congress and their staff speak in 492 rows and companies in 269. All unions together have 12 rows, in 1955, 1983 and 1993, and the press has 6. One of the rows of Congress is by a witness, Abner Mikva in 1974, whom we put into this group.</li>
       <li>In 1993 we count 41 rows, with Congress 15, company 11, civil society 5, press 4, union 3 and other 3.</li>
       <li>The year with two hearings is 1983. Together they have 118 rows, 58 and 60.</li>
@@ -235,22 +257,6 @@ Show me the new table with one line for each year and a last line with the sum o
       <li>One sentence that the result supports: “In our table, companies speak more often than any other group of guests.” One that it does not support: “Congress did not want to hear the unions.” For this we would need to know who was asked and who said no.</li>
     </ul>
   </details></div>
-
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Each pair reads out its two sentences. The others say where the second sentence goes too far.</p>
-  <p class="s">Read your two sentences again. Where does the second one go too far?</p>
-  <ul>
-    <li>Who is missing at the witness table, and how do we know?</li>
-    <li>Would the table look different if somebody from a union had made it?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
 
   <div class="box"><b>Why.</b> A table looks neutral, but every row is there because somebody invited a person, wrote down the words and chose them for the table. If you know these steps, you can say what the numbers stand for.</div>
 
@@ -262,11 +268,7 @@ Show me the new table with one line for each year and a last line with the sum o
     <li>Count the rows for each year and for each group, with the first prompt of this part. Change the names of the columns in it.</li>
     <li>Ask the same as above. Who made this collection, and who is missing in it?</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <div data-keep></div>
   <nav class="sessions" aria-label="Parts, bottom"><span><a href="./">&larr; The course</a></span><span><a href="./">All parts</a></span><span><a href="words.html">2. Words over time &rarr;</a></span></nav>

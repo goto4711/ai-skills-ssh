@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">A name makes a person, a company or an office visible. Others stay “the consumer” or “the people”. In this part the chatbot reads a hearing and writes down the names, and you look for those who have none.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and paper.<span class="g"> Work in pairs, and in four groups with one hearing for each.</span></p>
 
-  <h2>1. By hand, eight turns</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, eight turns</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. It has no fixed rules that we could look up, and nobody can follow how it gets from the text to its answer. If you ask for its reasons, it writes a good explanation, but this may not be what really led to the answer. So your own decisions are the best test that you have. Make them before you see the answer, because it is hard to disagree with an answer that is already there. <a href="./#byhand">More about this</a></p></div>
   <p>In a hearing of the US Congress, members of Congress ask guests about a subject. Our table has 20 such hearings about computers. For this part we took four of them, and from each one up to 25 turns. A turn is what one person says before the next person speaks. <span class="g">Each pair takes one hearing. Make sure that somebody in the class takes each of them.</span><span class="s">Choose one hearing. If you have time, you can add another one later.</span></p>
   <div><label for="which">Your hearing</label><select id="which" data-quiet><option value="0">1955, Automation and Technological Change</option><option value="1">1993, The Privacy for Consumers and Workers Act</option><option value="2">2013, What Information Do Data Brokers Have on Consumers?</option><option value="3">2016, The Dawn of Artificial Intelligence</option></select></div>
   <p class="small" id="hearinghead" style="font-weight:600;margin:14px 0 4px"></p>
@@ -139,10 +142,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li><span class="g">Compare your lists. Where you differ, decide on a rule.</span><span class="s">Go through the eight turns a second time. Did you find a name that you had not seen?</span> For example, is “the Chairman” a name? Is “Congress” the same as “the United States Congress”?</li>
     <li>Now look for people who are there without a name, such as “consumers” or “truck drivers”.</li>
   </ol>
-  <div class="t"><label for="expect">Who do you expect to have a name in this hearing, and who will stay without one?</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Who do you expect to have a name in this hearing, and who will stay without one?</p>
 
-  <h2>2. Ask the chatbot to read</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask the chatbot to read</h3>
   <p>In parts 1 and 2, the chatbot wrote a program. Names are different, because nobody can list them all before reading. So this time the chatbot has to <b>read</b>.</p>
   <ol class="steps">
     <li>Open a <b>new chat</b>. Do not attach a file. In our tests the chatbot began to write programs as soon as it saw a file, and it did not finish.</li>
@@ -158,7 +162,7 @@ Give me one line for each name in each turn, with a semicolon between the three 
   <div class="input"><label for="answer">The lines of the chatbot</label>
   <textarea id="answer" rows="6" autocomplete="off" spellcheck="false" data-quiet></textarea></div>
 
-  <h2>3. Test it</h2>
+  <h3 class="step">3. Test it</h3>
   <ol class="steps">
     <li><b>Compare with your own list</b> for the first eight turns. What did the chatbot find that you did not see, and the other way round?</li>
     <li><b>Look for invented names.</b> Press the button. The page checks whether each name is really in its turn.</li>
@@ -168,9 +172,9 @@ Give me one line for each name in each turn, with a semicolon between the three 
   <p class="said" id="namesay" role="status"></p>
   <div id="counted" hidden>
   <p id="notthere"></p>
-  <h3>Names by kind</h3>
+  <h4>Names by kind</h4>
   <div id="kinds"></div>
-  <h3>Words for people without a name</h3>
+  <h4>Words for people without a name</h4>
   <p class="small muted">The page counts these words in the text of your hearing.</p>
   <div id="nobody"></div>
   <details><summary>Compare with our list</summary>
@@ -181,7 +185,7 @@ Give me one line for each name in each turn, with a semicolon between the three 
   </details>
   </div>
 
-  <h2>4. Change one rule</h2>
+  <h3 class="step">4. Change one rule</h3>
   <p>A list of names shows only those who have one. Change this one rule, and the same text looks different.</p>
   <ol class="steps">
     <li>Send the prompt in the same chat.</li>
@@ -192,14 +196,33 @@ Give me one line for each name in each turn, with a semicolon between the three 
 
 Give me one line for each of them in each turn, with a semicolon between the three parts: number of the turn; the words as they stand in the text; what this person or group does in the sentence, in at most six words. Put all lines in one code block. After the code block, tell me in two sentences what you counted as a group of people.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="nameless">What <span class="g">we</span><span class="s">I</span> see in this list that was not in the list of names</label>
-  <textarea id="nameless" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Who is in this new list, but was not in the list of names?</p>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw those with a name and those without</h3>
+  <p>You now have two lists in the same chat, the names and the people without a name. Put them into one picture.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use only the two lists in this chat, the names and the people without a name. Do not read the text again, and do not add anything.
+
+Write and run a program that draws one picture with two charts next to each other. On the left is one bar for each name, and on the right is one bar for each group or person without a name. The length of a bar is the number of turns in which the words occur. Use the same scale on both sides, with the longest bars at the top and at most 15 bars on each side. Give each kind of name its own colour. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Take the longest bar on each side and count its turns in the text. Are the numbers right?</li>
+    <li>Which side would you look at first if you saw this picture in a newspaper, and why?</li>
+    <li>A bar says how often somebody is mentioned. Where can we still see what these people do?</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: names and turns as a grid</summary>
+  <p>Bars count the names. A grid also shows where in the hearing they occur. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use only the two lists in this chat again. Write and run a program that draws a grid. Each column is one turn, in the order of the text, and each line is one name, or one group or person without a name. Fill the field if the name or the words occur in this turn. Put the names at the top and those without a name below them, with a line in between. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Are there names that belong only to one moment of the hearing? What does the grid show that the bars did not?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Does somebody get a name because of who they are, or because they are in the room?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-names.svg" alt="A passage from 2016. Elon Musk and CNBC are marked as names, and folks and truck drivers have a broken line because they have no name." loading="lazy"><figcaption>A part of turn 969 from 2016, with the names and the people without a name. We marked it ourselves.</figcaption></figure><ul>
       <li>In our test on 1 January 2027, the chatbot found 36 lines for the hearing of 2016. All of them were right, and nothing was invented.</li>
@@ -211,23 +234,6 @@ Give me one line for each of them in each turn, with a semicolon between the thr
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">One pair for each hearing says which kind of name is the most frequent and who has no name. Put the four hearings next to each other.</p>
-  <p class="s">If you have done only one hearing, choose another one at the top, and press the button again with our list in the box.</p>
-  <ul>
-    <li>Does somebody get a name because of who they are, or because they are in the room?</li>
-    <li>Towns and states are not in our lists, because the prompt asked only for countries. What did we lose with this decision?</li>
-  </ul>
-  <p>If you want to see places on a map, the unit <a href="../analyse.html">Analyse</a> shows how to do this.</p>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
-
   <div class="box"><b>Why.</b> A list of names looks complete, and so we forget those who are not in it. It helps to ask for the nameless too, and to read where they stand in the sentence.</div>
 
   <h2 id="own">Now with your own collection</h2>
@@ -238,11 +244,7 @@ Give me one line for each of them in each turn, with a semicolon between the thr
     <li>Check every name in the text. Is one person there with two names, or are two people there with the same name?</li>
     <li>Ask for the people without a name too.</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <details class="further"><summary>One step further: who is behind a name?</summary>
   <p>A list of names is not yet a list of people. “Cruz” may be one person or several, and “Eric” may be anybody. Researchers call this step <b>linking</b>, because they link every name to one person. A chatbot can help, because it knows many people. But it then adds something that is not in your text.</p>
@@ -252,8 +254,6 @@ Give me one line for each of them in each turn, with a semicolon between the thr
 
 Who is each of these people? Give me one line for each name, with a semicolon between the five parts: name in the list; full name; what this person did in 2016; how you know this (from the list, or from your general knowledge); how sure you are (sure or not sure). If you cannot know it, write “not known”. Do not search the web.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
-  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
   <details><summary>What we found</summary><p>David and Goliath come from the Bible. A speaker uses them as an example, so they are names, but nobody in the hearing knows them.</p>
   <p>In 2016, the names belong to Ted Cruz, Gary Peters, Steve Chien, Andrew Moore, Greg Brockman, Steve Daines and Eric Horvitz. All of them spoke at the hearing, so our table can prove it.</p>
   <p><b>Be careful.</b> Well-known people are easy for a chatbot, and it will probably be right about the senators. From the list alone, nobody can know who “Eric” is. If the chatbot names Eric Horvitz, it has to say that this is general knowledge. In your own collection, most people are not famous. A wrong full name then looks just as sure as a right one. We have not tested this prompt yet.</p></details>

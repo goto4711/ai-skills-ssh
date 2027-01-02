@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">A network shows at once who stands in the middle and who stands at the edge. But somebody has decided when two names get a line. In this part you draw a small network by hand, let the chatbot draw a larger one, and then change the rule.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot, paper and a pen.<span class="g"> Work in pairs.</span> You can use your list of names from part 4 or take ours.</p>
 
-  <h2>1. By hand, eight names</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, eight names</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. In this part it writes a program. You can read this program, but you cannot see why the chatbot wrote this one and not another, and next time it may write a different one. If you have done a small piece yourself, you know what you are looking for, and you notice what was decided without you. <a href="./#byhand">More about this</a></p></div>
   <p>A <b>network</b> consists of points and lines. Here every point is a name, and a line connects two names that stand in the same turn of speech. A turn is what one person says before the next person speaks. These are three turns from a hearing of the US Congress about artificial intelligence, in 2016.</p>
   <table>
     <thead><tr><th scope="col">Turn</th><th scope="col">Names in this turn</th></tr></thead>
@@ -141,10 +144,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li><span class="g">Put your two drawings next to each other. They look different, but are they different networks?</span><span class="s">Draw the same network again and put the points in other places. Is it still the same network?</span></li>
   </ol>
   <details><summary>What we counted</summary><p>There are 8 names and 9 lines. Elon Musk has 4 lines, because he is in two turns. He did not speak at the hearing himself. Two speakers only mentioned him.</p></details>
-  <div class="t"><label for="expect">What does a line between two names tell us here, and what does it not tell us?</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">What does a line between two names tell you here, and what does it not tell you?</p>
 
-  <h2>2. Ask for a network</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask for a network</h3>
   <ol class="steps">
     <li>Put a list into the box. You can take our list of the hearing of 2016, with 36 lines, or your own list from <a href="names.html">part 4</a>. If you have saved lines there, a second button appears below.</li>
     <li>Open a <b>new chat</b>. Copy the prompt and paste it into the chat. Then copy the lines and paste them below it. Send both as <b>one message</b>.</li>
@@ -156,16 +160,15 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
 Write and run a program that makes a network. Every name is one point. Two names have a line between them if they occur in the same turn. Two names have at most one line, even if they share several turns.
 
-Draw the network with readable names. Then give me the number of names, the number of lines, a table with the number of lines for each name, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.</pre>
+Do not draw the network yet. Give me the number of names, the number of lines, a table with the number of lines for each name, and all names without a line. At the end, tell me in three sentences what a line in this network does not mean.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="netprompt">1. Copy the prompt</button><button type="button" data-copy="copylines">2. Copy the lines</button><span role="status"></span></div>
   <pre id="copylines" hidden></pre>
 
-  <h2>3. Test it</h2>
+  <h3 class="step">3. Test it</h3>
   <p>A drawing is hard to check, but numbers are easy. Our page calculates the same network without a chatbot.</p>
   <ol class="steps">
     <li>Draw the network here. Compare the number of names and lines, and the names with the most lines, with the answer of the chatbot.</li>
     <li>Choose one name in the drawing, and count its lines by hand in the list.</li>
-    <li>The two drawings do not look the same. Does the place of a name mean anything?</li>
   </ol>
   <p><button type="button" class="plain" id="drawnet">Draw the network</button></p>
   <p class="said" id="netsay" role="status"></p>
@@ -175,26 +178,45 @@ Draw the network with readable names. Then give me the number of names, the numb
     <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#3F6391" stroke="#1F1D21"/></svg>person</span><span><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="#E9B44C" stroke="#1F1D21"/></svg>company</span><span><svg width="18" height="18"><path d="M9 1L17 9L9 17L1 9Z" fill="#FFFFFF" stroke="#1F1D21"/></svg>organisation</span><span><svg width="18" height="16"><path d="M9 1L17 15H1Z" fill="#8A93A0" stroke="#1F1D21"/></svg>country</span></div>
   <div id="net"></div>
   <p class="small" id="nodesay" aria-live="polite"></p>
-  <h3>Names with the most lines</h3>
+  <h4>Names with the most lines</h4>
   <div id="degree"></div>
   <p class="small" id="alonesay"></p>
   </div>
 
-  <h2>4. Change the rule</h2>
+  <h3 class="step">4. Change the rule</h3>
   <p>The rule “in the same turn” was our decision. Change it with the fields above the drawing, one change at a time.</p>
   <ol class="steps">
     <li><b>The next turn too.</b> Somebody answers in the next turn, so names there may belong together as well. Our text has only some of the turns, so this “next turn” is often not the next one in the room. How many lines are there now? Can you still read the drawing?</li>
     <li><b>The same speaker.</b> Now two names have a line if the same person says both, at any time. What does a line mean now?</li>
     <li><b>The greetings.</b> Go back to the first rule. Two witnesses begin with “Chairman Cruz, Ranking Member Peters”. The ranking member is the leading member of the other party in the committee. These words are a polite greeting. Leave them out. What happens to Cruz and Peters?</li>
   </ol>
-  <div class="t"><label for="change">Which change made the largest difference, and would we have seen it in the drawing of the chatbot?</label>
-  <textarea id="change" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Which change makes the largest difference?</p>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Let the chatbot draw it, twice</h3>
+  <p>The page has drawn your network already. Now ask the chatbot to draw it in the same chat, and ask for the same network two times.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the same network, with the first rule. Write and run a program that draws it two times next to each other, with exactly the same names and lines, but with another random start for the places of the points.
+
+Every name is one point with its name next to it, and no name may cover another one. The colour shows the kind of the name, and the size of the point shows the number of its lines. Put the names without a line in a list below the drawing, and do not leave them out. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>The two drawings and the one on this page do not look the same. Does the place of a name mean anything?</li>
+    <li>Which name did you see first in each drawing? Is it the one with the most lines?</li>
+    <li>Write one line below the drawing that says what a line means. Would a reader understand the picture without it?</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: the network as a grid</summary>
+  <p>A network does not have to be a drawing with points and lines. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the same network again. Write and run a program that draws it as a square grid, with the same names on both sides. Fill the field if two names have a line between them. Put the names with the most lines first, and leave out the names without a line, but list them below. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">It has the same names and the same lines. Which questions are easier to answer now, and which ones are harder? Does a name still look powerful?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>What would you need to know before you say that two people in a network know each other?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-networks-greetings.svg" alt="The network of 2016. The eleven lines of Cruz and Peters are red and broken." loading="lazy"><figcaption>The red lines come only from the two greetings. If we leave the greetings out, these lines and the two senators are gone.</figcaption></figure><ul>
       <li>Our list gives 25 names and 33 lines. The names with the most lines are JPL 7, Cruz 6, NASA 6, Peters 6. Without a line are Brockman, Carnegie Mellon, Chien, Daines and Henry Ford.</li>
@@ -206,22 +228,6 @@ Draw the network with readable names. Then give me the number of names, the numb
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Hang the drawings on paper next to each other or show two on the screen. Then talk about the questions.</p>
-  <p class="s">Look at your drawing on paper and at the one on the page again.</p>
-  <ul>
-    <li>What would you need to know before you say that two people in a network know each other?</li>
-    <li>Which names have no line, and is it right to leave them out of a drawing?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
-
   <div class="box"><b>Why.</b> The middle of a network looks like power. It may only show who was greeted, or how long a turn was. If you can say in one sentence what a line means, you can also say what the middle means.</div>
 
   <h2 id="own">Now with your own collection</h2>
@@ -232,11 +238,7 @@ Draw the network with readable names. Then give me the number of names, the numb
     <li>Look at the name in the middle. Read all its texts. Is it there for a good reason, or because of a greeting, a title or a long text?</li>
     <li>Change your rule once. What stays the same?</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <details class="further"><summary>One step further: who is a bridge?</summary>
   <p>A name can have few lines and still connect two parts of a network. We look at the shortest way between every two names, and we count how often it goes through this name. The usual word for this number is <b>betweenness</b>. It is one of several ways to measure who is central.</p>
@@ -245,8 +247,6 @@ Draw the network with readable names. Then give me the number of names, the numb
 
 Give me one table with the name, its number of lines and its betweenness, with the highest betweenness first. Then delete the lines with Cruz and Peters in turns 973 and 975 from the list, make the network again and give me the same table. Do not explain the result.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt, for the same chat</button><span role="status"></span></div>
-  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
-  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
   <details><summary>What we found</summary><p>In the small drawing, JPL and CNBC reach the two others only through Elon Musk. These are four pairs, so Musk has 4, and all others have 0. Without him, the group falls apart.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">Name</th><th scope="col">Lines</th><th scope="col">Betweenness</th><th scope="col">Lines without the greetings</th><th scope="col">Betweenness without them</th></tr></thead><tbody><tr><td>United States</td><td>5</td><td>71</td><td>3</td><td>5</td></tr><tr><td>JPL</td><td>7</td><td>52</td><td>5</td><td>16</td></tr><tr><td>OSTP</td><td>5</td><td>44</td><td>5</td><td>11</td></tr><tr><td>Cruz</td><td>6</td><td>31.5</td><td>gone</td><td>gone</td></tr><tr><td>Peters</td><td>6</td><td>31.5</td><td>gone</td><td>gone</td></tr><tr><td>Elon Musk</td><td>4</td><td>30</td><td>4</td><td>12</td></tr><tr><td>NASA</td><td>6</td><td>16</td><td>4</td><td>7</td></tr></tbody></table></div>
   <p>All other names have 0. The name with the most lines, JPL, is not the strongest bridge. The United States is, but only because a witness greets Cruz and Peters in the same turn. Without the two greetings, the large group falls into two.</p>

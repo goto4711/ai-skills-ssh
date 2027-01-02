@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">A text can sound full of hope or full of fear, and programs promise to measure this. In this part you decide first yourself. Then you meet two other readers, a list of words and a chatbot, and you ask why you do not agree.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot and paper.<span class="g"> Work in pairs.</span></p>
 
-  <h2>1. By hand, ten passages</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, ten passages</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. It has no fixed rules that we could look up, and nobody can follow how it gets from the text to its answer. If you ask for its reasons, it writes a good explanation, but this may not be what really led to the answer. So your own decisions are the best test that you have. Make them before you see the answer, because it is hard to disagree with an answer that is already there. <a href="./#byhand">More about this</a></p></div>
   <p>People have spoken about computers with hope and with fear. Here are ten passages from hearings of the US Congress, which are meetings in which Congress asks guests about a subject. Does the speaker show <b>hope</b>, <b>fear</b> or <b>neither</b>, about computers or AI?</p>
   <ol class="steps">
     <li class="g">Read all ten passages. Each of you writes the decisions on paper, without looking at the other one.</li>
@@ -149,10 +152,11 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li><span><b>9.</b> <span class="small muted">2016, Eric Horvitz</span><br><span id="p9">Just to get a sense for the kinds of things that are going on, this coming spring there’s going to be an event where we’re inviting — or a group is inviting out people who are imagining the most fearful — feared long-term AI scenarios — call them the Red Team — and we’re — then we’re inviting out the Blue Team to disrupt them in advance, and they’re going to come together and battle it out.</span></span><div><label for="w9"><span class=sr>Passage 9, my decision</span></label><select id="w9" data-label="Passage 9" ><option value="">not decided</option><option value="hope">hope</option><option value="fear">fear</option><option value="neither">neither</option></select></div></li>
     <li><span><b>10.</b> <span class="small muted">2016, Andrew Moore</span><br><span id="p10">Very briefly. This AI technology is available to the bad guys, too. It is possible to cheaply set up homemade drones in a bad way. A repressive regime can now use face recognition in a way that they couldn’t last year. We need to actually stay ahead. We can’t just sit where we are.</span></span><div><label for="w10"><span class=sr>Passage 10, my decision</span></label><select id="w10" data-label="Passage 10" ><option value="">not decided</option><option value="hope">hope</option><option value="fear">fear</option><option value="neither">neither</option></select></div></li>
   </ol>
-  <div class="t"><label for="expect">The passage on which <span class="g">we disagreed most</span><span class="s">I was least sure</span>, and why</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">On which passage <span class="g">do you disagree most</span><span class="s">are you least sure</span>, and why?</p>
 
-  <h2>2. Ask two other readers</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask two other readers</h3>
   <p>The second reader is a <b>word list</b>. It counts words of hope and words of fear, and the larger number wins. The third reader is the chatbot. Our prompt asks it to do both, first to count with a program and then to read.</p>
   <ol class="steps">
     <li>Open a <b>new chat</b>. Copy the prompt and paste it into the chat. Then copy the text and paste it below it. Send both as <b>one message</b>.</li>
@@ -189,7 +193,7 @@ Give me one table with the number, the two counts, the result of the word list, 
 
 [10] Very briefly. This AI technology is available to the bad guys, too. It is possible to cheaply set up homemade drones in a bad way. A repressive regime can now use face recognition in a way that they couldn’t last year. We need to actually stay ahead. We can’t just sit where we are.</pre>
 
-  <h2>3. Test them</h2>
+  <h3 class="step">3. Test them</h3>
   <p class="small muted" id="gate" role="status"></p>
   <p><button type="button" class="plain" id="showlist">Show the word list and the three readers</button></p>
   <div id="threereaders" hidden>
@@ -206,10 +210,9 @@ Give me one table with the number, the two counts, the result of the word list, 
     <li><b>Look at passage 1.</b> Which word leads the list to its result, and what does the word do in the sentence?</li>
     <li><b>Look at passage 5.</b> What exactly does the speaker praise? Two readers can agree and still miss the point.</li>
   </ol>
-  <div class="t"><label for="differ">Why do the three readers disagree? Describe one passage</label>
-  <textarea id="differ" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Take one passage on which the three readers disagree. Why do they?</p>
 
-  <h2>4. Change the word list</h2>
+  <h3 class="step">4. Change the word list</h3>
   <p>We made the word list. Change it, and watch the table in step 3.</p>
   <label for="hopewords">Words of hope</label><textarea id="hopewords" rows="2" autocomplete="off" spellcheck="false" data-quiet>good, great, greatest, best, hope, bright, impressive, opportunity, opportunities</textarea>
   <label for="fearwords">Words of fear</label><textarea id="fearwords" rows="2" autocomplete="off" spellcheck="false" data-quiet>fear, fears, fearful, feared, worried, worry, concerns, concerned, damage, bad, sinister, risks, risk, demon</textarea>
@@ -220,11 +223,32 @@ Give me one table with the number, the two counts, the result of the word list, 
     <li>You can change the list until it agrees with you on all ten passages. Would it then also work for ten others?</li>
   </ol>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw the three readers</h3>
+  <p>A label for each passage is easier to compare if you can see all of them at once. The page writes your decisions into this prompt, after you have opened the three readers in step 3. Send it in the same chat.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Here are the decisions of three readers on ten passages, in the order of the passages.
+[YOUR DECISIONS, THE WORD LIST AND THE CHATBOT]
+
+Write and run a program that draws them as a grid of coloured fields, with one line for each reader and one column for each passage. Use yellow for hope, red for fear and grey for neither, and write the word into the field too. Put the passages on which all three agree on the left and the others on the right, and keep the number of each passage. Do not change any decision, and do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Check two columns. Did the chatbot draw your decisions as you made them?</li>
+    <li>The fields all look equally sure. On which passages were you not sure, and how could the picture show this?</li>
+    <li>Go back to one passage on the right, and read it again with its three colours in mind.</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: the words behind the labels</summary>
+  <p>The grid shows only the decisions. Now look at how many words are behind them. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the numbers of hope words and fear words that you counted for the ten passages in this chat. Write and run a program that draws one line for each passage, with a bar to the left for the fear words and a bar to the right for the hope words. Use the same scale on both sides, and write the number at the end of each bar. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Which decisions of the word list depend on one single word? Would you trust them as much as the others?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>If two readers agree, are they right?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <figure class="found"><img src="img/result-tone.svg" alt="Ten passages in two rows. The word list and the chatbot have the same colour on passages 2, 3, 5, 7, 8 and 10." loading="lazy"><figcaption>The word list and the chatbot on the ten passages. Your own row is still open.</figcaption></figure><ul>
       <li>In our test on 1 January 2027, all counts of the chatbot were right. The word list and the chatbot agreed on 6 of 10 passages, 2, 3, 5, 7, 8 and 10.</li>
@@ -235,22 +259,6 @@ Give me one table with the number, the two counts, the result of the word list, 
       <li>Without <i>great</i> and <i>good</i>, the list changes its decision on passage 1, and it agrees with the chatbot on 6 of 10. But passage 1 is then “neither” and still not “fear”, because the warning in it has no word from our list.</li>
     </ul>
   </details></div>
-
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Collect on the board how many passages each pair shares with the list and with the chatbot. Then read the passage on which the class is most divided.</p>
-  <p class="s">Read the passage again on which you were least sure. Would you decide in the same way now?</p>
-  <ul>
-    <li>If two readers agree, are they right?</li>
-    <li>What is lost if we call a passage only “hope” or “fear”?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
 
   <div class="box"><b>Why.</b> A label for the tone of a text is a reading and not a measurement. If you compare several readers, you learn most from the passages on which they disagree, and something from those on which they agree for different reasons.</div>
 
@@ -268,11 +276,7 @@ Read every passage and decide whether its tone is [FIRST WORD, for example trust
 
 Give me one table with the number, your decision, the words in the passage that led you to it, and how sure you are (sure or not sure). Do not change the words of the passage. At the end, tell me in two sentences where you drew the line between the two words.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <details class="further"><summary>One step further: from ten passages to the whole table</summary>
   <p>A word list can label a whole table in seconds, and then nobody has to read it. So we first ask how often the list finds anything at all. Then we change two words and see whether the result holds.</p>
@@ -285,8 +289,6 @@ A row is “hope” if it has more hope words, “fear” if it has more fear wo
 
 Tell me how many rows are hope, fear and neither, and how many rows have no word from the two lists. Then do the same without the words good and great. Do not explain the result. At the end, give me the numbers (id) of five rows that are hope and five that are fear, chosen by chance.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
-  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
   <details><summary>What we found</summary><p>The list says hope, fear and neither for the three sentences. We agree only with the second one.</p>
   <div class="tablewrap"><table class="small"><thead><tr><th scope="col">List</th><th scope="col">Hope</th><th scope="col">Fear</th><th scope="col">Neither</th><th scope="col">No word found</th></tr></thead><tbody><tr><td>all words</td><td>210</td><td>95</td><td>824</td><td>808</td></tr><tr><td>without <i>good</i> and <i>great</i></td><td>120</td><td>108</td><td>901</td><td>893</td></tr></tbody></table></div>
   <p><b>Be careful.</b> With all words, there is twice as much hope as fear. Most of this comes from <i>good</i> and <i>great</i>, as in “good morning” and “a great deal”. And “neither” mostly means that the list found nothing. This is so in 808 of 1,129 rows.</p></details>

@@ -126,122 +126,118 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <div data-mode></div>
 
-  <p class="lead">A topic model promises to tell us what a large collection is about. In this part you sort some passages by hand, ask the chatbot for topics and find out why the first ones are poor. Then you change one setting and look at what happens.</p>
-  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The book is the one from the unit <a href="../analyse.html">Analyse</a>, from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>, but you do not need to know it.</p>
+  <p class="lead">A topic model promises to tell us what a large collection is about. In this part you sort some sentences by hand, ask the chatbot for the topics of the hearings and find out why the first ones are poor. Then you change one setting, and draw the topics over the years.</p>
+  <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The table is the same as in part 1.</p>
 
-  <h2>1. By hand, twelve passages</h2>
-  <p>The book <i>War Libraries and Allied Studies</i> by Theodore Wesley Koch (New York, 1918) is about books for soldiers in the First World War. Here are twelve short passages from it.</p>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, twelve sentences</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. In this part it writes a program. You can read this program, but you cannot see why the chatbot wrote this one and not another, and next time it may write a different one. If you have done a small piece yourself, you know what you are looking for, and you notice what was decided without you. <a href="./#byhand">More about this</a></p></div>
+  <p>We stay with the 20 hearings. Here are twelve sentences from them, and we have mixed them. What are they about?</p>
   <ol class="read" data-quote style="list-style:decimal;padding-left:28px">
-    <li>In moments of monotony, stress, grief or hope the soldier&#x27;s thoughts and emotions often find relieved expression in singing. And the content of the song is of little moment; the encouragement and soothing calm come from the mere fact that he is singing.</li>
-    <li>You say that, during the last six or eight months, your correspondence with Holland has suffered great delay. Lord Robert Cecil&#x27;s statement was intended as an assurance that the postal censorship had been perfecting its organization, and that, from the time at which he spoke, Americans could be confident that their letters would suffer only slight delay owing to detention by the censors.</li>
-    <li>The circulating library at Ruhleben now numbers eight thousand volumes and there is a reference collection of two thousand volumes.</li>
-    <li>Many of the men who in the ordinary course of life would read but little good literature are now, because of the handicap of their blindness, beginning to read some of the best authors. As a compensation for their loss of sight they are being introduced to the joys of good reading and are being re-educated along new lines.</li>
-    <li>During the Civil War, a visitor at a military hospital in Washington, heard an occupant of one of the beds laughing and talking about President Lincoln, who had been there a short time before and had gladdened the wounded with some of his stories.</li>
-    <li>After the death of Andreas the library was neglected until the beginning of the 18th century.</li>
-    <li>When the men sing among the shell holes they seem to prefer a song with patriotic flavor which burlesques their own heroism.</li>
-    <li>The object of the Censorship is to prevent the enemy from making use of indiscretions, to which experience shows the best intentioned persons are liable.</li>
-    <li>The aim of the organization is to provide every prisoner with exactly the book or books he may desire or need, on any subject or in any language.</li>
-    <li>Of the subjects taught, typewriting and stenography are the most popular as well as the most necessary, for it is through these two branches primarily that the blind soldier is able to be reunited with the seeing world.</li>
-    <li>It is incredible that they should have proposed to carry off a library of more than 300,000 volumes within four hours!</li>
-    <li>The wants of prisoners can be supplied nearly always if their relatives will communicate with Sir Alfred Davies at the Board of Education Offices, South Kensington.</li>
+    <li><span class="small muted">1983</span> Robots are extremely useful in dangerous situations, in tedious situations, in boring situations, that offend human work.</li>
+    <li><span class="small muted">2007</span> We believe that the future of the Internet will be decided by developments in online advertising.</li>
+    <li><span class="small muted">1974</span> Criminal histories were a creation of law enforcement to aid it in ferreting out crime and in preserving the peace.</li>
+    <li><span class="small muted">1994</span> This morning the Subcommittee on Science considers the difficulty that residents in rural and suburban regions of the Nation have in gaining affordable access to the Internet.</li>
+    <li><span class="small muted">2012</span> Face recognition can look at the shape of the face, or it can even look at microscopic features like your pores and wrinkles on your skin.</li>
+    <li><span class="small muted">1955</span> I believe that automation will tend to intensify the problems of the small producers, and tend to give the larger producers a greater advantage.</li>
+    <li><span class="small muted">2013</span> So my marketing profile has changed with my age and my family status and my interests that I have expressed to data brokers.</li>
+    <li><span class="small muted">1966</span> The implications of permitting the Federal Government to assemble in central data banks, or a center, information provided by or about its individual citizens are far reaching.</li>
+    <li><span class="small muted">2012</span> It will use facial recognition to automate for the first time the processing of mug shots.</li>
+    <li><span class="small muted">1994</span> Ameritech will soon offer connections to the Internet to the K-12 schools, public libraries, and community colleges in Michigan.</li>
+    <li><span class="small muted">2016</span> Elon used the example of truck drivers, who could be displaced in the future by autonomous vehicles and those kind of advancements that would allow trucks to drive themselves.</li>
+    <li><span class="small muted">2016</span> A repressive regime can now use face recognition in a way that they couldn’t last year.</li>
   </ol>
   <ol class="steps">
-    <li><span class="g">Sort the passages into piles that belong together. Each of you does this alone first. Then compare your piles.</span><span class="s">Sort the passages into piles that belong together. Then do it a second time with one pile fewer.</span></li>
-    <li>Give each pile a name. Is there a passage that belongs to two piles?</li>
+    <li><span class="g">Sort the sentences into piles that belong together. Each of you does this alone first. Then compare your piles.</span><span class="s">Sort the sentences into piles that belong together. Then do it a second time with one pile fewer.</span></li>
+    <li>Give each pile a name.</li>
   </ol>
-  <div class="t"><label for="expect"><span class="g">Our</span><span class="s">My</span> piles, with the numbers of the passages and a name for each pile</label>
-  <textarea id="expect" rows="3" autocomplete="off"></textarea></div>
+  <p class="ask">Is there a sentence that belongs to two piles? What would change if you sorted by year and not by subject?</p>
 
-  <h2>2. Ask for topics</h2>
-  <p>A <b>topic model</b> is a program that looks for words that often stand together in the same passages. Such a group of words is called a <b>topic</b>. The program does not know what the words mean, and it does not give the topic a name. The prompt below also says LDA, which is the short name of the most common kind of topic model.</p>
-  <h3>Somebody already decided</h3>
-  <p>We first asked the chatbot for a topic model without saying how. It wrote a long program, and after more than 15 minutes the program was still running, so we stopped it. This is what it had decided, in plain words.</p>
-  <ul>
-    <li><b>Words to leave out.</b> It left out about 50 words next to the usual small words, among them <i>library</i>, <i>book</i>, <i>reading</i>, <i>soldier</i>, <i>man</i>, <i>camp</i> and <i>home</i>. It kept <i>war</i>.</li>
-    <li><b>The number of topics.</b> It wanted to try 6, 7, 8, 9 and 10 topics and keep the best.</li>
-    <li><b>The start.</b> A topic model begins by chance, so it wanted to try four different starts for each number.</li>
-    <li><b>The rounds.</b> The program goes through the whole book again and again, and here it wanted to do so 200 times.</li>
-    <li><b>What “best” means.</b> It wanted to take the result in which the strongest words of a topic stand together most often. This measure is called coherence.</li>
-  </ul>
-  <p>None of these decisions is wrong, but each of them changes the result. Please do not start this long version yourselves.</p>
-  <h3>The short version</h3>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask for topics</h3>
+  <p>A <b>topic model</b> is a program that looks for words that often stand together in the same rows. Such a group of words is called a <b>topic</b>. The program does not know what the words mean, and it does not give the topic a name. The prompt below also says LDA, which is the short name of the most common kind of topic model.</p>
   <ol class="steps">
-    <li>Download the book as a table with 542 passages. <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></li>
-    <li>Open a <b>new chat</b>, attach the file and send it with the prompt. The answer takes about one minute.</li>
-    <li>Give each topic a name <span class="g">together, before you ask anybody else</span><span class="s">before you read on</span>. If you cannot find a name, write down why.</li>
+    <li>Take the table of part 1. <a class="try" href="data/hearings.csv" download>Download hearings.csv</a></li>
+    <li>Open a <b>new chat</b>, attach the file and send it with the prompt. The answer should take about one minute.</li>
+    <li>Try to give each topic a name <span class="g">together, before you ask anybody else</span><span class="s">before you read on</span>. If you cannot find one, this is a result too.</li>
   </ol>
-  <pre class="spec" id="firstprompt" tabindex="0">The table has passages from a book of 1918. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: 6 topics, random start 1, and only the usual English small words left out. Do not try other settings, and do not compare models.
+  <pre class="spec" id="firstprompt" tabindex="0">I have attached a table with turns of speech from 20 hearings of the US Congress about computers. Write and run a program that makes a topic model (LDA) of the column “text”. Use exactly these settings: 6 topics, random start 1, and only the usual English small words left out. Do not try other settings, and do not compare models.
 
-For each topic, give me the ten strongest words, and then a table with the share of each topic in each chapter. Do not give the topics names. At the end, list everything else that you decided.</pre>
+For each topic, give me the ten strongest words. Do not give the topics names, and do not draw anything yet. At the end, list everything else that you decided.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="firstprompt">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="names"><span class="g">Our</span><span class="s">My</span> names for the topics, or why there is no name</label>
-  <textarea id="names" rows="3" autocomplete="off"></textarea></div>
+  <details><summary>Why does the prompt have so many settings?</summary><p>In an early test with another text, we asked for topics without saying how. The chatbot left out about 50 words that it had chosen itself. It wanted to try five different numbers of topics with four starts for each, and keep the “best” result by a measure that it did not explain before. After more than 15 minutes the program was still running, so we stopped it. None of these decisions is wrong, but each of them changes the result. Please do not start such a long version.</p></details>
 
-  <h2>3. Test them</h2>
-  <p>There is no right answer for the topics of a book. We can still test whether the topics say something about it.</p>
+  <h3 class="step">3. Test them</h3>
+  <p>There is no right answer for the topics of a collection. We can still test whether the topics say something about it.</p>
   <ol class="steps">
-    <li><b>Read.</b> Ask for the strongest passages with the prompt below. Choose two topics, type the numbers of their passages into the field and read them. Look for a passage that does <b>not</b> fit the name that you gave.</li>
-    <li><b>Look for the reason.</b> The first topics of our test were poor, and yours may be too. The same words come back in almost all of them. Go to the end of the first answer and read the list of what the chatbot decided. Which decision could be the reason?</li>
-    <li><b>Ask at last.</b> Now ask the chatbot for names, and compare them with yours. Did it read the passages, or only the ten words?</li>
+    <li><b>Read.</b> Ask for the strongest rows with the prompt below. Choose two topics, type the numbers of their rows into the field and read them. Do they fit together, as your piles do?</li>
+    <li><b>Look for the reason.</b> Our first topics were poor, and yours may be too. The same words come back in almost all of them. Read the list of what the chatbot decided. Which decision could be the reason?</li>
+    <li><b>Compare with your piles.</b> Where are the robots, the police and the advertisements?</li>
   </ol>
-  <pre class="spec" id="prompt2" tabindex="0">For each topic, give me the numbers (id) of the three passages in which it is strongest, with the share of the topic in each of them. Use the result that you have. If it is no longer there, run the same program again with the same settings, and tell me so.</pre>
+  <pre class="spec" id="prompt2" tabindex="0">For each topic, give me the numbers (id) of the three rows in which it is strongest, with the share of the topic in each of them. Use the result that you have. If it is no longer there, run the same program again with the same settings, and tell me so.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="prompt2">Copy the prompt</button><span role="status"></span></div>
-  <label for="passage">Read a passage (number)</label><input type="text" inputmode="numeric" id="passage" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="passagetext" aria-live="polite"></p>
-  <details><summary>Something to know about the table of chapters</summary><p>The chatbot calculated the share of a topic in a chapter as the average of its passages. In our test, topic 4 was the strongest in most chapters, and in chapter 1 it had 68%. A topic that is strong everywhere says little about any chapter.</p></details>
+  <label for="passage">Read a row (number)</label><input type="text" inputmode="numeric" id="passage" data-quiet autocomplete="off" style="max-width:130px"><p class="small" id="passagetext" aria-live="polite"></p>
 
-  <h2>4. Change one setting</h2>
+  <h3 class="step">4. Change one setting</h3>
   <p><span class="g">Each pair changes <b>one</b> setting, and every pair takes another one.</span><span class="s">Change <b>one</b> setting, and later another one.</span> The page writes the prompt for you. Send it in a new chat with the same file.</p>
   <div class="pair2">
-  <div><label for="common">Words in more than a fifth of the passages</label><select id="common" data-quiet><option value="">keep them</option><option value="1">leave them out</option></select></div>
-  <div><label for="rounds">How many rounds?</label><select id="rounds" data-quiet><option value="">do not say it (10 in our test)</option><option value="50">50</option><option value="200">200</option></select></div>
+  <div><label for="program">Which program?</label><select id="program" data-quiet><option value="">LDA</option><option value="nmf">NMF</option></select></div>
+  <div><label for="common">Words that are in very many rows</label><select id="common" data-quiet><option value="">keep them</option><option value="5">leave out those in more than a fifth</option><option value="20">leave out those in more than a twentieth</option></select></div>
   <div><label for="k">How many topics?</label><select id="k" data-quiet><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>
+  <div><label for="rounds">How many rounds? (only LDA)</label><select id="rounds" data-quiet><option value="">do not say it (10 in our test)</option><option value="50">50</option><option value="200">200</option></select></div>
   <div><label for="seed">Random start</label><select id="seed" data-quiet><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div>
   </div>
   <p class="said" id="settingsay" role="status"></p>
   <pre class="spec" id="topicprompt" tabindex="0"></pre>
   <div class="copyrow noprint"><button type="button" data-copy="topicprompt">Copy the prompt with these settings</button><span role="status"></span></div>
   <p><button type="button" class="ghost" id="firstsettings">Back to the first settings</button></p>
+  <p class="small"><b>NMF</b> is another program that looks for words that often stand together. It calculates in another way, and here a word that is in many rows has less weight from the beginning. It also begins by chance.</p>
   <ol class="steps">
-    <li>Compare the new topics with the first ones. Which topic is still there, and which one is gone?</li>
-    <li>Can you name more topics now than before?</li>
-    <li><span class="g">Ask a pair with another setting what it found. Which setting made the largest difference?</span><span class="s">Try a second setting. Which one made the larger difference?</span></li>
+    <li>Compare the new topics with the first ones. Can you name more of them than before?</li>
+    <li>Read three rows of one topic before you trust its name.</li>
+    <li><span class="g">Ask a pair with another setting what it found. Which setting made the largest difference?</span><span class="s">Try a second setting. Which one made the larger difference? If you have tried only one, take the other program now.</span></li>
   </ol>
-  <details><summary>And how much energy does it need?</summary><p>UvA AI Chat shows an estimate of the energy for a chat. Compare the number for your first prompt and for this one. One careful prompt with settings ran for about a minute, and the prompt without settings for more than 15.</p></details>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw the topics over the years</h3>
+  <p>Take the chat with the topics that you can name best, and send the prompt there. A grid shows at once which topic belongs to which years.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use the topic model that you have just made, and do not make a new one. For each row, divide the weights of the topics so that they add up to 1. Then calculate the average share of each topic in all rows of the same year.
+
+Write and run a program that draws the result as a grid. Each line is one topic, with its three strongest words as its label, and each column is one of the 19 years. Darker fields mean a larger share. Write under the grid what the darkest and the lightest colour stand for. Do not give the topics names, and do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Is there a topic that is dark in one year only? Which hearing is it?</li>
+    <li>Is there one that is light everywhere, or dark everywhere? What could it stand for?</li>
+    <li>The columns are hearings that we chose. What would you have to collect before you can say that Congress “became interested” in a topic?</li>
+  </ol>
+  <details class="further"><summary>An extra exercise: the words of a topic as bars</summary>
+  <p>A list of ten words looks as if all ten were equally strong. They are not. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use the same topic model again, and do not make a new one. Write and run a program that draws one small bar chart for each topic, with its ten strongest words and their weight in the topic. Put the strongest word at the top, and use a scale of its own for each topic. Do not give the topics names, and do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Is there a topic that lives from one or two words only? Would you still give it the same name?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Look at your clearest topic again. Who found it, the program, the chatbot or you?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <figure class="found"><img src="img/result-topics-words.svg" alt="The ten strongest words of six topics. The word books is marked in five of them." loading="lazy"><figcaption>Our first six topics. The word <i>books</i> is red.</figcaption></figure><figure class="found"><img src="img/result-topics.svg" alt="A grid of six topics and the chapters of the book. Topic 4 is dark in most chapters." loading="lazy"><figcaption>The same topics in the chapters of the book. Topic 4 is almost everywhere, so it does not help us to tell the chapters apart.</figcaption></figure><ul>
-      <li>These were our first topics, with 6 topics and start 1. <ol><li>read, university, said, time, reading, mr, library, books, war, english</li><li>university, louvain, great, library, way, work, camp, english, volumes, prisoners</li><li>library, books, camp, university, life, soldier, hospital, work, book, french</li><li>books, men, camp, library, war, book, work, service, reading, soldiers</li><li>books, library, read, man, men, camp, soldier, french, sing, singing</li><li>books, men, read, war, american, time, book, home, british, sent</li></ol></li>
-      <li>The word <i>books</i> is in 5 of the 6. The chatbot had no limit for frequent words, kept 8,159 different words and did only 10 rounds. It also wrote that it had not checked whether the result was stable.</li>
-      <li>We ran the same program on our own computer with one setting changed. With 200 rounds instead of 10, 48 of the 60 words were still in the same topic. <i>Censorship</i> came in, but the large topic with <i>books, men, camp, library</i> stayed. More rounds did not help much here. The frequent words were still in the table.</li>
-      <li>Without the words in more than a fifth of the passages, the topics were these. <ol><li>university, louvain, volumes, service, france, hospitals, life, great, new, said</li><li>great, soldiers, new, british, did, like, soldier, american, letter, magazines</li><li>french, american, english, said, sent, hospital, prisoners, mr, libraries, volumes</li><li>home, soldiers, letters, german, little, said, good, old, singing, great</li><li>man, new, old, given, camps, service, librarian, asked, good, soldiers</li><li>soldier, magazines, hospital, british, sent, asked, mails, camps, said, librarian</li></ol> The first one is strongest in the chapter about the University of Louvain, with 50%. Words such as <i>said</i> and <i>new</i> still make other topics hard to name.</li>
-      <li>With start 2 and everything else as before, the strongest words of the first topic were <i>books, library, war, camp, men</i>. The number of a topic means nothing, and topic 1 is another one after each start.</li>
-      <li>The page of the unit <a href="../analyse.html">Analyse</a> finds clearer topics in the same book. It leaves out rare words and frequent words, counts <i>letter</i> and <i>letters</i> as one word, and does 800 rounds. But its list of small words also hides the word <i>men</i>, in a book about soldiers.</li>
-      <li>The poor topics do not only come from the frequent words. They also come from the kind of program and from the way it weighs the words. “One step further” below shows another program that finds songs, censorship and Louvain at once.</li>
+    <figure class="found"><img src="img/result-topics-words.svg" alt="The ten strongest words of six topics. The word think is marked in all six." loading="lazy"><figcaption>Our first six topics. The word <i>think</i> is red.</figcaption></figure><figure class="found"><img src="img/result-topics.svg" alt="A grid of six topics and 19 years. The topic of Google is dark only in 2007, and the one of the police in 1974." loading="lazy"><figcaption>The topics of NMF in the years of the hearings. Darker means a larger share.</figcaption></figure><ul>
+      <li>These were our first topics, with 6 topics and start 1. <ol><li>think, people, mr, just, information, thank, government, want, law, time</li><li>think, people, information, data, like, just, know, really, don, time</li><li>data, think, just, technology, research, make, like, people, know, important</li><li>think, people, information, want, internet, access, know, need, percent, going</li><li>information, privacy, mr, think, thank, going, google, chairman, advertising, today</li><li>think, data, people, information, mr, going, don, know, like, thank</li></ol></li>
+      <li>The word <i>think</i> is in all six, and <i>people</i> is in 5 of them. People speak in a hearing, and they say <i>I think</i> in every year, about every subject. The program had no limit for such words and kept 7,042 different words.</li>
+      <li>With 200 rounds instead of 10, 53 of the 60 words were still in the same topic. More rounds did not help.</li>
+      <li>Without the words in more than a twentieth of the rows, the topics were these. <ol><li>000, small, facebook, year, agency, provide, opt, network, laws, social</li><li>high, criminal, cause, production, jobs, local, labor, process, impact, workers</li><li>facebook, dr, record, report, users, ai, witnesses, appreciate, sort, hearing</li><li>robots, software, percent, states, country, terms, consumer, deal, members, united</li><li>google, advertising, hearing, doubleclick, ads, online, percent, market, issues, intelligence</li><li>criminal, justice, enforcement, recognition, available, consumers, commission, ai, department, individual</li></ol> Some can be named, but others still mix several subjects.</li>
+      <li>With NMF, 6 topics and start 1, we got these. <ol><li>think, people, just, going, don, know, really, research, like, need</li><li>data, mining, base, brokers, center, used, information, marketing, consumers, purposes</li><li>thank, mr, chairman, today, hearing, committee, questions, like, testimony, senator</li><li>information, law, criminal, enforcement, justice, public, records, federal, security, state</li><li>facebook, facial, recognition, users, use, privacy, people, technology, want, face</li><li>google, advertising, doubleclick, internet, ads, online, market, ad, merger, consumers</li></ol> Now we find the police and its records, face recognition, data mining and the merger of Google and DoubleClick. Topic 3 has only the polite words of a hearing. This is a topic for the program, but not for us.</li>
+      <li>In the grid, the topic with <i>google</i> and <i>doubleclick</i> has a share of 65% in 2007, and the one with <i>criminal</i> has 57% in 1974. These are the subjects of the two hearings, and we could have read them in the titles. This is a good sign for the program. But it does not show that Congress stopped talking about the police after 1974.</li>
+      <li>We made these topics on our own computer with the same settings. The chatbot can get other ones.</li>
     </ul>
   </details></div>
 
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Each pair reads out its clearest topic and its poorest one, and says which setting it had. The others guess the chapter.</p>
-  <p class="s">Look at your clearest topic and your poorest one again.</p>
-  <ul>
-    <li>Who found the topics, the program, the chatbot or you?</li>
-    <li>What would you have to write below such a table, so that somebody else gets the same one?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
-
-  <div class="box"><b>Why.</b> A topic looks as if the book had told us what it is about. In fact somebody chose the number, the words to leave out and the start, and then a reader gave it a name. The name is your work, and you can only defend it with passages that you have read.</div>
+  <div class="box"><b>Why.</b> A topic looks as if the collection had told us what it is about. In fact somebody chose the program, the number and the words to leave out, and then a reader gave it a name. The name is your work, and you can only defend it with rows that you have read.</div>
 
   <h2 id="own">Now with your own collection</h2>
   <p>Topics need many texts, and we suggest more than 200 rows.</p>
@@ -249,32 +245,21 @@ For each topic, give me the ten strongest words, and then a table with the share
     <li>Sort ten of your own texts into piles first. What topics do you expect?</li>
     <li>Send the prompt of step 4 with your table. Change the first sentence, so that it says what your texts are.</li>
     <li>If your texts are not in English, write the language into the prompt. The program needs the small words of this language.</li>
-    <li>Read three passages for each topic before you give it a name. Write “no name” if you do not find one.</li>
+    <li>Read three rows for each topic before you give it a name. Write “no name” if you do not find one.</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <details class="further"><summary>One step further: do the topics come back?</summary>
-  <p>A topic model begins by chance. If a topic is really in the book, another start should put the same passages together again. So do not only look at the words. Look at the passages.</p>
-  <p><b>By hand.</b> With start 1, passages A, B and C are in one pile. With start 2, A is with D, and B is with E. How many of the pairs AB, AC and BC are still together?</p>
-  <ol class="steps">
-    <li>Choose start 2 in step 4 and send the prompt. Then send the prompt from step 3 for the strongest passages.</li>
-    <li>Compare the groups of three with those of start 1. How many pairs are together again?</li>
-    <li>Now try another program. NMF also looks for words that often stand together, but it calculates in another way.</li>
-  </ol>
-  <pre class="spec" id="further1" tabindex="0">Use the same table. Write and run a program that makes a topic model of the column “text”, but with NMF instead of LDA. Use exactly these settings: count the words with TF-IDF weights, 6 topics, the usual start of the program, and only the usual English small words left out. Do not try other settings.
+  <p>LDA begins by chance. If a topic is really in the collection, another start should put the same rows together again. So do not only look at the words. Look at the rows.</p>
+  <p><b>By hand.</b> With start 1, rows A, B and C are in one group. With start 2, A is with D, and B is with E. How many of the pairs AB, AC and BC are still together?</p>
+  <pre class="spec" id="further1" tabindex="0">Make the same topic model of the column “text” with LDA twice. Use 6 topics and only the usual English small words left out, first with random start 1 and then with random start 2. Do not try other settings.
 
-For each topic, give me the ten strongest words. Do not give the topics names. At the end, tell me in two sentences how NMF differs from LDA.</pre>
+For each start and each topic, give me the numbers (id) of the three rows in which the topic is strongest. Then count how many pairs of rows are together in a group of three with start 1 and also with start 2. Do not explain the result.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="further1">Copy the prompt</button><span role="status"></span></div>
-  <div class="t"><label for="further">One step further, what <span class="g">we</span><span class="s">I</span> found</label>
-  <textarea id="further" rows="2" autocomplete="off"></textarea></div>
   <details><summary>What we found</summary><p>In the example by hand, none of the three pairs is still together.</p>
-  <p>With start 1, the strongest passages were 466, 448, 464; 493, 435, 481; 408, 95, 431; 387, 185, 419; 522, 117, 439; 149, 434, 453. With start 2, they were 466, 44, 435; 448, 493, 425; 522, 320, 434; 220, 453, 497; 149, 117, 387; 408, 398, 356. 11 passages come back, but <b>none of the 18 pairs</b> is together again.</p>
-  <p>NMF gave us these topics on our own computer. Your list can differ a little, but songs, censorship and Louvain should be there. They are much easier to name. <ol><li>books, camp, library, men, service, magazines, hospitals, sent, libraries, american</li><li>mails, censorship, united, neutral, british, kingdom, states, enemy, delay, letters</li><li>read, book, man, said, reading, soldier, hospital, want, like, men</li><li>university, louvain, library, professor, volumes, faculty, students, work, scientific, van</li><li>prisoners, english, french, russian, german, war, prison, time, study, british</li><li>songs, singing, sing, song, music, men, long, smile, words, home</li></ol></p>
-  <p><b>Be careful.</b> The words of two starts look similar, because <i>books</i>, <i>men</i> and <i>camp</i> return everywhere. This does not mean that the topics are stable. The opposite is wrong too. Our result does not show that the book has no topics, because another program finds some. It shows that the program is one of the decisions.</p></details>
+  <p>With start 1, our strongest rows were 873, 214, 131; 912, 918, 996; 970, 571, 301; 855, 1095, 610; 544, 612, 693; 694, 913, 147. With start 2, they were 225, 1095, 571; 544, 301, 990; 612, 913, 574; 874, 853, 124; 873, 694, 542; 753, 214, 1. 9 rows come back, but <b>none of the 18 pairs</b> is together again.</p>
+  <p>NMF did better, but it depends on chance too. We tried 20 starts and got only two different results, one of them 11 times and the other one 9 times. With start 1, we find a topic about Facebook and face recognition. With start 2 it is gone. Face recognition is then a part of the topic about the police, and there is a new one about computers, research and networks.</p>
+  <p><b>Be careful.</b> The words of two starts look similar, because <i>think</i> and <i>people</i> return everywhere. This does not mean that the topics are stable. The opposite is wrong too. Our result does not show that the hearings have no topics. Both programs show that one try is not enough.</p></details>
   </details>
 
   <details>

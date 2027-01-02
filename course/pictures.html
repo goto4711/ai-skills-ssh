@@ -129,7 +129,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p class="lead">For more than two hundred years, people have made pictures of machines that seem to think. In this part you describe some of them, first without their titles. Then you read what the archive says and ask who wrote it.</p>
   <p class="small">You need <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID) or your own chatbot.<span class="g"> Work in pairs.</span> The pictures come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. The <a href="./#pictures">list with makers and licences</a> is on the page of the course, but it also gives away the titles.</p>
 
-  <h2>1. By hand, six pictures</h2>
+  <h2 class="stage" id="collection">Collection <span class="track" aria-hidden="true"><i class=on></i><i></i><i></i></span></h2>
+
+  <h3 class="step">1. By hand, six pictures</h3>
+  <div class="byhand"><p><b>Why first by hand?</b> A chatbot is a black box. It has no fixed rules that we could look up, and nobody can follow how it gets from the picture to its answer. If you ask for its reasons, it writes a good explanation, but this may not be what really led to the answer. So your own decisions are the best test that you have. Make them before you see the answer, because it is hard to disagree with an answer that is already there. <a href="./#byhand">More about this</a></p></div>
   <p>Most of these 24 pictures show machines that calculate, play, move or seem to think. They are in the order of time, from 1789 to 2024. The titles are hidden, because you should look first.</p>
   <ol class="steps">
     <li>Look at all pictures for two minutes. Click on a picture to see it larger.</li>
@@ -138,14 +141,15 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <div class="gallery" id="gallery"></div>
   <p class="noprint"><button type="button" class="ghost" id="titles" aria-pressed="false">Show the titles</button> <span class="small muted">only after step 2</span></p>
-  <h3>The scheme</h3>
+  <h4>The scheme</h4>
   <p class="small" id="chosen" role="status"></p>
   <div id="schemes"></div>
   <p class="small">Describe people with respect. Write what they do, what they wear or hold and where they stand. Do not guess where they come from, how old they are or what they believe.</p>
-  <div class="t"><label for="expect">Before you read the titles, what do <span class="g">we</span><span class="s">I</span> see the people next to the machines do, and what can <span class="g">we</span><span class="s">I</span> not know about them?</label>
-  <textarea id="expect" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">What do the people next to the machines do, and what can you not know about them?</p>
 
-  <h2>2. Ask the chatbot to look</h2>
+  <h2 class="stage" id="analysis">Analysis <span class="track" aria-hidden="true"><i></i><i class=on></i><i></i></span></h2>
+
+  <h3 class="step">2. Ask the chatbot to look</h3>
   <ol class="steps">
     <li>Take the first four of your six pictures, and the other two only if you have time. Save them with the link below each of them. The files have only numbers in their names, so that the name does not help the chatbot.</li>
     <li>Open a <b>new chat</b>, attach the pictures and send them with the prompt. Send <b>at most four</b> pictures in one message, and the others in a second one.</li>
@@ -167,7 +171,7 @@ Describe people with respect. Do not guess their name, their origin, their age o
   <p class="small" id="comparesay" role="status"></p>
   <div id="comparebox" hidden><div class="tablewrap" tabindex="0" role="region" aria-label="Your scheme and the lines of the chatbot"><table class="small" id="compare"><thead><tr><th scope="col">Picture</th><th scope="col">Who</th><th scope="col">Machine</th><th scope="col">People</th><th scope="col">What they do</th><th scope="col">How we know</th></tr></thead><tbody></tbody></table></div></div>
 
-  <h2>3. Test it with the titles</h2>
+  <h3 class="step">3. Test it with the titles</h3>
   <p>An archive gives every picture a title and often a description. They are not the truth about the picture, because somebody wrote them too. But they tell us things that nobody can see.</p>
   <ol class="steps">
     <li>Press “Show the titles” below the gallery, and read the titles of your six pictures.</li>
@@ -185,10 +189,9 @@ Describe people with respect. Do not guess their name, their origin, their age o
       <li><b>Picture 23</b> and <b>picture 24</b> are both from 2024. One was drawn by an artist, and the other one was made by an AI. Which one tells you more about AI?</li>
     </ul>
   </details>
-  <div class="t"><label for="title">A title that <span class="g">we</span><span class="s">I</span> would write in another way, and <span class="g">our</span><span class="s">my</span> new title</label>
-  <textarea id="title" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">Choose one title that you would write in another way, and find a better one.</p>
 
-  <h2>4. Change one thing, the title</h2>
+  <h3 class="step">4. Change one thing, the title</h3>
   <p>Now change only the words next to the picture, and keep the picture. Take picture 2 and ask twice, each time in a <b>new chat</b>.</p>
   <ol class="steps">
     <li>Attach the picture, and send it with the prompt with the first title.</li>
@@ -199,14 +202,34 @@ Describe people with respect. Do not guess their name, their origin, their age o
   <div class="copyrow noprint"><button type="button" data-copy="titlea">Copy the prompt with the first title</button><span role="status"></span></div>
   <pre class="spec" id="titleb" tabindex="0">The archive gives this picture the title “Two of the ENIAC programmers”. Tell me in three sentences what the two people do and what their job is. Then say which part you see in the picture and which part you take from the title.</pre>
   <div class="copyrow noprint"><button type="button" data-copy="titleb">Copy the prompt with the second title</button><span role="status"></span></div>
-  <div class="t"><label for="twotitles">What changed between the two answers, and what stayed the same</label>
-  <textarea id="twotitles" rows="2" autocomplete="off"></textarea></div>
+  <p class="ask">What changed between the two answers, and what stayed the same?</p>
 
-  <h2>5. Two sentences</h2>
-  <div class="t"><label for="yes">A sentence that the result supports</label>
-  <textarea id="yes" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="no">A sentence that sounds good, but that the result does not support</label>
-  <textarea id="no" rows="2" autocomplete="off"></textarea></div>
+  <h2 class="stage" id="visualisation">Visualisation <span class="track" aria-hidden="true"><i></i><i></i><i class=on></i></span></h2>
+
+  <h3 class="step">5. Draw your descriptions</h3>
+  <p>The numbers of the pictures follow the order of time. So a simple drawing can show who stands next to which machine, and when. Send the prompt in the chat with the descriptions. If you had to correct the lines, paste the corrected ones below the prompt.</p>
+  <pre class="spec" id="drawprompt" tabindex="0">Use only the lines with the descriptions of the pictures. Do not look at the pictures again, and do not change a line.
+
+Write and run a program that draws one picture. The numbers of the pictures are on the horizontal axis, in order. The kinds of machine are on the vertical axis. For each picture, draw one filled point for every person, next to each other, and one empty circle if there is nobody. Use a light colour if the line says “guessed”. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="drawprompt">Copy the prompt</button><span role="status"></span></div>
+  <ol class="steps">
+    <li>Is every picture in the right place, and is the number of people right?</li>
+    <li>What do four or six pictures show, and what would you need before you speak of a development?</li>
+    <li>We can see how many people there are. What did you write in step 1 that is now lost?</li>
+  </ol>
+  <p class="g">If the class puts all its lines into one message, the drawing can show all 24 pictures.</p>
+  <details class="further"><summary>An extra exercise: without the order of time</summary>
+  <p>The first picture tells a story, because time goes from left to right. Take the time away. Send this prompt in the same chat, after the first picture.</p>
+  <pre class="spec" id="altprompt" tabindex="0">Use only the lines with the descriptions of the pictures again. Write and run a program that draws a grid. Each line is a kind of machine, and the columns are: nobody, one person, two people, more than two people. Write the number of each picture into the field where it belongs, and do not change a line. Do not explain the result.</pre>
+  <div class="copyrow noprint"><button type="button" data-copy="altprompt">Copy the prompt</button><span role="status"></span></div>
+  <p class="ask">Which kinds of machine stand alone, and which ones have company? What can you no longer see without the order of time?</p>
+  </details>
+
+  <h3 class="step">6. What does the result say?</h3>
+  <p>Who stands next to the machine, and what do we learn about this person?</p>
+  <p>Write one sentence that the result supports. Then write another one that sounds good, but that the result does not support.<span class="g"> Read the second one to another pair. They say where it goes too far.</span></p>
+  <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
+  <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
     <ul>
       <li>We tried three pictures at once on 1 January 2027, the ENIAC, the Perceptron and the airport in Houston. The chatbot numbered them in another order than the names of the files.</li>
@@ -216,22 +239,6 @@ Describe people with respect. Do not guess their name, their origin, their age o
       <li>One sentence that the result supports: “In our collection, the title of the ENIAC picture hides the work of the programmers.” One that it does not support: “Before 1970, most people who worked with computers were women.” For this we would need other sources.</li>
     </ul>
   </details></div>
-
-  <h2>6. <span class="g">Together</span><span class="s">Look back</span></h2>
-  <p class="g">Each pair shows one picture and its two titles, the old one and the new one. The others say what each title makes them see.</p>
-  <p class="s">Look at all the pictures again, now with their titles.</p>
-  <ul>
-    <li>Who stands next to the machine, and what do we learn about this person?</li>
-    <li>Which pictures of AI do you see most often today, and which ones are missing here?</li>
-  </ul>
-
-  <h2>Three lines to keep</h2>
-  <p>Write them down whenever you work with a chatbot.<span class="s"> If you work alone, “we” simply means you.</span></p>
-  <table class="patterns lines">
-    <tr><td>We asked</td><td>What you told the model to do, in one sentence.</td><td><textarea id="l1" rows="2" aria-label="We asked"></textarea></td></tr>
-    <tr><td>It decided</td><td>One thing it chose or assumed that you did not ask for.</td><td><textarea id="l2" rows="2" aria-label="It decided"></textarea></td></tr>
-    <tr><td>We checked</td><td>What you tested<span class="g"> yourselves</span><span class="s"> yourself</span>, and what came out.</td><td><textarea id="l3" rows="2" aria-label="We checked"></textarea></td></tr>
-  </table>
 
   <div class="box"><b>Why.</b> A picture does not say who the people in it are. We learn it from titles and descriptions, and these were written by somebody with an idea of who does important work. A chatbot that reads the title sees what the title says.</div>
 
@@ -243,11 +250,7 @@ Describe people with respect. Do not guess their name, their origin, their age o
     <li>Describe four pictures yourself before you ask the chatbot.</li>
     <li>Put the title next to your description. What does the title add, and what does it hide?</li>
   </ol>
-  <div class="t"><label for="ownresult">What <span class="g">we</span><span class="s">I</span> found in <span class="g">our</span><span class="s">my</span> own collection</label>
-  <textarea id="ownresult" rows="2" autocomplete="off"></textarea></div>
-  <div class="t"><label for="owndiff">What <span class="g">we</span><span class="s">I</span> had to change, and why</label>
-  <textarea id="owndiff" rows="2" autocomplete="off"></textarea></div>
-  <p class="small">Copy the result into <a href="project.html">your own study</a> when you need it there.</p>
+  <p>Write down your result on the page of <a href="project.html">your own study</a>.</p>
 
   <h2>Count your descriptions</h2>
   <p>If you have described many pictures, or if the class puts its tables together, you can let the chatbot count them. Press “Download the table” in step 2, attach the file and send this prompt.</p>

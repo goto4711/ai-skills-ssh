@@ -135,6 +135,33 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </ol>
   <p>The short way takes <b>about four hours</b> with our hearings. You do parts 1 and 2, ask one question, try two other methods and write a short report. This is our estimate, and you can stop after every step. The course has more than this, so you can go on with other methods, with “One step further” or with a larger collection, for example for a paper or a thesis.</p>
 
+  <h2 id="steps">Collection, analysis, visualisation</h2>
+  <p>Every part has the same three stages, and so has your own study at the end.</p>
+  <div class="flow">
+    <div><h3>Collection</h3><p>You get to know the material and do a small piece of the work <b>by hand</b>, before you ask a chatbot.</p></div>
+    <div><h3>Analysis</h3><p>You <b>ask</b> the chatbot, you <b>test</b> its answer where you know what is right, and you <b>change one setting</b>.</p></div>
+    <div><h3>Visualisation</h3><p>You ask for a <b>picture</b> with a prompt of its own and read it with care. As an extra exercise, you can draw the same result in another way. Then you write <b>two sentences</b>, one that the result supports and one that it does not support.</p></div>
+  </div>
+  <p>After this, every part shows how to do the same <b>with your own collection</b>. Most parts also have <b>one step further</b>, a more advanced method that you do not need for any other part.</p>
+
+  <h2 id="byhand">Why we begin by hand</h2>
+  <p>In digital research, it has long been good practice to read some of the texts before we trust a program. With a chatbot this is even more important, because a chatbot is a <b>black box</b>.</p>
+  <p>If a program counts words, we can open it and follow every step. It counts in the same way every time. A topic model is harder to understand, but its rules are written down too, and with the same settings we get the same topics again. A chatbot has no such rules for us to read. It learned from a very large number of texts, and nobody can say exactly which of them led to an answer. Tomorrow the same question can get another answer, and the company can change the model without telling us.</p>
+  <p>We can ask a chatbot why it decided something, and it will give us good reasons. But these reasons are a new text, and they may not be what really led to the answer. Researchers have shown this with tests in which they secretly pushed a model towards an answer. In its explanation, the model did not mention the push (<a href="https://arxiv.org/abs/2305.04388v2" target="_blank" rel="noopener">Turpin and others 2023</a>).</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Three methods and what we can see of them"><table class="small"><thead><tr><th scope="col"></th><th scope="col">Can we read its rules?</th><th scope="col">Is the result the same again?</th></tr></thead><tbody>
+  <tr><td>A program that counts words</td><td>Yes, all of them</td><td>Yes</td></tr>
+  <tr><td>A topic model</td><td>Yes, but it is hard to follow all the steps</td><td>Yes, with the same settings and the same start</td></tr>
+  <tr><td>A chatbot that writes a program</td><td>The program yes, but not why it chose this one</td><td>It may write another program</td></tr>
+  <tr><td>A chatbot that reads or looks (parts 4, 6 and 7)</td><td>No</td><td>Not always</td></tr>
+  </tbody></table></div>
+  <p>We cannot look inside, so we test the chatbot from outside. We take a few examples, decide on them ourselves and then compare. Many researchers call such decisions <b>annotations</b>. They have to come <b>first</b>, for three reasons.</p>
+  <ul>
+    <li><b>You need something to compare with.</b> Without your own decisions, you can only say that the answer sounds right.</li>
+    <li><b>You learn what the question means.</b> When you sort ten passages, you notice that “hope” or “company” is not as clear as it looked. Otherwise the chatbot decides this for you, and you may not notice it.</li>
+    <li><b>An answer changes how you read.</b> After you have seen it, it is hard to disagree with it. For the same reason, write down your doubts before you ask the chatbot for the weak points of its answer.</li>
+  </ul>
+  <p>Ten examples show whether something goes wrong, and what. They do not show how often this happens in a large collection. For a paper or a thesis, you need more of them, chosen by chance, and a second person who decides on the same ones.</p>
+
   <h2 id="parts">Begin</h2>
   <p>The pictures on the cards show results. We drew them from our own counts, so you can find the same numbers.</p>
   <div class="cards">
@@ -167,10 +194,10 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </tbody></table></div>
   <div class="cards">
   <div class="card">
-    <img class="art" src="img/result-topics.svg" width="360" height="200" alt="A grid of six topics and the chapters of a book, with lighter and darker fields." loading="lazy">
+    <img class="art" src="img/result-topics.svg" width="360" height="200" alt="A grid of six topics and the years of the hearings. Some topics are dark in one year only." loading="lazy">
     <h3>3. Topics, critically</h3>
     <p><b>What does a topic model find, and who decided how it looks?</b></p>
-    <p>Ask for the topics of a book of 1918, and find out why the first result is poor.</p>
+    <p>Ask for the topics of the 20 hearings, and find out why the first result is poor.</p>
     <p><a class="try primary" href="topics.html" aria-label="Open part 3, Topics, critically">Open part 3</a></p>
   </div>
   <div class="card">
@@ -220,17 +247,6 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   </div>
   <p>If you want to write all prompts yourself, <a href="../own.html">a question of your own</a> is another way to go on.</p>
 
-  <h2 id="steps">What every part looks like</h2>
-  <ol class="steps">
-    <li><b>By hand.</b> You do a small piece yourself and write down what you expect.</li>
-    <li><b>Ask.</b> You ask the chatbot for a program that counts. In parts 4, 6 and 7 you ask it to read or to look.</li>
-    <li><b>Test.</b> You check the answer at a place where you know what is right.</li>
-    <li><b>Change one setting.</b> You see how much of the result depends on a decision.</li>
-    <li><b>Two sentences.</b> You write one sentence that the result supports, and one that it does not support.</li>
-  </ol>
-  <p>After this, every part shows how to do the same <b>with your own collection</b>. Most parts also have <b>one step further</b>, a more advanced method for those who want to go deeper. You do not need it for any other part.</p>
-  <p>Write down your own doubts <b>before</b> you ask the chatbot for the weak points of its answer. It is good at this, and if you ask first, you only copy its doubts.</p>
-
   <h2 id="chatbot">Which chatbot?</h2>
   <p>At the University of Amsterdam, use <a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a> (free, with your UvAnetID). If you study or work somewhere else, use the chatbot of your own university. Many have <b>Copilot</b>, which you can use too. Where a page says “UvA AI Chat”, read it as your own chatbot. It has to do three things.</p>
   <ul>
@@ -243,8 +259,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
 
   <h2 id="collection">The collection</h2>
   <p>In a <b>hearing</b>, members of the Congress of the United States ask guests about a subject. We collected 20 hearings about computers, from a hearing on automation in 1955 to one on artificial intelligence in 2023. The table has 1,129 rows, and each row is a part of what one person said, with the year, the name, the role and the group of the speaker.</p>
-  <p>We chose this material because some questions come back in it over almost seventy years. Does the machine take our work? Who may know what about us? It is also a one-sided collection. It shows one country, and only people who were invited. Part 1 begins with this. Part 3 uses a book of 1918 from the unit <i>Analyse</i>, and part 7 uses 24 pictures of machines.</p>
-  <p><a class="try" href="data/hearings.csv" download>Download hearings.csv</a> <a class="try" href="data/war-libraries-table.csv" download>Download war-libraries-table.csv</a></p>
+  <p>We chose this material because some questions come back in it over almost seventy years. Does the machine take our work? Who may know what about us? It is also a one-sided collection. It shows one country, and only people who were invited. Part 1 begins with this. All parts stay with these hearings. Only part 7 uses other material, 24 pictures of machines.</p>
+  <p><a class="try" href="data/hearings.csv" download>Download hearings.csv</a></p>
 
   <h2 id="lecturers">For lecturers</h2>
   <p><b>Inside your own teaching.</b> Students do the course on their own, and you supervise them. We suggest three meetings. In the first one, you talk about the question and the collection, in the second about the first results, and in the third about the draft of the report. The first meeting is the most important one, because most problems begin with a collection that cannot answer the question.</p>
@@ -252,8 +268,8 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
   <p><b>Which method?</b> Students can take the parts in any order after parts 1 and 2. Part 3 on topics needs the most time and discussion. The short way of four hours fits well as preparation for a seminar or as one piece of independent work. For a longer piece, students find their own collection, and this alone can take a day. Nobody needs “One step further”.</p>
   <p><b>In class.</b> You can also use a part in a session. Students then choose “Together” at the top of the page and work in pairs. Part 4 needs four groups, one for each hearing, and in part 3 every pair changes another setting. One part probably fills 90 minutes if you leave out the own collection. No class has tried this yet.</p>
   <p><b><a href="https://aichat.uva.nl/chat" target="_blank" rel="noopener">UvA AI Chat</a>.</b> In our tests it read tables in the format CSV but did not accept zip files. Parts 1, 2, 3 and 8 use a table as an attached file. Parts 4 and 6 use text that students paste into the chat, and part 7 uses pictures, at most four in one message. In part 5 students paste a list. When we attached a file in part 4, the chatbot wrote one program after the other and did not finish.</p>
-  <p><b>Topics.</b> With our settings, a topic model takes about one minute. Without settings, it was still running after 15 minutes. Please tell your students to use the settings on the page.</p>
-  <p><b>Tests.</b> We tested the chatbot on 1 January 2027 with an earlier table of 18 hearings. The table has changed a little since then, and some prompts are new. The methods in “One step further” and part 8 are new, and we have only tested them on our own computer. Try the prompts yourself before your students begin, because the chatbot changes too.</p>
+  <p><b>Topics.</b> In an early test with another text, a topic model with our settings took about one minute. Without settings, it was still running after 15 minutes. Please tell your students to use the settings on the page. We made the topics of the hearings on our own computer.</p>
+  <p><b>Tests.</b> We tested the chatbot on 1 January 2027 with an earlier table of 18 hearings. The table has changed a little since then, and some prompts are new. Parts 3 and 8 and the methods in “One step further” are new, and we have only tested them on our own computer. The prompts for the pictures are new too, and no chatbot has tried them yet. Try the prompts yourself before your students begin, because the chatbot changes too.</p>
   <p><b>Language.</b> The speakers use the words of their time, and some older scans still have mistakes. Part 6 has a passage about crime with computers and one about the police state. Part 7 asks students to describe people, so please talk about respectful descriptions before you begin.</p>
   <p><b>Worksheets.</b> These are the worksheets for groups: <a href="worksheets/course-collection.docx">The collection</a>, <a href="worksheets/course-words.docx">Words over time</a>, <a href="worksheets/course-topics.docx">Topics, critically</a>, <a href="worksheets/course-names.docx">People and places</a>, <a href="worksheets/course-networks.docx">Networks</a>, <a href="worksheets/course-tone.docx">Tone</a>, <a href="worksheets/course-pictures.docx">Pictures</a> and <a href="worksheets/course-similar.docx">Similar texts</a>. Each part also has one for a person alone, which you find when you choose “Alone” and “In a document” at the top of its page.</p>
 
@@ -283,8 +299,6 @@ summary { cursor: pointer; color: #3F6391; font-weight: 600; }
     <li>2023, <a href="https://www.govinfo.gov/content/pkg/CHRG-118shrg52706/html/CHRG-118shrg52706.htm" target="_blank" rel="noopener">Oversight of A.I.: Rules for Artificial Intelligence</a> (56 rows, govinfo)</li>
   </ol>
   <p>The transcripts are from the <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a> and from <a href="https://www.govinfo.gov/" target="_blank" rel="noopener">govinfo.gov</a>, the website for publications of the US government. We chose the rows, corrected clear mistakes of the scans and added the role and the group of the speakers.</p>
-  <h3>The book</h3>
-  <p>Theodore Wesley Koch, <i>War Libraries and Allied Studies</i> (New York, 1918), from the <a href="https://archive.org/details/warlibrariesalli00koch" target="_blank" rel="noopener">Internet Archive</a>. We divided it into 542 passages.</p>
   <h3 id="pictures">The 24 pictures</h3>
   <p>If you want to do part 7, do it before you read this list. All pictures are from Wikimedia Commons, and we made them smaller.</p>
   <details><summary>Show the list with titles, makers and licences</summary>
