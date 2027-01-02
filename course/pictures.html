@@ -228,6 +228,10 @@ Answer in English.</pre>
     <li>We can see how many people there are. What did you write in step 1 that is now lost?</li>
   </ol>
   <p class="g">If the class puts all its lines into one message, the drawing can show all 24 pictures.</p>
+  <h4>What is wrong with this picture?</h4>
+  <p>This is a drawing from our first test, for pictures 2, 9, 17 and 21. The chatbot had described all four correctly. Compare the drawing with the gallery before you open the answer.</p>
+  <figure class="found"><img src="img/chatbot-pictures-first.png" alt="A drawing in which picture 2 is a robot like a human, picture 9 a vehicle, and pictures 17 and 21 are large computers." loading="lazy" style="max-width:100%"></figure>
+  <details><summary>What we saw</summary><p>Every picture has a wrong number. We had written the numbers into the prompt and attached all four files at once, and they arrived in the other order. So a robot like a human stands at number 2, which is a photograph from the 1940s. The descriptions were right and the drawing looked good, but it told a wrong story. This is why the number is now on each picture.</p></details>
   <details class="further"><summary>An extra exercise: without the order of time</summary>
   <p>The first picture tells a story, because time goes from left to right. Take the time away. Send this prompt in the same chat, after the first picture.</p>
   <pre class="spec" id="altprompt" tabindex="0">Use only the lines with the descriptions of the pictures again. Write and run a program that draws a grid. Each line is a kind of machine, and the columns are: nobody, one person, two people, more than two people. Write the number of each picture into the field where it belongs, and do not change a line. Do not explain the result.
@@ -245,8 +249,10 @@ Answer in English.</pre>
   <div class="t"><label for="no"><span class="g">Our</span><span class="s">My</span> two sentences</label>
   <textarea id="no" rows="3" autocomplete="off"></textarea></div>
   <div class="ours s" data-after="no"><details><summary>What we found</summary>
-    <ul>
-      <li>On 2 January 2027 we sent pictures 2, 9, 17 and 21 to Claude Sonnet 5.5 in UvA AI Chat, and wrote the numbers into the prompt. We had attached all four at once, and they arrived in the other order. So the chatbot gave every picture a wrong number, although its descriptions were right. In its drawing, a robot like a human stood at number 2, in the 1940s. This is why the number is now on the picture itself.</li>
+    <figure class="found"><img src="img/chatbot-pictures.png" alt="A drawing with four pictures. Number 2 has two people at a large computer, number 9 four people with a small machine or a part, number 17 a vehicle with nobody, and number 21 one person with a robot like a human." loading="lazy" style="max-width:100%"><figcaption>The drawing of the chatbot for pictures 2, 9, 17 and 21.</figcaption></figure><ul>
+      <li>On 2 January 2027 we sent pictures 2, 9, 17 and 21 to Claude Sonnet 5.5 in UvA AI Chat. With the numbers on the pictures, all numbers and all counts of people were right.</li>
+      <li>We did this twice, and picture 9 got another kind. The first time it was “a large computer”, and the second time “a small machine or a part”. Both are possible, because the four women hold parts in front of a wall of equipment.</li>
+      <li>The points in the drawing go up from the left to the right, and this looks like a development. But it has only four pictures, and the program chose the order of the kinds on the left side. With another order, the line is gone.</li>
       <li>In picture 21 there are two figures. The chatbot counted one person and called the other one a humanoid robot.</li>
       <li>In an earlier test, it called both women at the ENIAC “operator” and the man at the Perceptron “operator or technician”, and it said that these were guesses. So it described the women and the man in almost the same way. The prompt on this page does not ask for a job, so your answer will look different. The larger difference is between the title and the description in the archive.</li>
       <li>From the ENIAC to picture 10 there are people in every photograph. In most of the pictures of robots and vehicles after that, there is nobody. Is it the machine that changed, or the idea of what a good picture of a machine is?</li>
