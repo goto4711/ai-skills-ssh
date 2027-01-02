@@ -13,7 +13,7 @@ window.Notes = (() => {
   const read = u => { try { const d = JSON.parse(get(u) || 'null'); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; } };
   const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const wanted = /[?&](alone|together)\b/.exec(location.search);
-  /* The module is for independent work, so it begins with "alone" */
+  /* The course is for independent work, so it begins with "alone" */
   const usual = /\/course\//.test(location.pathname) ? 'alone' : 'together', chosen = get('mode');
   mode = wanted ? wanted[1] : chosen === 'alone' || chosen === 'together' ? chosen : usual;
   root.classList.toggle('alone', mode === 'alone');
